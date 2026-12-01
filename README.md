@@ -74,6 +74,32 @@ Per-model `llama-server` settings used for the benchmark (128K context, flash at
 [`llama-swap-media.yaml`](llama-swap-media.yaml) has the llama-swap entries that put ComfyUI and Chatterbox
 behind the same proxy as the LLMs.
 
+### Long-term model storage (iSCSI)
+
+The archive written by `dl-archive.sh` lives on a TrueNAS iSCSI LUN, mounted at `/archive`
+(the script's default `DEST` is `/archive/models`). Fast local models stay on `/models`.
+
+- Portal `192.168.0.133:3260`, target `iqn.2005-10.org.freenas.ctl:model`, no CHAP.
+- The zvol is 7 TB: TrueNAS wouldn't allocate more than ~79% of the 10 TB pool to it.
+  The full set (`all` tiers plus `xl`) is ~6.6 TB, so about 1 TB stays free.
+- XFS (label `archive`): 4 KiB filesystem blocks, 4 KiB logical sectors. The LUN reports
+  16 KiB physical sectors (the zvol's volblocksize). That is harmless for large GGUF files.
+
+```bash
+sudo systemctl start iscsid
+sudo iscsiadm -m discovery -t sendtargets -p 192.168.0.133
+sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 --login
+sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 \
+     --op update -n node.startup -v automatic     # log in again at boot
+sudo mkfs.xfs -L archive /dev/sda                 # first time only: destroys the LUN's contents
+sudo mkdir -p /archive
+echo "UUID=$(sudo blkid -s UUID -o value /dev/sda) /archive xfs _netdev,nofail,noatime 0 0" | sudo tee -a /etc/fstab
+sudo mount /archive
+```
+
+Check the device name with `lsblk` before running `mkfs.xfs`; `/dev/sdX` can change between
+logins, which is why `/etc/fstab` uses the UUID. `nofail` keeps the machine booting if the NAS is down.
+
 ## Quick start
 
 ```bash
