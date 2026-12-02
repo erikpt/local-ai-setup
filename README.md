@@ -25,6 +25,8 @@ clients (OpenCode, Hermes, curl, browser)
   uncensored variants) at 128K context: speed, unit-tested coding, refusals. Short version: **Muse Glimmer 30B** had
   a perfect coding score, the best long-context speed and the smallest memory footprint.
   Methodology and caveats in [bench/METHODOLOGY.md](bench/METHODOLOGY.md).
+- **[ARCHIVE.md](ARCHIVE.md)**: the offline model archive: what's in each tier, how `dl-archive.sh` downloads,
+  verifies and audits it, and how to recover when the storage fails.
 - **[samples/](samples/)** — unedited outputs from the image, video and voice models, with prompts and timings.
 
 ## What's in here
@@ -37,7 +39,7 @@ clients (OpenCode, Hermes, curl, browser)
 | [`fix-libs.sh`](fix-libs.sh) | Installs that build's shared libraries into `/usr/local/lib` |
 | [`dl-coder-next.sh`](dl-coder-next.sh) | Downloads Qwen3-Coder-Next GGUFs (Q3/Q4, MoE with CPU expert offload) |
 | [`dl-eval-batch.sh`](dl-eval-batch.sh) | Downloads the Granite / Glimmer / Gemma GGUFs evaluated in `bench/` |
-| [`dl-archive.sh`](dl-archive.sh) | Archives open-weight models to a storage server with curl: GGUFs for 8–96 GB VRAM (stock + abliterated), original weights, frontier models, media models and the serving software. Resumable, pinned to a commit, sha256-checked. `plan` shows sizes first (~5.8 TB default, ~7.3 TB with `all`); `audit` checks chat templates for planted commands |
+| [`dl-archive.sh`](dl-archive.sh) | Archives open-weight models to a storage server with curl: GGUFs for 8–96 GB VRAM (stock + abliterated), original weights, frontier models, media models and the serving software. Resumable, pinned to a commit, sha256-checked. `plan` shows sizes first (~5.8 TB default, ~7.3 TB with `all`); `audit` checks chat templates for planted commands. Full guide: [ARCHIVE.md](ARCHIVE.md) |
 | [`model-stats.sh`](model-stats.sh) | Prints an earlier benchmark table plus what llama-swap currently has loaded |
 | [`toksec.sh`](toksec.sh) | Quick tokens/second check against a llama-server endpoint |
 | [`llama-dash.sh`](llama-dash.sh) | Terminal dashboard: GPU/CPU load, temps, throttling, live tok/s per port |
@@ -78,7 +80,7 @@ behind the same proxy as the LLMs.
 
 ### Long-term model storage (iSCSI)
 
-The archive written by `dl-archive.sh` lives on a TrueNAS iSCSI LUN, mounted at `/archive`
+The archive written by `dl-archive.sh` ([ARCHIVE.md](ARCHIVE.md) explains what's in it and how to use it) lives on a TrueNAS iSCSI LUN, mounted at `/archive`
 (the script's default `DEST` is `/archive/models`). Fast local models stay on `/models`.
 
 - Portal `192.168.0.133:3260`, target `iqn.2005-10.org.freenas.ctl:model`, no CHAP.
