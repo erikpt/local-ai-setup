@@ -37,6 +37,7 @@ clients (OpenCode, Hermes, curl, browser)
 | [`fix-libs.sh`](fix-libs.sh) | Installs that build's shared libraries into `/usr/local/lib` |
 | [`dl-coder-next.sh`](dl-coder-next.sh) | Downloads Qwen3-Coder-Next GGUFs (Q3/Q4, MoE with CPU expert offload) |
 | [`dl-eval-batch.sh`](dl-eval-batch.sh) | Downloads the Granite / Glimmer / Gemma GGUFs evaluated in `bench/` |
+| [`dl-archive.sh`](dl-archive.sh) | Archives open-weight models to a storage server with curl: GGUFs for 8–96 GB VRAM (stock + abliterated), original weights, frontier models, media models and the serving software. Resumable, pinned to a commit, sha256-checked. `plan` shows sizes first (~5.8 TB default, ~7.3 TB with `all`); `audit` checks chat templates for planted commands |
 | [`model-stats.sh`](model-stats.sh) | Prints an earlier benchmark table plus what llama-swap currently has loaded |
 | [`toksec.sh`](toksec.sh) | Quick tokens/second check against a llama-server endpoint |
 | [`llama-dash.sh`](llama-dash.sh) | Terminal dashboard: GPU/CPU load, temps, throttling, live tok/s per port |
@@ -81,7 +82,7 @@ The archive written by `dl-archive.sh` lives on a TrueNAS iSCSI LUN, mounted at 
 
 - Portal `192.168.0.133:3260`, target `iqn.2005-10.org.freenas.ctl:model`, no CHAP.
 - The zvol is 7 TB: TrueNAS wouldn't allocate more than ~79% of the 10 TB pool to it.
-  The full set (`all` tiers plus `xl`) is ~6.6 TB, so about 1 TB stays free.
+  The full set (`get all`, which includes `xl`) is ~7.3 TB, so only ~0.2 TB stays free.
 - XFS (label `archive`): 4 KiB filesystem blocks, 4 KiB logical sectors. The LUN reports
   16 KiB physical sectors (the zvol's volblocksize). That is harmless for large GGUF files.
 
@@ -91,11 +92,17 @@ sudo iscsiadm -m discovery -t sendtargets -p 192.168.0.133
 sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 --login
 sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 \
      --op update -n node.startup -v automatic     # log in again at boot
+sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 \
+     --op update -n node.session.timeo.replacement_timeout -v 600   # ride out NAS stalls up to 10 min
 sudo mkfs.xfs -L archive /dev/sda                 # first time only: destroys the LUN's contents
 sudo mkdir -p /archive
 echo "UUID=$(sudo blkid -s UUID -o value /dev/sda) /archive xfs _netdev,nofail,noatime 0 0" | sudo tee -a /etc/fstab
 sudo mount /archive
 ```
+
+The default `replacement_timeout` is 120 s. On 2026-12-01 the NAS stalled for ~227 s during a download, the
+writes failed, and XFS shut down (`umount` + `mount` recovered it; `dl-archive.sh verify` then deleted the corrupted files for
+re-download). With 600 s, writes wait for the NAS instead of failing.
 
 Check the device name with `lsblk` before running `mkfs.xfs`; `/dev/sdX` can change between
 logins, which is why `/etc/fstab` uses the UUID. `nofail` keeps the machine booting if the NAS is down.
