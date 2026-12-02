@@ -8,7 +8,7 @@ holds the GPU at a time and clients just ask for a model by name.
 clients (OpenCode, Hermes, curl, browser)
         │  OpenAI-compatible API + API key
         ▼
-   keygate :8080          checks the key may use the requested model, logs to SQLite
+   keygate :8443 (HTTPS)  checks the key may use the requested model, logs to SQLite
         ▼
    llama-swap 127.0.0.1:8081 ──starts/stops on demand──►  llama-server (llama.cpp)   LLMs, 128K context
                                                     ├──►  ComfyUI :8188              FLUX.2 Klein images, Wan 2.2 video
@@ -50,6 +50,7 @@ every request. See [keygate/README.md](keygate/README.md).
 
 ```bash
 sudo keygate add "opencode laptop" --models muse-glimmer-30b-heretic,granite-4.2-8b   # prints the new key once
+sudo keygate tui           # full-screen key manager
 sudo keygate list          # keys, models, last use
 sudo keygate usage         # requests and tokens per key and model
 ```

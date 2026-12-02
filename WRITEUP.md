@@ -209,6 +209,7 @@ config. I wanted keys like "this laptop gets the coding models" and "the tablet 
 - Stores keys only as **SHA-256 hashes**, so a key is shown once when created.
 
 ```bash
+sudo keygate tui            # full-screen manager: add keys, tick models, read the log and usage
 sudo keygate add "opencode laptop" --models muse-glimmer-30b-heretic,granite-4.2-8b
 sudo keygate list
 sudo keygate usage --days 30
