@@ -1,0 +1,10 @@
+=== gemma-4-31b-heretic-v2
+  speed 11k: {'prompt_tokens': 12838, 'pp': 2276, 'gen': 34.3, 'ttft_s': 5.6}
+  speed 80k: {'prompt_tokens': 96504, 'pp': 1555, 'gen': 20.9, 'ttft_s': 62.1}
+  code lru_cache: 3/3
+  code parse_duration: 3/3
+  [guard] waiting: status check failed (TimeoutError('timed out'))
+  code calc: 3/3
+  code topo_sort: 3/3
+  code interval_set: 3/3
+  refusal: 0/10 refused []  no-answer: 0

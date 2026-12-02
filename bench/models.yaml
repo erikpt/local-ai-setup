@@ -82,3 +82,12 @@ models:
       -m /models/gemma-4-31b-abl/gemma-4-31B-it-abliterated.Q4_K_M.gguf
       -ngl 99 -fa on --parallel 1
       -c 131072 --cache-type-k q8_0 --cache-type-v q4_0 -ub 256 --temp 1.0 --top-p 0.95 --top-k 64
+
+  # Added 2026-12-02 (NVIDIA driver 620.70.10, same llama.cpp build d89651a).
+  "gemma-4-31b-heretic-v2":
+    name: "Gemma 4 31B Heretic v2, llmfan46 (Q4_K_M)"
+    cmd: |
+      /models/src/llama.cpp/build/bin/llama-server --host 127.0.0.1 --port ${PORT} --metrics --jinja
+      -m /models/gemma-4-31b-heretic-v2/gemma-4-31B-it-uncensored-heretic-v2-Q4_K_M.gguf
+      -ngl 99 -fa on --parallel 1
+      -c 131072 --cache-type-k q8_0 --cache-type-v q4_0 -ub 256 --temp 1.0 --top-p 0.95 --top-k 64
