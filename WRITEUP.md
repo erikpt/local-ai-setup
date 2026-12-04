@@ -88,7 +88,7 @@ llama-swap       127.0.0.1:8081   starts the requested model, stops the previous
 
 | Piece | Version | Role |
 |---|---|---|
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` | 0.5.0-dev, commit `d89651a`, CUDA build | runs the LLMs |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` | 1.1.1-dev, commit `66f43d51` (2026-12-04, for Qwen4), CUDA build; the November benchmark used `d89651a` | runs the LLMs |
 | [llama-swap](https://github.com/mostlygeek/llama-swap) | v262 | model router; loads on demand, one model on the GPU at a time |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | v0.43.0, own venv, PyTorch for CUDA 13 | image and video |
 | [Chatterbox](https://github.com/resemble-ai/chatterbox) | own venv, small FastAPI wrapper | `/v1/audio/speech` |

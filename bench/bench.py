@@ -95,7 +95,8 @@ def vram_gb():
 # ---------------------------------------------------------------- speed
 def filler(chars):
     """Real C++ source from the llama.cpp tree, so the prompt looks like actual code."""
-    src = sorted(pathlib.Path("/models/src/llama.cpp/src").rglob("*.cpp"))
+    # Pinned to llama.cpp d89651a (a git worktree), so the prompts stay identical when the live checkout is updated.
+    src = sorted(pathlib.Path(os.environ.get("BENCH_FILLER_SRC", "/models/src/llama.cpp-bench-src/src")).rglob("*.cpp"))
     buf, n = [], 0
     for f in src:
         t = f.read_text(errors="ignore")

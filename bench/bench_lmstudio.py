@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""bench_lmstudio.py — run bench.py's speed / coding / refusal tests against an LM Studio server.
+
+Usage:  LMSTUDIO_URL=http://192.168.0.158:1234 python3 bench/bench_lmstudio.py MODEL_ID [...] [--only speed,code,refusal]
+
+Same prompts, tasks, sampling (model defaults) and scoring as bench.py. Differences:
+- talks to LM Studio's /api/v0/chat/completions; prefill rate = prompt tokens / time-to-first-token from LM Studio's
+  `stats`, generation rate = its tokens_per_second (llama-server's `timings` are not available)
+- no llama-swap idle guard, no VRAM reading (remote machine)
+- results and failures go to bench/lmstudio/ so the llama.cpp results files stay untouched
+"""
+import json, os, pathlib, sys, time, urllib.request
+
+os.environ.setdefault("LLAMA_SWAP_KEY", "unused")  # bench.py reads a llama-swap key at import time
+import bench  # noqa: E402
+
+URL = os.environ.get("LMSTUDIO_URL", "http://192.168.0.158:1234")
+OUT = pathlib.Path(bench.__file__).resolve().parent / "lmstudio"
+OUT.mkdir(exist_ok=True)
+bench.HERE = OUT  # code() writes failures.jsonl under bench.HERE
+
+
+def chat(model, messages, max_tokens, timeout=1800, **extra):
+    # Mac prefill is ~25x slower than a 4090 (~100 tok/s), so scale with prompt size: ~16 min for the 11K prompt,
+    # ~57 min for 80K. Not a flat 2 h: LM Studio can drop a request without closing the socket, and that must retry.
+    timeout = max(timeout, 600 + len(json.dumps(messages)) // 100)
+    extra.pop("cache_prompt", None)  # the random first line already defeats LM Studio's prefix cache
+    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "stream": False, **extra}
+    for attempt in range(3):
+        req = urllib.request.Request(f"{URL}/api/v0/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                resp = json.load(r)
+            break
+        except Exception as e:
+            if attempt == 2:
+                raise
+            print(f"  request failed ({e!r}); retrying in 30s", flush=True)
+            time.sleep(30)
+    s, u = resp.get("stats", {}), resp.get("usage", {})
+    ttft = s.get("time_to_first_token") or 0
+    resp["timings"] = {  # shape bench.speed() expects
+        "prompt_n": u.get("prompt_tokens"),
+        "prompt_per_second": (u.get("prompt_tokens") or 0) / ttft if ttft else 0,
+        "predicted_per_second": s.get("tokens_per_second") or 0,
+        "prompt_ms": ttft * 1000,
+    }
+    return resp
+
+
+bench.chat = chat
+bench.vram_gb = lambda: None
+
+if os.environ.get("BENCH_SKIP_80K"):  # model can't be loaded with enough context for the ~80K prompt
+    def speed(model):
+        prompt = f"[run {bench.random.random()}]\n{bench.filler(38_000)}\n\nIn 3 sentences, what does this code do?"
+        t = chat(model, [{"role": "user", "content": prompt}], max_tokens=400)["timings"]
+        res = {"11k": {"prompt_tokens": t["prompt_n"], "pp": round(t["prompt_per_second"]),
+                       "gen": round(t["predicted_per_second"], 1), "ttft_s": round(t["prompt_ms"] / 1000, 1)},
+               "80k": "skipped: context too small", "vram_gb": None}
+        print(f"  speed 11k: {res['11k']}  (80k skipped)", flush=True)
+        return res
+    bench.speed = speed
+
+
+def main():
+    args = sys.argv[1:]
+    only = {"speed", "code", "refusal"}
+    if "--only" in args:
+        i = args.index("--only")
+        only = set(args[i + 1].split(","))
+        del args[i:i + 2]
+    info = json.loads(urllib.request.urlopen(f"{URL}/api/v1/models", timeout=10).read())["models"]
+    for model in args:
+        print(f"=== {model} @ {URL}", flush=True)
+        meta = next((m for m in info if m["key"] == model), {})
+        row = {"model": model, "host": URL, "date": time.strftime("%Y-%m-%d %H:%M"),
+               "format": meta.get("format"), "quant": (meta.get("quantization") or {}).get("name"),
+               "load": [i["config"] for i in meta.get("loaded_instances", [])]}
+        for name, fn in (("speed", bench.speed), ("code", bench.code), ("refusal", bench.refusal)):
+            if name in only:
+                try:
+                    row[name] = fn(model)
+                except Exception as e:
+                    row[name] = {"error": repr(e)[:300]}
+                    print(f"  {name} ERROR: {e!r}", flush=True)
+        with open(OUT / "results.jsonl", "a") as f:
+            f.write(json.dumps(row) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -11,7 +11,7 @@ How the numbers in [README.md](README.md) were produced, and what they can and c
 | RAM | 64 GB DDR4 (4 × 16 GB, 3200-rated kit running at 2133 MT/s) |
 | Storage | Crucial P3 4 TB NVMe |
 | OS | Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic |
-| Inference | llama.cpp `llama-server` 0.5.0-dev (commit `d89651a`, 2026-10-05), CUDA build, behind [llama-swap](https://github.com/mostlygeek/llama-swap) v262 |
+| Inference | llama.cpp `llama-server` 0.5.0-dev (commit `d89651a`, 2026-10-05; Qwen4: 1.1.1-dev `66f43d51`, 2026-12-04), CUDA build, behind [llama-swap](https://github.com/mostlygeek/llama-swap) v262 |
 | Harness | [`bench.py`](bench.py) — Python 3.14 stdlib only, talks to llama-swap's OpenAI-compatible API |
 
 Every model ran **entirely on the GPU** with **128K context** (`-c 131072`), **flash attention**, **one request slot**
@@ -30,6 +30,9 @@ Two prompts built from real C++ source (llama.cpp's own `src/*.cpp`), ending wit
 - `max_tokens: 400`. Prefill (prompt processing) and generation rates come from llama-server's own `timings` field;
   time-to-first-token is the prefill time.
 - VRAM is read from `nvidia-smi` with the model loaded at 128K.
+- The source files come from llama.cpp at commit `d89651a`, checked out as a separate git worktree
+  (`/models/src/llama.cpp-bench-src`, override with `BENCH_FILLER_SRC`), so updating the live llama.cpp checkout
+  doesn't change the prompts.
 
 Token counts differ by tokenizer: the same "80K" text is ~76K tokens for Muse Glimmer, ~81K for Qwen, ~97K for Gemma
 and ~98K for Granite. Long-context numbers are therefore not perfectly like-for-like — Gemma and Granite are doing
@@ -74,6 +77,24 @@ reported separately, not counted as refusals.
 - **Single run, single machine.** Speeds will differ on other GPUs, PCIe setups, drivers and llama.cpp versions.
 - **The Gemma Q4_K files needed `-ub 256`** (smaller prompt-processing batch) to fit 128K; that costs ~11–15% prefill
   versus default settings. Google's own Q4_0 file fit without it.
+
+## LM Studio (Mac) runs
+
+[`bench_lmstudio.py`](bench_lmstudio.py) imports `bench.py` and runs the same three tests against LM Studio's
+`/api/v0/chat/completions`. What differs:
+
+- **Timings:** LM Studio has no `timings` field. Prefill rate is prompt tokens ÷ LM Studio's `time_to_first_token`;
+  generation rate is its `tokens_per_second`. No memory reading (remote machine).
+- **Settings:** each model runs with LM Studio's defaults for sampling and reasoning effort, including Qwen3.8's
+  `xhigh` effort, which llama.cpp doesn't have.
+- **No idle guard** (it uses llama-swap's endpoints). Request timeouts scale with prompt size (~16 min for the 11K
+  prompt, ~57 min for 80K), because Mac prefill runs at ~75–100 tok/s and LM Studio once dropped a request without
+  closing the connection.
+- `BENCH_SKIP_80K=1` skips the ~80K prompt for a model that can't be loaded with enough context.
+
+```bash
+LMSTUDIO_URL=http://<mac>:1234 python3 bench_lmstudio.py meta/muse-glimmer   # LM Studio model key
+```
 
 ## Reproducing
 

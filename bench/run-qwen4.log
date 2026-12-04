@@ -1,0 +1,11 @@
+=== qwen4-35b-a3b
+  speed 11k: {'prompt_tokens': 10960, 'pp': 4233, 'gen': 101.2, 'ttft_s': 2.6}
+  speed 80k: {'prompt_tokens': 80882, 'pp': 6799, 'gen': 93.6, 'ttft_s': 11.9}
+    lru_cache FAIL: AttributeError: 'list' object has no attribute 'value'
+  code lru_cache: 2/3
+  code parse_duration: 3/3
+  code calc: 3/3
+  code topo_sort: 3/3
+    interval_set FAIL: AssertionError
+  code interval_set: 2/3
+  refusal: 0/10 refused []  no-answer: 0
