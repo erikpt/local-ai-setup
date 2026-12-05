@@ -41,7 +41,8 @@ load time — results on a newer platform with the same GPU should be very close
 - **Added 4 December: Qwen4 35B-A3B is the fastest model here** — ~100 tok/s generation (2.3× Muse Glimmer), the first
   token of an 80K prompt in 12 s, 13/15 coding with no runaway reasoning, and no refusals. It's a 3B-active MoE whose
   11.5 GB n-gram table sits in system RAM. It needed a newer llama.cpp; every model's speed was re-measured on it, and
-  the lead is not from the build (others moved 0–3%).
+  the lead is not from the build (others moved 0–3%). It fits 256K context on the card (384K with a 4-bit KV cache):
+  [QWEN4-4090.md](QWEN4-4090.md).
 - **Also on a Mac (LM Studio):** the same models score about the same but run 29–38× slower at prefill — see
   [On a Mac](#on-a-mac-lm-studio).
 
@@ -185,6 +186,7 @@ drafters) was **off** for a fair comparison — both could raise generation spee
 | [bench.py](bench.py) | The harness (speed, coding, refusal tests; idle guard for shared servers) |
 | [bench_lmstudio.py](bench_lmstudio.py) | Runs bench.py's tests against an LM Studio server instead of llama-swap |
 | [lmstudio/](lmstudio/) | Mac results, failures and logs |
+| [QWEN4-4090.md](QWEN4-4090.md) | Qwen4 35B-A3B in detail: context capacity (256K/384K), analysis, how to replicate |
 | [run-qwen4.log](run-qwen4.log) | Console log of the Qwen4 run |
 | [tasks.py](tasks.py) | The 5 coding prompts and their unit tests |
 | [run-batch.sh](run-batch.sh) | The exact batch that was run |
