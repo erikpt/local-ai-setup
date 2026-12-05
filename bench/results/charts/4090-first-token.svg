@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="514" viewBox="0 0 760 514" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Wait for the first token, ~80K-token prompt (RTX 4090)">
+<title>Wait for the first token, ~80K-token prompt (RTX 4090)</title>
+<rect x="0.5" y="0.5" width="759" height="513" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Wait for the first token, ~80K-token prompt (RTX 4090)</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Seconds until the model starts answering a fresh ~80K-token prompt. Lower is better.</text>
+<line x1="198.0" y1="66" x2="198.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="198.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="321.0" y1="66" x2="321.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="321.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="444.0" y1="66" x2="444.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="444.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">40</text>
+<line x1="567.0" y1="66" x2="567.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="567.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">60</text>
+<line x1="690.0" y1="66" x2="690.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">80</text>
+<text x="188" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4-35b-a3b</text>
+<path d="M198.0,72.0 H267.2 Q271.2,72.0 271.2,76.0 V86.0 Q271.2,90.0 267.2,90.0 H198.0 Z" fill="#257de0"><title>qwen4-35b-a3b: 11.9 s</title></path>
+<text x="276.2" y="86.5" font-size="11.5" fill="#191919">11.9 s</text>
+<text x="188" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b</text>
+<path d="M198.0,104.0 H347.8 Q351.8,104.0 351.8,108.0 V118.0 Q351.8,122.0 347.8,122.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b: 25 s</title></path>
+<text x="356.8" y="118.5" font-size="11.5" fill="#191919">25 s</text>
+<text x="188" y="149.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b-heretic</text>
+<path d="M198.0,136.0 H350.2 Q354.2,136.0 354.2,140.0 V150.0 Q354.2,154.0 350.2,154.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-heretic: 25.4 s</title></path>
+<text x="359.2" y="150.5" font-size="11.5" fill="#191919">25.4 s</text>
+<text x="188" y="181.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b-abl</text>
+<path d="M198.0,168.0 H351.4 Q355.4,168.0 355.4,172.0 V182.0 Q355.4,186.0 351.4,186.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-abl: 25.6 s</title></path>
+<text x="360.4" y="182.5" font-size="11.5" fill="#191919">25.6 s</text>
+<text x="188" y="213.0" font-size="12.5" fill="#191919" text-anchor="end">granite-4.2-8b</text>
+<path d="M198.0,200.0 H376.7 Q380.7,200.0 380.7,204.0 V214.0 Q380.7,218.0 376.7,218.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b: 29.7 s</title></path>
+<text x="385.7" y="214.5" font-size="11.5" fill="#191919">29.7 s</text>
+<text x="188" y="245.0" font-size="12.5" fill="#191919" text-anchor="end">granite-4.2-8b-abl</text>
+<path d="M198.0,232.0 H376.7 Q380.7,232.0 380.7,236.0 V246.0 Q380.7,250.0 376.7,250.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b-abl: 29.7 s</title></path>
+<text x="385.7" y="246.5" font-size="11.5" fill="#191919">29.7 s</text>
+<text x="188" y="277.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M198.0,264.0 H407.4 Q411.4,264.0 411.4,268.0 V278.0 Q411.4,282.0 407.4,282.0 H198.0 Z" fill="#257de0"><title>qwen3.8-27b: 34.7 s</title></path>
+<text x="416.4" y="278.5" font-size="11.5" fill="#191919">34.7 s</text>
+<text x="188" y="309.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b</text>
+<path d="M198.0,296.0 H538.4 Q542.4,296.0 542.4,300.0 V310.0 Q542.4,314.0 538.4,314.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b: 56 s</title></path>
+<text x="547.4" y="310.5" font-size="11.5" fill="#191919">56 s</text>
+<text x="188" y="341.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-hauhau</text>
+<path d="M198.0,328.0 H577.8 Q581.8,328.0 581.8,332.0 V342.0 Q581.8,346.0 577.8,346.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-hauhau: 62.4 s</title></path>
+<text x="586.8" y="342.5" font-size="11.5" fill="#191919">62.4 s</text>
+<text x="188" y="373.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-abl</text>
+<path d="M198.0,360.0 H577.8 Q581.8,360.0 581.8,364.0 V374.0 Q581.8,378.0 577.8,378.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-abl: 62.4 s</title></path>
+<text x="586.8" y="374.5" font-size="11.5" fill="#191919">62.4 s</text>
+<text x="188" y="405.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-heretic-v2</text>
+<path d="M198.0,392.0 H582.1 Q586.1,392.0 586.1,396.0 V406.0 Q586.1,410.0 582.1,410.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-heretic-v2: 63.1 s</title></path>
+<text x="591.1" y="406.5" font-size="11.5" fill="#191919">63.1 s</text>
+<text x="188" y="437.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-unsloth</text>
+<path d="M198.0,424.0 H633.1 Q637.1,424.0 637.1,428.0 V438.0 Q637.1,442.0 633.1,442.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-unsloth: 71.4 s</title></path>
+<text x="642.1" y="438.5" font-size="11.5" fill="#191919">71.4 s</text>
+<line x1="198" y1="66" x2="198" y2="449.0" stroke="#666666" stroke-width="1"/>
+<text x="20" y="502" font-size="11" fill="#666666">Gemma and Granite tokenize the same text into ~97K tokens (Qwen ~81K, Glimmer ~76K), so they do more work.</text>
+</svg>

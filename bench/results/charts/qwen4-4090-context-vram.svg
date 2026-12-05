@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="208" viewBox="0 0 760 208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Qwen4 35B-A3B: VRAM by context size (RTX 4090)">
+<title>Qwen4 35B-A3B: VRAM by context size (RTX 4090)</title>
+<rect x="0.5" y="0.5" width="759" height="207" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Qwen4 35B-A3B: VRAM by context size (RTX 4090)</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">GB of VRAM with the model loaded. 512K didn&#x27;t load with either KV cache.</text>
+<line x1="150.0" y1="66" x2="150.0" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="177.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="357.7" y1="66" x2="357.7" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="357.7" y="177.0" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<line x1="565.4" y1="66" x2="565.4" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="565.4" y="177.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="648.5" y1="62" x2="648.5" y2="161.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="644.5" y="59" font-size="11" fill="#666666" text-anchor="end">24 GB card</text>
+<text x="140" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">128K, 8-bit KV</text>
+<path d="M150.0,72.0 H582.2 Q586.2,72.0 586.2,76.0 V86.0 Q586.2,90.0 582.2,90.0 H150.0 Z" fill="#257de0"><title>128K, 8-bit KV: 21 GB</title></path>
+<text x="579.2" y="85.5" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="end">21 GB</text>
+<text x="140" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">256K, 8-bit KV</text>
+<path d="M150.0,104.0 H638.2 Q642.2,104.0 642.2,108.0 V118.0 Q642.2,122.0 638.2,122.0 H150.0 Z" fill="#257de0"><title>256K, 8-bit KV: 23.7 GB</title></path>
+<text x="635.2" y="117.5" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="end">23.7 GB</text>
+<text x="140" y="149.0" font-size="12.5" fill="#191919" text-anchor="end">384K, 4-bit KV</text>
+<path d="M150.0,136.0 H634.1 Q638.1,136.0 638.1,140.0 V150.0 Q638.1,154.0 634.1,154.0 H150.0 Z" fill="#257de0"><title>384K, 4-bit KV: 23.5 GB</title></path>
+<text x="631.1" y="149.5" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="end">23.5 GB</text>
+<line x1="150" y1="66" x2="150" y2="161.0" stroke="#666666" stroke-width="1"/>
+</svg>

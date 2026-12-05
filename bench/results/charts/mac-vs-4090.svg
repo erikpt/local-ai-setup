@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="276" viewBox="0 0 760 276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="How much faster the RTX 4090 is than the Mac">
+<title>How much faster the RTX 4090 is than the Mac</title>
+<rect x="0.5" y="0.5" width="759" height="275" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">How much faster the RTX 4090 is than the Mac</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">4090 speed ÷ Mac speed, same model and prompt (~11K tokens). 1× would be equal.</text>
+<rect x="20" y="60" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="37" y="70.5" font-size="12" fill="#191919">prefill</text>
+<rect x="99" y="60" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="116" y="70.5" font-size="12" fill="#191919">generation</text>
+<line x1="150.0" y1="86" x2="150.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="258.0" y1="86" x2="258.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="258.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<line x1="366.0" y1="86" x2="366.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="366.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="474.0" y1="86" x2="474.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="474.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">30</text>
+<line x1="582.0" y1="86" x2="582.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="582.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">40</text>
+<line x1="690.0" y1="86" x2="690.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<text x="140" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M150.0,92.0 H462.4 Q466.4,92.0 466.4,96.0 V101.0 Q466.4,105.0 462.4,105.0 H150.0 Z" fill="#257de0"><title>qwen3.8-27b — prefill: 29.3×</title></path>
+<text x="471.4" y="101.5" font-size="11.5" fill="#191919">29.3×</text>
+<path d="M150.0,107.0 H176.2 Q180.2,107.0 180.2,111.0 V116.0 Q180.2,120.0 176.2,120.0 H150.0 Z" fill="#f47230"><title>qwen3.8-27b — generation: 2.8×</title></path>
+<text x="185.2" y="116.5" font-size="11.5" fill="#191919">2.8×</text>
+<text x="140" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
+<path d="M150.0,134.0 H544.5 Q548.5,134.0 548.5,138.0 V143.0 Q548.5,147.0 544.5,147.0 H150.0 Z" fill="#257de0"><title>muse-glimmer — prefill: 36.9×</title></path>
+<text x="553.5" y="143.5" font-size="11.5" fill="#191919">36.9×</text>
+<path d="M150.0,149.0 H188.1 Q192.1,149.0 192.1,153.0 V158.0 Q192.1,162.0 188.1,162.0 H150.0 Z" fill="#f47230"><title>muse-glimmer — generation: 3.9×</title></path>
+<text x="197.1" y="158.5" font-size="11.5" fill="#191919">3.9×</text>
+<text x="140" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
+<path d="M150.0,176.0 H552.1 Q556.1,176.0 556.1,180.0 V185.0 Q556.1,189.0 552.1,189.0 H150.0 Z" fill="#257de0"><title>gemma-4-31b-qat — prefill: 37.6×</title></path>
+<text x="561.1" y="185.5" font-size="11.5" fill="#191919">37.6×</text>
+<path d="M150.0,191.0 H183.8 Q187.8,191.0 187.8,195.0 V200.0 Q187.8,204.0 183.8,204.0 H150.0 Z" fill="#f47230"><title>gemma-4-31b-qat — generation: 3.5×</title></path>
+<text x="192.8" y="200.5" font-size="11.5" fill="#191919">3.5×</text>
+<line x1="150" y1="86" x2="150" y2="211.0" stroke="#666666" stroke-width="1"/>
+<text x="20" y="264" font-size="11" fill="#666666">Quantizations differ between the machines; see the models tables.</text>
+</svg>

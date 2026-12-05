@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
-bench/run-qwen-baseline-INVALID-*.log
+bench/results/data/run-qwen-baseline-INVALID-*.log
 claude-resume.sh
+bench/lmstudio/

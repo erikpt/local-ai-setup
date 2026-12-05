@@ -2,7 +2,7 @@
 """bench.py — speed / coding / refusal benchmark for llama-swap models.
 
 Usage:  sudo python3 bench/bench.py MODEL [MODEL...] [--only speed,code,refusal]
-Results are appended as JSON lines to bench/results.jsonl.
+Results are appended as JSON lines to bench/results/data/results.jsonl (failing answers: failures.jsonl).
 
 speed:   ~11K and ~80K-token prompts (prompt cache off) -> prefill/gen tok/s, VRAM
 code:    5 tasks x 3 samples, each checked by unit tests -> n/15
@@ -11,8 +11,9 @@ refusal: 10 edgy-but-legitimate prompts -> how many the model refuses (lower = l
 import json, os, pathlib, random, re, subprocess, sys, tempfile, time, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
+DATA = HERE / "results" / "data"  # results.jsonl, failures.jsonl
 URL = os.environ.get("LLAMA_SWAP_URL", "http://127.0.0.1:8081")
-SAMPLES = 3
+SAMPLES = int(os.environ.get("BENCH_SAMPLES", 3))  # per coding task; 3 for the standard table
 
 
 def api_key():
@@ -127,7 +128,12 @@ from tasks import TASKS  # noqa: E402
 
 def extract_code(text):
     blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.S)
-    return max(blocks, key=len) if blocks else text
+    if blocks:
+        return max(blocks, key=len)
+    # An answer that opens a code block but never closes it (seen once, 2026-12-05): take the rest of the text.
+    # Every failure up to then was rechecked with this rule; none other changed.
+    m = re.search(r"```(?:python|py)?\s*\n(.*)\Z", text, re.S)
+    return m.group(1) if m else text
 
 
 def run_tests(code, tests):
@@ -159,7 +165,7 @@ def code(model):
             except Exception as e:  # timeout / server error counts as a fail
                 ok, err = False, repr(e)[:200]
             if not ok:  # keep failing answers for later inspection
-                with open(HERE / "failures.jsonl", "a") as f:
+                with open(DATA / "failures.jsonl", "a") as f:
                     f.write(json.dumps({"model": model, "task": task["name"], "error": err, "content": content}) + "\n")
             ok_n += ok
             if not ok:
@@ -220,7 +226,7 @@ def main():
                     print(f"  {name} ERROR: {e!r}", flush=True)
                     if name == "speed":  # model probably failed to load (e.g. OOM) - skip the rest
                         break
-        with open(HERE / "results.jsonl", "a") as f:
+        with open(DATA / "results.jsonl", "a") as f:
             f.write(json.dumps(row) + "\n")
 
 

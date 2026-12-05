@@ -7,7 +7,7 @@ Same prompts, tasks, sampling (model defaults) and scoring as bench.py. Differen
 - talks to LM Studio's /api/v0/chat/completions; prefill rate = prompt tokens / time-to-first-token from LM Studio's
   `stats`, generation rate = its tokens_per_second (llama-server's `timings` are not available)
 - no llama-swap idle guard, no VRAM reading (remote machine)
-- results and failures go to bench/lmstudio/ so the llama.cpp results files stay untouched
+- results and failures go to bench/results/data/lmstudio/ so the llama.cpp results files stay untouched
 """
 import json, os, pathlib, sys, time, urllib.request
 
@@ -15,9 +15,9 @@ os.environ.setdefault("LLAMA_SWAP_KEY", "unused")  # bench.py reads a llama-swap
 import bench  # noqa: E402
 
 URL = os.environ.get("LMSTUDIO_URL", "http://192.168.0.158:1234")
-OUT = pathlib.Path(bench.__file__).resolve().parent / "lmstudio"
-OUT.mkdir(exist_ok=True)
-bench.HERE = OUT  # code() writes failures.jsonl under bench.HERE
+OUT = bench.DATA / "lmstudio"
+OUT.mkdir(parents=True, exist_ok=True)
+bench.DATA = OUT  # code() writes failures.jsonl under bench.DATA
 
 
 def chat(model, messages, max_tokens, timeout=1800, **extra):

@@ -21,10 +21,11 @@ clients (OpenCode, Hermes, curl, browser)
 
 - **[WRITEUP.md](WRITEUP.md)**: the full story: hardware, which model to use for what, benchmark results, media,
   access control, security and lessons learned.
-- **[bench/](bench/)** — benchmark of 10 open-weight LLMs (Qwen, IBM Granite, Meta Muse Glimmer, Google Gemma and
-  uncensored variants) at 128K context: speed, unit-tested coding, refusals. Short version: **Muse Glimmer 30B** had
-  a perfect coding score, the best long-context speed and the smallest memory footprint.
-  Methodology and caveats in [bench/METHODOLOGY.md](bench/METHODOLOGY.md).
+- **[bench/results/](bench/results/README.md)** — benchmark of 12 open-weight LLMs (Qwen4, Qwen3.8, IBM Granite,
+  Meta Muse Glimmer, Google Gemma and uncensored variants) on the RTX 4090, and 4 on a Mac under LM Studio: speed,
+  unit-tested coding, refusals, with charts. Short version: **Qwen4 35B-A3B** is by far the fastest (~100 tok/s, up
+  to 384K context on the 4090); **Muse Glimmer 30B** and **Gemma 4 31B** have perfect coding scores. Harness in
+  [bench/](bench/), methodology and caveats in [bench/METHODOLOGY.md](bench/METHODOLOGY.md).
 - **[ARCHIVE.md](ARCHIVE.md)**: the offline model archive: what's in each tier, how `dl-archive.sh` downloads,
   verifies and audits it, and how to recover when the storage fails.
 - **[samples/](samples/)** — unedited outputs from the image, video and voice models, with prompts and timings.

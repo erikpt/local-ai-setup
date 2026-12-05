@@ -1,0 +1,15 @@
+{
+  "model": "qwen4-35b-a3b",
+  "file": "unsloth/Qwen4-35B-A3B-GGUF UD-IQ4_XS",
+  "llama_cpp": "66f43d51",
+  "date": "2026-12-05",
+  "note": "One prompt per row that nearly fills the window (llama.cpp source), cache_prompt false, 300 output tokens. The 128K row is the bench's ~80K speed test. VRAM from nvidia-smi.",
+  "card_vram_gb": 24.0,
+  "runs": [
+    {"context": 131072, "kv": "q8_0", "loaded": true, "vram_gb": 21.0, "prompt_tokens": 80882, "pp": 6799, "gen": 93.6, "ttft_s": 11.9},
+    {"context": 262144, "kv": "q8_0", "loaded": true, "vram_gb": 23.7, "prompt_tokens": 252817, "pp": 5754, "gen": 68.3, "ttft_s": 43.9},
+    {"context": 524288, "kv": "q8_0", "loaded": false},
+    {"context": 393216, "kv": "q4_0", "loaded": true, "vram_gb": 23.5, "prompt_tokens": 381551, "pp": 5117, "gen": 52.9, "ttft_s": 74.6},
+    {"context": 524288, "kv": "q4_0", "loaded": false}
+  ]
+}

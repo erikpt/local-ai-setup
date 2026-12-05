@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="176" viewBox="0 0 760 176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Wait for the first token, ~80K-token prompt (Mac)">
+<title>Wait for the first token, ~80K-token prompt (Mac)</title>
+<rect x="0.5" y="0.5" width="759" height="175" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Wait for the first token, ~80K-token prompt (Mac)</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Seconds until the model starts answering a fresh ~80K-token prompt. Lower is better.</text>
+<line x1="150.0" y1="66" x2="150.0" y2="129.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="145.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="262.5" y1="66" x2="262.5" y2="129.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="262.5" y="145.0" font-size="11" fill="#666666" text-anchor="middle">250</text>
+<line x1="375.0" y1="66" x2="375.0" y2="129.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="375.0" y="145.0" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<line x1="487.5" y1="66" x2="487.5" y2="129.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="487.5" y="145.0" font-size="11" fill="#666666" text-anchor="middle">750</text>
+<line x1="600.0" y1="66" x2="600.0" y2="129.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="600.0" y="145.0" font-size="11" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="177.0" y1="62" x2="177.0" y2="129.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="173.0" y="59" font-size="11" fill="#666666" text-anchor="end">1 minute</text>
+<text x="140" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
+<path d="M150.0,72.0 H575.9 Q579.9,72.0 579.9,76.0 V86.0 Q579.9,90.0 575.9,90.0 H150.0 Z" fill="#257de0"><title>muse-glimmer: 955.4 s</title></path>
+<text x="584.9" y="86.5" font-size="11.5" fill="#191919">955.4 s</text>
+<text x="140" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M150.0,104.0 H635.0 Q639.0,104.0 639.0,108.0 V118.0 Q639.0,122.0 635.0,122.0 H150.0 Z" fill="#257de0"><title>qwen3.8-27b: 1,087 s</title></path>
+<text x="644.0" y="118.5" font-size="11.5" fill="#191919">1,087 s</text>
+<line x1="150" y1="66" x2="150" y2="129.0" stroke="#666666" stroke-width="1"/>
+</svg>

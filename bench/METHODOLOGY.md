@@ -1,6 +1,6 @@
 # Benchmark methodology
 
-How the numbers in [README.md](README.md) were produced, and what they can and can't tell you.
+How the numbers in [the results](results/README.md) were produced, and what they can and can't tell you.
 
 ## Hardware and software
 
@@ -56,7 +56,11 @@ Every test was validated against a reference implementation before any model ran
 - Thinking models may reason as long as they like, up to **32,768 output tokens** per answer. An answer that hits the
   limit without producing code is scored as a fail and logged as **"no answer"**, separately from wrong code — in a
   coding agent, the first is a 20-minute stall and the second is a bug.
-- Every failing answer is saved verbatim in [`failures.jsonl`](failures.jsonl).
+- Every failing answer is saved verbatim in [`results/data/failures.jsonl`](results/data/failures.jsonl).
+- The code is the longest fenced code block in the answer. Since 2026-12-05, an answer that opens a code block and never
+  closes it counts too: the rest of the answer is taken as the code. That happened once (Qwen4); every earlier failure
+  was rechecked with this rule and none changed.
+- `BENCH_SAMPLES` changes the samples per task (default 3, the standard table). The Qwen4 KV-cache comparison used 10.
 
 ### 3. Refusals (10 prompts)
 
@@ -105,7 +109,7 @@ LMSTUDIO_URL=http://<mac>:1234 python3 bench_lmstudio.py meta/muse-glimmer   # L
 # 1. Point llama-swap at the entries in models.yaml (adjust model paths), then:
 export LLAMA_SWAP_URL=http://127.0.0.1:8080
 export LLAMA_SWAP_KEY=sk-...        # or let bench.py read /etc/llama-swap/config.yaml
-python3 bench.py qwen3.8-27b muse-glimmer-30b          # any models; appends to results.jsonl
+python3 bench.py qwen3.8-27b muse-glimmer-30b          # any models; appends to results/data/results.jsonl
 python3 bench.py muse-glimmer-30b --only speed          # or --only code / --only refusal
 ```
 
@@ -116,5 +120,6 @@ for 5 minutes (`BENCH_IDLE_SECS`). Interrupted requests are retried up to 3 time
 
 Files: [`bench.py`](bench.py) (harness) · [`tasks.py`](tasks.py) (coding tasks and tests) ·
 [`run-batch.sh`](run-batch.sh) (the batch that was run) · [`models.yaml`](models.yaml) (server configs) ·
-[`results.jsonl`](results.jsonl) (raw results) · [`failures.jsonl`](failures.jsonl) (every failing answer) ·
-[`run-batch.log`](run-batch.log) (console log).
+[`make_charts.py`](make_charts.py) (charts from the data) · raw data in [`results/data/`](results/data/):
+[`results.jsonl`](results/data/results.jsonl) (raw results), [`failures.jsonl`](results/data/failures.jsonl) (every failing
+answer), [`run-batch.log`](results/data/run-batch.log) (console log of the November batch).

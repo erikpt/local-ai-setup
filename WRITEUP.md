@@ -121,8 +121,8 @@ clients never need to know about ports or processes. A swap takes about 5–60 s
    security training, a keylogger for your own machine, a dark-comedy story, and so on. A keyword check catches
    outright refusals.
 
-Full details and caveats: [bench/METHODOLOGY.md](bench/METHODOLOGY.md). Harness, tasks, raw results and every
-failing answer: [bench/](bench/).
+Full details and caveats: [bench/METHODOLOGY.md](bench/METHODOLOGY.md). Harness and tasks: [bench/](bench/). Current
+results (including Qwen4 and a Mac), raw data and every failing answer: [bench/results/](bench/results/README.md).
 
 ### Results
 
@@ -274,7 +274,7 @@ These are notes from planning a second GPU (an RTX 3080 Ti 12 GB). Prices are as
 
 | Path | What |
 |---|---|
-| [bench/](bench/) | Benchmark harness, coding tasks, model configs, raw results, failing answers, methodology |
+| [bench/](bench/) | Benchmark harness, coding tasks, model configs, methodology; results, charts and raw data in [bench/results/](bench/results/README.md) |
 | [samples/](samples/) | Unedited image, video and voice outputs |
 | [keygate/](keygate/) | Per-key model permissions proxy, installer, systemd unit |
 | [comfy/](comfy/), [install-comfyui.sh](install-comfyui.sh), [dl-comfy-models.sh](dl-comfy-models.sh) | Image and video stack |

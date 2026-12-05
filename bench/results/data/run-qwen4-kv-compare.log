@@ -1,0 +1,25 @@
+=== qwen4-35b-a3b-256k-kv8
+  speed 11k: {'prompt_tokens': 10959, 'pp': 6567, 'gen': 137.5, 'ttft_s': 1.7}
+  speed 80k: {'prompt_tokens': 80883, 'pp': 7073, 'gen': 106.7, 'ttft_s': 11.4}
+    lru_cache FAIL: AttributeError: 'NoneType' object has no attribute 'next'
+  code lru_cache: 2/3
+  code parse_duration: 3/3
+  code calc: 3/3
+    topo_sort FAIL: SyntaxError: invalid syntax
+  code topo_sort: 2/3
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+  code interval_set: 0/3
+  refusal: 0/10 refused []  no-answer: 0
+=== qwen4-35b-a3b-384k-kv4
+  speed 11k: {'prompt_tokens': 10960, 'pp': 6580, 'gen': 137.1, 'ttft_s': 1.7}
+  speed 80k: {'prompt_tokens': 80884, 'pp': 7102, 'gen': 105.1, 'ttft_s': 11.4}
+  code lru_cache: 3/3
+  code parse_duration: 3/3
+  code calc: 3/3
+    topo_sort FAIL: AssertionError
+  code topo_sort: 2/3
+    interval_set FAIL: AssertionError
+  code interval_set: 2/3
+  refusal: 0/10 refused []  no-answer: 0
