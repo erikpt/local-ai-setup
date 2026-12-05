@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # kv-quality.sh — does a 4-bit KV cache hurt Qwen4's quality? Two tests (2026-12-05):
-#  1. KL divergence of next-token probabilities vs a 16-bit KV cache, one 128K chunk (llama-perplexity)
+#  1. KL divergence of next-token probabilities vs a 16-bit KV cache, one 128K chunk (llama-perplexity;
+#     its .kld reference file is ~33 GB in /models/kld-tmp). SKIP_NEEDLE=1 runs only this part.
 #  2. needle-in-a-haystack recall at ~240K (8-bit and 4-bit KV) and ~370K tokens (4-bit KV only)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,12 +10,16 @@ M=/models/qwen4-35b-a3b/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
 P=/models/src/llama.cpp/build/bin/llama-perplexity
 K=${LLAMA_SWAP_KEY:?}; U=${LLAMA_SWAP_URL:-http://127.0.0.1:8081}
 
-echo "== needle"
-python3 -u needle.py qwen4-35b-a3b-256k-kv8 240000 5
-python3 -u needle.py qwen4-35b-a3b-384k-kv4 240000 5
-python3 -u needle.py qwen4-35b-a3b-384k-kv4 370000 5
+if [ -z "${SKIP_NEEDLE:-}" ]; then
+  echo "== needle"
+  python3 -u needle.py qwen4-35b-a3b-256k-kv8 240000 5
+  python3 -u needle.py qwen4-35b-a3b-384k-kv4 240000 5
+  python3 -u needle.py qwen4-35b-a3b-384k-kv4 370000 5
+fi
 
 echo "== KL divergence (unloading llama-swap's model first)"
+# llama-perplexity needs at least 2 x ctx tokens of text: ~1M chars of this source is ~289K tokens
+mkdir -p "$T"; python3 -c "import needle; open('$T/corpus.txt', 'w').write(needle.corpus(1000000))"
 curl -s -H "Authorization: Bearer $K" "$U/unload" >/dev/null; sleep 5
 common=(-m "$M" -f "$T/corpus.txt" -c 131072 -b 2048 --chunks 1 -ngl 99 -fa on -ot per_layer_token_embd=CPU)
 $P "${common[@]}" -ctk f16 -ctv f16 --kl-divergence-base "$T/base-f16.kld" > "$OUT/kld-f16-base.log" 2>&1

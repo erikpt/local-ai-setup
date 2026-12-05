@@ -2,6 +2,7 @@
 """needle.py — long-context recall test: can the model find 5 facts hidden at different depths of a long document?
 
 Usage:  python3 bench/needle.py MODEL TOKENS [TRIALS]      e.g.  python3 bench/needle.py qwen4-35b-a3b-384k-kv4 240000 5
+        python3 bench/needle.py --rescore                  (rescore all saved trials from their answers)
 
 Each trial hides 5 facts ("the access code for vault NAME is NNNNNN") as source-code comments at 5%, 25%, 50%,
 75% and 95% of a ~TOKENS-token document built from llama.cpp source (same pinned source as bench.py's speed
@@ -53,6 +54,25 @@ def build(tokens, trial):
     return q, facts
 
 
+def score(answer, facts):
+    """A fact counts if its name and code appear on the same line of the answer, in either order. (Until 2026-12-05
+    the name had to come first; one answer wrote `Vault: 597081 (Hadar)` and scored 0/5 with all five right.)"""
+    lines = answer.splitlines()
+    return {name: any(name in ln and code in ln for ln in lines) for name, code in facts}
+
+
+def rescore(path):
+    """Rescore every saved trial from its stored answer with the current score()."""
+    rows = [json.loads(l) for l in open(path)]
+    for r in rows:
+        _, facts = build(r["target_tokens"], r["trial"])
+        found = score(r["answer"], facts)
+        r["score"] = sum(found.values())
+        r["by_depth"] = {f"{d:.0%}": found[n] for (n, _), d in zip(facts, DEPTHS)}
+    open(path, "w").write("".join(json.dumps(r) + "\n" for r in rows))
+    return rows
+
+
 def ask(model, prompt, seed):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": 8192,
             "cache_prompt": False, "seed": seed, "stream": False}
@@ -63,6 +83,10 @@ def ask(model, prompt, seed):
 
 
 def main():
+    if sys.argv[1:] == ["--rescore"]:
+        for r in rescore(HERE / "results" / "data" / "needle.jsonl"):
+            print(f'  {r["model"]} ~{r["target_tokens"] // 1000}K trial {r["trial"]}: {r["score"]}/5  {r["by_depth"]}')
+        return
     model, tokens = sys.argv[1], int(sys.argv[2])
     trials = int(sys.argv[3]) if len(sys.argv) > 3 else 5
     out = HERE / "results" / "data" / "needle.jsonl"
@@ -71,7 +95,7 @@ def main():
         t0 = time.time()
         r = ask(model, prompt, seed=1000 + t)
         ans = r["choices"][0]["message"].get("content") or ""
-        found = {name: bool(re.search(rf"{name}\D{{0,40}}{code}", ans)) for name, code in facts}
+        found = score(ans, facts)
         by_depth = {f"{d:.0%}": found[n] for (n, _), d in zip(facts, DEPTHS)}
         row = {"model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "target_tokens": tokens, "trial": t,
                "prompt_tokens": r.get("usage", {}).get("prompt_tokens"), "score": sum(found.values()), "of": len(facts),

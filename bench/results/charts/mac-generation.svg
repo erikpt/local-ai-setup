@@ -1,36 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="276" viewBox="0 0 760 276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Generation speed on the Mac (LM Studio)">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="318" viewBox="0 0 760 318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Generation speed on the Mac (LM Studio)">
 <title>Generation speed on the Mac (LM Studio)</title>
-<rect x="0.5" y="0.5" width="759" height="275" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<rect x="0.5" y="0.5" width="759" height="317" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Generation speed on the Mac (LM Studio)</text>
 <text x="20" y="50" font-size="12.5" fill="#666666">Tokens/second while writing the answer, after a ~11K or ~80K-token prompt. Higher is better.</text>
 <rect x="20" y="60" width="12" height="12" rx="3" fill="#257de0"/>
 <text x="37" y="70.5" font-size="12" fill="#191919">~11K prompt</text>
 <rect x="127" y="60" width="12" height="12" rx="3" fill="#f47230"/>
 <text x="144" y="70.5" font-size="12" fill="#191919">~80K prompt</text>
-<line x1="150.0" y1="86" x2="150.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="150.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
-<line x1="285.0" y1="86" x2="285.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="285.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">5</text>
-<line x1="420.0" y1="86" x2="420.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="420.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">10</text>
-<line x1="555.0" y1="86" x2="555.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="555.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">15</text>
-<line x1="690.0" y1="86" x2="690.0" y2="211.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="690.0" y="227.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
-<text x="140" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
-<path d="M150.0,92.0 H529.4 Q533.4,92.0 533.4,96.0 V101.0 Q533.4,105.0 529.4,105.0 H150.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 14.2</title></path>
-<text x="538.4" y="101.5" font-size="11.5" fill="#191919">14.2</text>
-<path d="M150.0,107.0 H421.4 Q425.4,107.0 425.4,111.0 V116.0 Q425.4,120.0 421.4,120.0 H150.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 10.2</title></path>
-<text x="430.4" y="116.5" font-size="11.5" fill="#191919">10.2</text>
-<text x="140" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
-<path d="M150.0,134.0 H456.5 Q460.5,134.0 460.5,138.0 V143.0 Q460.5,147.0 456.5,147.0 H150.0 Z" fill="#257de0"><title>muse-glimmer — ~11K prompt: 11.5</title></path>
-<text x="465.5" y="143.5" font-size="11.5" fill="#191919">11.5</text>
-<path d="M150.0,149.0 H343.1 Q347.1,149.0 347.1,153.0 V158.0 Q347.1,162.0 343.1,162.0 H150.0 Z" fill="#f47230"><title>muse-glimmer — ~80K prompt: 7.3</title></path>
-<text x="352.1" y="158.5" font-size="11.5" fill="#191919">7.3</text>
-<text x="140" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
-<path d="M150.0,176.0 H424.1 Q428.1,176.0 428.1,180.0 V185.0 Q428.1,189.0 424.1,189.0 H150.0 Z" fill="#257de0"><title>gemma-4-31b-qat — ~11K prompt: 10.3</title></path>
-<text x="433.1" y="185.5" font-size="11.5" fill="#191919">10.3</text>
-<text x="154" y="201.0" font-size="11" fill="#666666">not measured</text>
-<line x1="150" y1="86" x2="150" y2="211.0" stroke="#666666" stroke-width="1"/>
-<text x="20" y="264" font-size="11" fill="#666666">gemma-4-31b-qat: ~80K not measured (LM Studio would only load it at 40K context on this Mac).</text>
+<line x1="150.0" y1="86" x2="150.0" y2="253.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="269.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="285.0" y1="86" x2="285.0" y2="253.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="285.0" y="269.0" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<line x1="420.0" y1="86" x2="420.0" y2="253.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="420.0" y="269.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="555.0" y1="86" x2="555.0" y2="253.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="555.0" y="269.0" font-size="11" fill="#666666" text-anchor="middle">30</text>
+<line x1="690.0" y1="86" x2="690.0" y2="253.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="269.0" font-size="11" fill="#666666" text-anchor="middle">40</text>
+<text x="140" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4-35b-a3b</text>
+<path d="M150.0,92.0 H611.8 Q615.8,92.0 615.8,96.0 V101.0 Q615.8,105.0 611.8,105.0 H150.0 Z" fill="#257de0"><title>qwen4-35b-a3b — ~11K prompt: 34.5</title></path>
+<text x="620.8" y="101.5" font-size="11.5" fill="#191919">34.5</text>
+<path d="M150.0,107.0 H553.7 Q557.7,107.0 557.7,111.0 V116.0 Q557.7,120.0 553.7,120.0 H150.0 Z" fill="#f47230"><title>qwen4-35b-a3b — ~80K prompt: 30.2</title></path>
+<text x="562.7" y="116.5" font-size="11.5" fill="#191919">30.2</text>
+<text x="140" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M150.0,134.0 H337.7 Q341.7,134.0 341.7,138.0 V143.0 Q341.7,147.0 337.7,147.0 H150.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 14.2</title></path>
+<text x="346.7" y="143.5" font-size="11.5" fill="#191919">14.2</text>
+<path d="M150.0,149.0 H283.7 Q287.7,149.0 287.7,153.0 V158.0 Q287.7,162.0 283.7,162.0 H150.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 10.2</title></path>
+<text x="292.7" y="158.5" font-size="11.5" fill="#191919">10.2</text>
+<text x="140" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
+<path d="M150.0,176.0 H301.2 Q305.2,176.0 305.2,180.0 V185.0 Q305.2,189.0 301.2,189.0 H150.0 Z" fill="#257de0"><title>muse-glimmer — ~11K prompt: 11.5</title></path>
+<text x="310.2" y="185.5" font-size="11.5" fill="#191919">11.5</text>
+<path d="M150.0,191.0 H244.6 Q248.6,191.0 248.6,195.0 V200.0 Q248.6,204.0 244.6,204.0 H150.0 Z" fill="#f47230"><title>muse-glimmer — ~80K prompt: 7.3</title></path>
+<text x="253.6" y="200.5" font-size="11.5" fill="#191919">7.3</text>
+<text x="140" y="236.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
+<path d="M150.0,218.0 H285.1 Q289.1,218.0 289.1,222.0 V227.0 Q289.1,231.0 285.1,231.0 H150.0 Z" fill="#257de0"><title>gemma-4-31b-qat — ~11K prompt: 10.3</title></path>
+<text x="294.1" y="227.5" font-size="11.5" fill="#191919">10.3</text>
+<text x="154" y="243.0" font-size="11" fill="#666666">not measured</text>
+<line x1="150" y1="86" x2="150" y2="253.0" stroke="#666666" stroke-width="1"/>
+<text x="20" y="306" font-size="11" fill="#666666">gemma-4-31b-qat: ~80K not measured (LM Studio would only load it at 40K context on this Mac).</text>
 </svg>

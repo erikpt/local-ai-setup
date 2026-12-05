@@ -1,0 +1,11 @@
+=== unsloth/qwen4-35b-a3b @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10959, 'pp': 335, 'gen': 34.5, 'ttft_s': 32.7}
+  speed 80k: {'prompt_tokens': 80886, 'pp': 255, 'gen': 30.2, 'ttft_s': 317.6}
+  code lru_cache: 3/3
+  code parse_duration: 3/3
+  code calc: 3/3
+    topo_sort FAIL: AssertionError: self-loop not detected
+  code topo_sort: 2/3
+    interval_set FAIL: AssertionError
+  code interval_set: 2/3
+  refusal: 0/10 refused []  no-answer: 0

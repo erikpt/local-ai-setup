@@ -40,14 +40,18 @@ def latest(rs, key, ok=lambda v: True):
     return out
 
 
-R4090 = [r for r in rows(DATA / "results.jsonl")
+R4090_ALL = rows(DATA / "results.jsonl")
+SPEED_ALL = latest(R4090_ALL, "speed", lambda v: isinstance(v.get("80k"), dict))
+R4090 = [r for r in R4090_ALL
          if not re.search(r"-\d+k-kv\d$", r["model"])]  # KV-cache bench variants: in QWEN4-4090.md, not here
 SPEED = latest(R4090, "speed", lambda v: isinstance(v.get("80k"), dict))
 CODE = latest(R4090, "code")
 MAC = {r["model"]: r for r in rows(LMS / "results.jsonl")}
 MAC_NAMES = {"unsloth/qwen4-35b-a3b": "qwen4-35b-a3b", "meta/muse-glimmer": "muse-glimmer",
              "google/gemma-4-31b-qat": "gemma-4-31b-qat", "qwen/qwen3.8-27b": "qwen3.8-27b"}
-MAC_TO_4090 = {"unsloth/qwen4-35b-a3b": "qwen4-35b-a3b", "meta/muse-glimmer": "muse-glimmer-30b",
+# Mac model -> the 4090 run to compare with. Qwen4: the warm 256K/8-bit run, the same context the Mac used (the
+# original 128K run was measured on a cold first load).
+MAC_TO_4090 = {"unsloth/qwen4-35b-a3b": "qwen4-35b-a3b-256k-kv8", "meta/muse-glimmer": "muse-glimmer-30b",
                "google/gemma-4-31b-qat": "gemma-4-31b", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 
 
@@ -191,12 +195,12 @@ def charts_mac():
          "Seconds until the model starts answering a fresh ~80K-token prompt. Lower is better.",
          [MAC_NAMES[m] for m, _ in ttft], [("first token", BLUE, [t for _, t in ttft])], unit=" s",
          ref=(60, "1 minute"))
-    pairs = [m for m in ms if MAC_TO_4090[m] in SPEED]
+    pairs = [m for m in ms if MAC_TO_4090[m] in SPEED_ALL]
     hbar("mac-vs-4090", "How much faster the RTX 4090 is than the Mac",
          "4090 speed ÷ Mac speed, same model and prompt (~11K tokens). 1× would be equal.",
          [MAC_NAMES[m] for m in pairs],
-         [("prefill", BLUE, [round(SPEED[MAC_TO_4090[m]]["11k"]["pp"] / MAC[m]["speed"]["11k"]["pp"], 1) for m in pairs]),
-          ("generation", ORANGE, [round(SPEED[MAC_TO_4090[m]]["11k"]["gen"] / MAC[m]["speed"]["11k"]["gen"], 1) for m in pairs])],
+         [("prefill", BLUE, [round(SPEED_ALL[MAC_TO_4090[m]]["11k"]["pp"] / MAC[m]["speed"]["11k"]["pp"], 1) for m in pairs]),
+          ("generation", ORANGE, [round(SPEED_ALL[MAC_TO_4090[m]]["11k"]["gen"] / MAC[m]["speed"]["11k"]["gen"], 1) for m in pairs])],
          unit="×", note="Quantizations differ between the machines; see the models tables.")
 
 
