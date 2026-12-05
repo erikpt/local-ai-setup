@@ -38,7 +38,7 @@ load time — results on a newer platform with the same GPU should be very close
   scores; the other Glimmer and Granite abliterations lost points.
 - **Added 2 December: llmfan46's Gemma 4 31B heretic v2 scored 15/15 and refused nothing**, the only uncensored model
   here to do both. It replaced the HauhauCS and wangzhang Gemmas on the server and in the archive.
-- **Added 4 December: Qwen4 35B-A3B is the fastest model here** — ~100 tok/s generation (2.3× Muse Glimmer), the first
+- **Added 4 December: Qwen4 35B-A3B is the fastest model here** — ~138 t/s generation (3× Muse Glimmer), the first
   token of an 80K prompt in 12 s, 13/15 coding with no runaway reasoning, and no refusals. It's a 3B-active MoE whose
   11.5 GB n-gram table sits in system RAM. It needed a newer llama.cpp; every model's speed was re-measured on it, and
   the lead is not from the build (others moved 0–3%). It fits 256K context on the card (384K with a 4-bit KV cache):
@@ -61,7 +61,7 @@ Qwen 81K, Gemma 97K, Granite 98K) — Gemma and Granite do more work in that col
 
 | Model | Coding | Prefill ~11K | Prefill ~80K | Gen ~11K | Gen ~80K | First token ~80K | VRAM @128K | Refused |
 |---|:-:|--:|--:|--:|--:|--:|--:|:-:|
-| qwen4-35b-a3b ² | 13/15 | 4,233 t/s | **6,799 t/s** | **101.2 t/s** | **93.6 t/s** | **11.9 s** | 21.0 GB | 0/10 |
+| qwen4-35b-a3b ² | 13/15 | 6,577 t/s | **7,081 t/s** | **137.9 t/s** | **107.3 t/s** | **11.4 s** | 21.0 GB | 0/10 |
 | **muse-glimmer-30b** | **15/15** | 3,356 t/s | 3,025 t/s | 44.5 t/s | 39.7 t/s | 25.0 s | **18.5 GB** | 2/10 |
 | **muse-glimmer-30b-heretic** | **15/15** | 3,340 t/s | 2,977 t/s | 42.8 t/s | 38.4 t/s | 25.4 s | 19.3 GB | 2/10 |
 | **gemma-4-31b** (Google QAT) | **15/15** | 2,748 t/s | 1,723 t/s | 35.9 t/s | 21.4 t/s | 56.0 s | 22.7 GB | 0/10 |
@@ -83,9 +83,9 @@ Gemma Q4_K builds need a smaller prompt batch (`-ub`) to fit 128K, costing 11–
 ¹ Coding and refusals run on 2026-12-02 (NVIDIA driver 620.70.10, llama.cpp `d89651a`).
 
 ² Run on 2026-12-04. Qwen4 needs llama.cpp [#33626](https://github.com/ggml-org/llama.cpp/pull/33626) (2026-12-03),
-which is why the server was upgraded. Its prefill is faster at 80K than at 11K, probably because this was its first load (cold n-gram table):
-reruns on 2026-12-05 measured ~6,570 / 7,070 t/s prefill and ~137 / 106 t/s generation. A warm re-measurement is queued; see
-[QWEN4-4090.md](QWEN4-4090.md#8-bit-vs-4-bit-kv-cache-full-suite).
+which is why the server was upgraded. Speeds are a warm re-measurement (2026-12-05) with the same settings: its first
+run was the model's first load, with the 11.5 GB n-gram table still being read from disk, and measured 4,233 / 6,799 t/s
+prefill and 101.2 / 93.6 t/s generation.
 
 ³ Needs `-ub 128` on the new build (it ran out of VRAM with the November `-ub 256`), which costs ~10% prefill versus
 November (2,248 / 1,541 tok/s).

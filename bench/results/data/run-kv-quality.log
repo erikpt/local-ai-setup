@@ -1,0 +1,21 @@
+== needle
+  qwen4-35b-a3b-256k-kv8 ~240K trial 0: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241313 tokens, 54 s)
+  qwen4-35b-a3b-256k-kv8 ~240K trial 1: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241313 tokens, 47 s)
+  qwen4-35b-a3b-256k-kv8 ~240K trial 2: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241311 tokens, 47 s)
+  qwen4-35b-a3b-256k-kv8 ~240K trial 3: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241313 tokens, 54 s)
+  qwen4-35b-a3b-256k-kv8 ~240K trial 4: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241315 tokens, 46 s)
+  qwen4-35b-a3b-384k-kv4 ~240K trial 0: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241313 tokens, 50 s)
+  qwen4-35b-a3b-384k-kv4 ~240K trial 1: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241313 tokens, 47 s)
+  qwen4-35b-a3b-384k-kv4 ~240K trial 2: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241311 tokens, 45 s)
+  qwen4-35b-a3b-384k-kv4 ~240K trial 3: 0/5  {'5%': False, '25%': False, '50%': False, '75%': False, '95%': False}  (241313 tokens, 45 s)
+  qwen4-35b-a3b-384k-kv4 ~240K trial 4: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (241315 tokens, 46 s)
+  qwen4-35b-a3b-384k-kv4 ~370K trial 0: 0/5  {'5%': False, '25%': False, '50%': False, '75%': False, '95%': False}  (366560 tokens, 76 s)
+  qwen4-35b-a3b-384k-kv4 ~370K trial 1: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (366560 tokens, 76 s)
+  qwen4-35b-a3b-384k-kv4 ~370K trial 2: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (366558 tokens, 78 s)
+  qwen4-35b-a3b-384k-kv4 ~370K trial 3: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (366560 tokens, 77 s)
+  qwen4-35b-a3b-384k-kv4 ~370K trial 4: 5/5  {'5%': True, '25%': True, '50%': True, '75%': True, '95%': True}  (366562 tokens, 80 s)
+== KL divergence (unloading llama-swap's model first)
+-- q8_0
+-- q4_0
+== done
+== restart llama-swap for the 128K bench entry

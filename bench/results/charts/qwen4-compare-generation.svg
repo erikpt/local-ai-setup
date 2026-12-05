@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Qwen4 35B-A3B: generation speed, RTX 4090 vs Mac mini M4 Pro">
+<title>Qwen4 35B-A3B: generation speed, RTX 4090 vs Mac mini M4 Pro</title>
+<rect x="0.5" y="0.5" width="759" height="215" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Qwen4 35B-A3B: generation speed, RTX 4090 vs Mac mini M4 Pro</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Same UD-IQ4_XS file, 256K context. Tokens/second while answering. Higher is better.</text>
+<rect x="20" y="60" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="37" y="70.5" font-size="12" fill="#191919">RTX 4090</text>
+<rect x="106" y="60" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="123" y="70.5" font-size="12" fill="#191919">Mac mini M4 Pro</text>
+<line x1="150.0" y1="86" x2="150.0" y2="169.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="185.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="330.0" y1="86" x2="330.0" y2="169.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="330.0" y="185.0" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<line x1="510.0" y1="86" x2="510.0" y2="169.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="510.0" y="185.0" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<line x1="690.0" y1="86" x2="690.0" y2="169.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="185.0" font-size="11" fill="#666666" text-anchor="middle">150</text>
+<text x="140" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">~11K-token prompt</text>
+<path d="M150.0,92.0 H641.0 Q645.0,92.0 645.0,96.0 V101.0 Q645.0,105.0 641.0,105.0 H150.0 Z" fill="#257de0"><title>~11K-token prompt — RTX 4090: 137.5 t/s</title></path>
+<text x="650.0" y="101.5" font-size="11.5" fill="#191919">137.5 t/s</text>
+<path d="M150.0,107.0 H277.0 Q281.0,107.0 281.0,111.0 V116.0 Q281.0,120.0 277.0,120.0 H150.0 Z" fill="#f47230"><title>~11K-token prompt — Mac mini M4 Pro: 36.4 t/s</title></path>
+<text x="286.0" y="116.5" font-size="11.5" fill="#191919">36.4 t/s</text>
+<text x="140" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">~80K-token prompt</text>
+<path d="M150.0,134.0 H530.1 Q534.1,134.0 534.1,138.0 V143.0 Q534.1,147.0 530.1,147.0 H150.0 Z" fill="#257de0"><title>~80K-token prompt — RTX 4090: 106.7 t/s</title></path>
+<text x="539.1" y="143.5" font-size="11.5" fill="#191919">106.7 t/s</text>
+<path d="M150.0,149.0 H263.4 Q267.4,149.0 267.4,153.0 V158.0 Q267.4,162.0 263.4,162.0 H150.0 Z" fill="#f47230"><title>~80K-token prompt — Mac mini M4 Pro: 32.6 t/s</title></path>
+<text x="272.4" y="158.5" font-size="11.5" fill="#191919">32.6 t/s</text>
+<line x1="150" y1="86" x2="150" y2="169.0" stroke="#666666" stroke-width="1"/>
+</svg>

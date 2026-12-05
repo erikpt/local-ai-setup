@@ -14,8 +14,8 @@
 <line x1="690.0" y1="66" x2="690.0" y2="449.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="690.0" y="465.0" font-size="11" fill="#666666" text-anchor="middle">80</text>
 <text x="188" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4-35b-a3b</text>
-<path d="M198.0,72.0 H267.2 Q271.2,72.0 271.2,76.0 V86.0 Q271.2,90.0 267.2,90.0 H198.0 Z" fill="#257de0"><title>qwen4-35b-a3b: 11.9 s</title></path>
-<text x="276.2" y="86.5" font-size="11.5" fill="#191919">11.9 s</text>
+<path d="M198.0,72.0 H264.1 Q268.1,72.0 268.1,76.0 V86.0 Q268.1,90.0 264.1,90.0 H198.0 Z" fill="#257de0"><title>qwen4-35b-a3b: 11.4 s</title></path>
+<text x="273.1" y="86.5" font-size="11.5" fill="#191919">11.4 s</text>
 <text x="188" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b</text>
 <path d="M198.0,104.0 H347.8 Q351.8,104.0 351.8,108.0 V118.0 Q351.8,122.0 347.8,122.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b: 25 s</title></path>
 <text x="356.8" y="118.5" font-size="11.5" fill="#191919">25 s</text>

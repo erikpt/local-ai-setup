@@ -7,26 +7,28 @@ it, is one level up in [`bench/`](../); how the tests work and their limits are 
 
 ![Generation speed on the RTX 4090](charts/4090-generation.svg)
 
+![Qwen4, RTX 4090 vs Mac](charts/qwen4-compare-generation.svg)
+
 ## Reports
 
 | Report | What it covers |
 |---|---|
 | [**All models on the RTX 4090**](ALL-MODELS-4090.md) | 12 models (Qwen4, Qwen3.8, Granite 4.2, Muse Glimmer, Gemma 4 and uncensored variants) at 128K context: speed, coding, refusals |
 | [**All models on the Mac**](ALL-MODELS-MAC.md) | 4 models under LM Studio, and how they compare with the 4090 |
-| [**Qwen4 35B-A3B on the RTX 4090**](QWEN4-4090.md) | The fastest model here, in detail: up to 384K context, analysis, step-by-step replication |
-| **Qwen4 35B-A3B on the Mac** | *Coming: the run is in progress* |
-| **Qwen4: 4090 vs Mac, side by side** | *Coming* |
+| [**Qwen4 35B-A3B on the RTX 4090**](QWEN4-4090.md) | The fastest model here, in detail: up to 384K context, 8-bit vs 4-bit KV cache quality, replication |
+| [**Qwen4 35B-A3B on the Mac**](QWEN4-MAC.md) | The same model on a Mac mini M4 Pro: 256K context, 15/15 coding, ~36 t/s, quiet; 4-bit vs 3-bit |
+| [**Qwen4: 4090 vs Mac, side by side**](QWEN4-COMPARE.md) | Same file, same context: equal quality, 4090 ~22× faster at reading prompts, ~3.8× at writing |
 
 ## Headlines
 
-- **Qwen4 35B-A3B is the fastest model on both machines.** On the 4090 it generates ~100 tok/s (2.3× the next-best
-  30B-class model), reads an 80K-token prompt in 12 s, and fits 256K of context (384K with a 4-bit KV cache). Coding:
+- **Qwen4 35B-A3B is the fastest model on both machines.** On the 4090 it generates ~138 t/s (3× the next-best
+  30B-class model), reads an 80K-token prompt in 11 s, and fits 256K of context (384K with a 4-bit KV cache). Coding:
   13/15. Refusals: 0/10.
 - **Muse Glimmer 30B and Gemma 4 31B have the best coding scores** (15/15 on the 4090). Muse Glimmer is the faster
   of the two, especially at long context.
 - **The Mac matches the 4090 on coding but not on speed.** Dense ~30B models read prompts 29–38× slower and generate
   2.6–5.4× slower than on the 4090. An 80K-token prompt waits 16–18 minutes for the first token. Qwen4, a
-  mixture-of-experts model, cuts that to about 5 minutes and generates ~35 tok/s.
+  mixture-of-experts model, cuts that to about 6 minutes, generates ~36 t/s, and scored 15/15 on coding.
 
 ## Data
 

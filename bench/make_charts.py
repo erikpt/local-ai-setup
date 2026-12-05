@@ -46,12 +46,15 @@ R4090 = [r for r in R4090_ALL
          if not re.search(r"-\d+k-kv\d$", r["model"])]  # KV-cache bench variants: in QWEN4-4090.md, not here
 SPEED = latest(R4090, "speed", lambda v: isinstance(v.get("80k"), dict))
 CODE = latest(R4090, "code")
+# Qwen4's standard 128K run was its cold first load; show the warm 128K re-measurement (same config) instead.
+if "qwen4-35b-a3b-128k-kv8" in SPEED_ALL:
+    SPEED["qwen4-35b-a3b"] = SPEED_ALL["qwen4-35b-a3b-128k-kv8"]
 MAC = {r["model"]: r for r in rows(LMS / "results.jsonl")}
-MAC_NAMES = {"unsloth/qwen4-35b-a3b": "qwen4-35b-a3b", "meta/muse-glimmer": "muse-glimmer",
+MAC_NAMES = {"qwen4-35b-a3b@iq4_xs": "qwen4 (IQ4_XS)", "unsloth/qwen4-35b-a3b": "qwen4 (Q3_K_XL)", "meta/muse-glimmer": "muse-glimmer",
              "google/gemma-4-31b-qat": "gemma-4-31b-qat", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 # Mac model -> the 4090 run to compare with. Qwen4: the warm 256K/8-bit run, the same context the Mac used (the
 # original 128K run was measured on a cold first load).
-MAC_TO_4090 = {"unsloth/qwen4-35b-a3b": "qwen4-35b-a3b-256k-kv8", "meta/muse-glimmer": "muse-glimmer-30b",
+MAC_TO_4090 = {"qwen4-35b-a3b@iq4_xs": "qwen4-35b-a3b-256k-kv8", "unsloth/qwen4-35b-a3b": "qwen4-35b-a3b-256k-kv8", "meta/muse-glimmer": "muse-glimmer-30b",
                "google/gemma-4-31b-qat": "gemma-4-31b", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 
 
@@ -220,7 +223,41 @@ def charts_qwen4():
          [lab(r) for r in runs], [("first token", BLUE, [r["ttft_s"] for r in runs])], unit=" s")
 
 
+def charts_kv_coding():
+    """Qwen4 50-sample coding by KV-cache configuration (rows with 50 samples)."""
+    cfg = {"qwen4-35b-a3b-128k-kv8": "128K context, 8-bit KV", "qwen4-35b-a3b-256k-kv8": "256K context, 8-bit KV",
+           "qwen4-35b-a3b-384k-kv4": "384K context, 4-bit KV"}
+    got = {}
+    for r in R4090_ALL:
+        c = r.get("code")
+        if r["model"] in cfg and isinstance(c, dict) and c.get("of") == 50:
+            got[r["model"]] = c["score"]
+    if len(got) < len(cfg):
+        return
+    hbar("qwen4-4090-kv-coding", "Qwen4 35B-A3B: coding by KV cache (RTX 4090)",
+         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.",
+         list(cfg.values()), [("passed", BLUE, [got[m] for m in cfg])], xmax=50)
+
+
+def charts_compare():
+    """Qwen4, the same UD-IQ4_XS file at 256K context on both machines."""
+    g, m = SPEED_ALL.get("qwen4-35b-a3b-256k-kv8"), MAC.get("qwen4-35b-a3b@iq4_xs", {}).get("speed")
+    if not (g and m):
+        return
+    cats = ["~11K-token prompt", "~80K-token prompt"]
+    hbar("qwen4-compare-generation", "Qwen4 35B-A3B: generation speed, RTX 4090 vs Mac mini M4 Pro",
+         "Same UD-IQ4_XS file, 256K context. Tokens/second while answering. Higher is better.",
+         cats, [("RTX 4090", BLUE, [g["11k"]["gen"], g["80k"]["gen"]]),
+                ("Mac mini M4 Pro", ORANGE, [m["11k"]["gen"], m["80k"]["gen"]])], unit=" t/s")
+    hbar("qwen4-compare-first-token", "Qwen4 35B-A3B: wait for the first token, RTX 4090 vs Mac mini M4 Pro",
+         "Same UD-IQ4_XS file, 256K context. Seconds to read the prompt. Lower is better.",
+         cats, [("RTX 4090", BLUE, [g["11k"]["ttft_s"], g["80k"]["ttft_s"]]),
+                ("Mac mini M4 Pro", ORANGE, [m["11k"]["ttft_s"], m["80k"]["ttft_s"]])], unit=" s")
+
+
 if __name__ == "__main__":
     charts_4090()
     charts_mac()
     charts_qwen4()
+    charts_kv_coding()
+    charts_compare()

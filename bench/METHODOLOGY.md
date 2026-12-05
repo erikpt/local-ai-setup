@@ -85,7 +85,20 @@ reported separately, not counted as refusals.
 - **Two llama.cpp builds.** Coding and refusals ran on `d89651a` (Qwen4: `66f43d51`); the speed table was re-measured on
   `66f43d51` for every model still on the server. HauhauCS and wangzhang Gemma speeds are from `d89651a`.
 
-## LM Studio (Mac) runs
+## KV-cache quality tests (Qwen4, 2026-12-05)
+
+Added to answer whether a 4-bit KV cache hurts quality. Results: [results/QWEN4-4090.md](results/QWEN4-4090.md#8-bit-vs-4-bit-kv-cache-does-4-bit-hurt-quality).
+
+- **Output drift** ([`kv-quality.sh`](kv-quality.sh)): `llama-perplexity` runs ~1M characters of llama.cpp source
+  through the model with a 16-bit KV cache, saving every next-token distribution, then with 8-bit and 4-bit caches,
+  reporting KL divergence, perplexity and how often the top token matches. Four 32K-token chunks (65,536 scored tokens);
+  larger chunks don't fit in 64 GB of RAM with Qwen4's 248K-token vocabulary.
+- **Long-context recall** ([`needle.py`](needle.py)): 5 facts hidden as source comments at 5–95% depth of a
+  ~240K or ~370K-token document, among the source's own `// NOTE:` comments; the model must list all 5. A fact counts if
+  its name and code are on the same line of the answer. Results: `results/data/needle.jsonl`.
+- **More coding samples**: `BENCH_SAMPLES=10` gives 50 samples per configuration instead of 15.
+
+
 
 [`bench_lmstudio.py`](bench_lmstudio.py) imports `bench.py` and runs the same three tests against LM Studio's
 `/api/v0/chat/completions`. What differs:

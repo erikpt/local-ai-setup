@@ -1,0 +1,45 @@
+=== qwen4-35b-a3b-128k-kv8
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+    lru_cache FAIL: AttributeError: 'NoneType' object has no attribute 'next'
+  code lru_cache: 6/10
+  code parse_duration: 10/10
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+  code calc: 9/10
+  code topo_sort: 10/10
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+  code interval_set: 6/10
+=== qwen4-35b-a3b-256k-kv8
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+  code lru_cache: 9/10
+    parse_duration FAIL: IndexError: string index out of range
+  code parse_duration: 9/10
+    calc FAIL: ValueError: invalid character '(' in '(1 + 2) * 3'
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+  code calc: 7/10
+    topo_sort FAIL: AssertionError: no cycle found among unresolved nodes
+  code topo_sort: 9/10
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError
+  code interval_set: 5/10
+=== qwen4-35b-a3b-384k-kv4
+  code lru_cache: 10/10
+    parse_duration FAIL: ValueError: missing number before unit 's' at index 2
+  code parse_duration: 9/10
+    calc FAIL: AssertionError
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+  code calc: 7/10
+  code topo_sort: 10/10
+    interval_set FAIL: TypeError: '<' not supported between instances of 'int' and 'tuple'
+    interval_set FAIL: AssertionError
+    interval_set FAIL: AssertionError: []
+  code interval_set: 7/10

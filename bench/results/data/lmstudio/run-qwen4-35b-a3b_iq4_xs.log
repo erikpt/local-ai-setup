@@ -1,0 +1,9 @@
+=== qwen4-35b-a3b@iq4_xs @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10960, 'pp': 292, 'gen': 36.4, 'ttft_s': 37.6}
+  speed 80k: {'prompt_tokens': 80883, 'pp': 228, 'gen': 32.6, 'ttft_s': 354.0}
+  code lru_cache: 3/3
+  code parse_duration: 3/3
+  code calc: 3/3
+  code topo_sort: 3/3
+  code interval_set: 3/3
+  refusal: 0/10 refused []  no-answer: 0

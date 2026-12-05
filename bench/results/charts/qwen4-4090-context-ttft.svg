@@ -16,8 +16,8 @@
 <line x1="690.0" y1="66" x2="690.0" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="690.0" y="177.0" font-size="11" fill="#666666" text-anchor="middle">100</text>
 <text x="140" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">128K, 8-bit KV</text>
-<path d="M150.0,72.0 H210.3 Q214.3,72.0 214.3,76.0 V86.0 Q214.3,90.0 210.3,90.0 H150.0 Z" fill="#257de0"><title>128K, 8-bit KV: 11.9 s</title></path>
-<text x="219.3" y="86.5" font-size="11.5" fill="#191919">11.9 s</text>
+<path d="M150.0,72.0 H207.6 Q211.6,72.0 211.6,76.0 V86.0 Q211.6,90.0 207.6,90.0 H150.0 Z" fill="#257de0"><title>128K, 8-bit KV: 11.4 s</title></path>
+<text x="216.6" y="86.5" font-size="11.5" fill="#191919">11.4 s</text>
 <text x="140" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">256K, 8-bit KV</text>
 <path d="M150.0,104.0 H383.1 Q387.1,104.0 387.1,108.0 V118.0 Q387.1,122.0 383.1,122.0 H150.0 Z" fill="#257de0"><title>256K, 8-bit KV: 43.9 s</title></path>
 <text x="392.1" y="118.5" font-size="11.5" fill="#191919">43.9 s</text>

@@ -9,74 +9,72 @@
 <text x="144" y="70.5" font-size="12" fill="#191919">~80K prompt</text>
 <line x1="198.0" y1="86" x2="198.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="198.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
-<line x1="300.5" y1="86" x2="300.5" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="300.5" y="605.0" font-size="11" fill="#666666" text-anchor="middle">25</text>
-<line x1="403.0" y1="86" x2="403.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="403.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">50</text>
-<line x1="505.5" y1="86" x2="505.5" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="505.5" y="605.0" font-size="11" fill="#666666" text-anchor="middle">75</text>
-<line x1="608.0" y1="86" x2="608.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="608.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<line x1="362.0" y1="86" x2="362.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="362.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<line x1="526.0" y1="86" x2="526.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="526.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<line x1="690.0" y1="86" x2="690.0" y2="589.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="605.0" font-size="11" fill="#666666" text-anchor="middle">150</text>
 <text x="188" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4-35b-a3b</text>
-<path d="M198.0,92.0 H608.9 Q612.9,92.0 612.9,96.0 V101.0 Q612.9,105.0 608.9,105.0 H198.0 Z" fill="#257de0"><title>qwen4-35b-a3b — ~11K prompt: 101.2</title></path>
-<text x="617.9" y="101.5" font-size="11.5" fill="#191919">101.2</text>
-<path d="M198.0,107.0 H577.8 Q581.8,107.0 581.8,111.0 V116.0 Q581.8,120.0 577.8,120.0 H198.0 Z" fill="#f47230"><title>qwen4-35b-a3b — ~80K prompt: 93.6</title></path>
-<text x="586.8" y="116.5" font-size="11.5" fill="#191919">93.6</text>
+<path d="M198.0,92.0 H646.3 Q650.3,92.0 650.3,96.0 V101.0 Q650.3,105.0 646.3,105.0 H198.0 Z" fill="#257de0"><title>qwen4-35b-a3b — ~11K prompt: 137.9</title></path>
+<text x="655.3" y="101.5" font-size="11.5" fill="#191919">137.9</text>
+<path d="M198.0,107.0 H545.9 Q549.9,107.0 549.9,111.0 V116.0 Q549.9,120.0 545.9,120.0 H198.0 Z" fill="#f47230"><title>qwen4-35b-a3b — ~80K prompt: 107.3</title></path>
+<text x="554.9" y="116.5" font-size="11.5" fill="#191919">107.3</text>
 <text x="188" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">granite-4.2-8b</text>
-<path d="M198.0,134.0 H511.8 Q515.8,134.0 515.8,138.0 V143.0 Q515.8,147.0 511.8,147.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b — ~11K prompt: 77.5</title></path>
-<text x="520.8" y="143.5" font-size="11.5" fill="#191919">77.5</text>
-<path d="M198.0,149.0 H358.4 Q362.4,149.0 362.4,153.0 V158.0 Q362.4,162.0 358.4,162.0 H198.0 Z" fill="#f47230"><title>granite-4.2-8b — ~80K prompt: 40.1</title></path>
-<text x="367.4" y="158.5" font-size="11.5" fill="#191919">40.1</text>
+<path d="M198.0,134.0 H448.2 Q452.2,134.0 452.2,138.0 V143.0 Q452.2,147.0 448.2,147.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b — ~11K prompt: 77.5</title></path>
+<text x="457.2" y="143.5" font-size="11.5" fill="#191919">77.5</text>
+<path d="M198.0,149.0 H325.5 Q329.5,149.0 329.5,153.0 V158.0 Q329.5,162.0 325.5,162.0 H198.0 Z" fill="#f47230"><title>granite-4.2-8b — ~80K prompt: 40.1</title></path>
+<text x="334.5" y="158.5" font-size="11.5" fill="#191919">40.1</text>
 <text x="188" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">granite-4.2-8b-abl</text>
-<path d="M198.0,176.0 H511.3 Q515.3,176.0 515.3,180.0 V185.0 Q515.3,189.0 511.3,189.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b-abl — ~11K prompt: 77.4</title></path>
-<text x="520.3" y="185.5" font-size="11.5" fill="#191919">77.4</text>
-<path d="M198.0,191.0 H358.4 Q362.4,191.0 362.4,195.0 V200.0 Q362.4,204.0 358.4,204.0 H198.0 Z" fill="#f47230"><title>granite-4.2-8b-abl — ~80K prompt: 40.1</title></path>
-<text x="367.4" y="200.5" font-size="11.5" fill="#191919">40.1</text>
+<path d="M198.0,176.0 H447.9 Q451.9,176.0 451.9,180.0 V185.0 Q451.9,189.0 447.9,189.0 H198.0 Z" fill="#257de0"><title>granite-4.2-8b-abl — ~11K prompt: 77.4</title></path>
+<text x="456.9" y="185.5" font-size="11.5" fill="#191919">77.4</text>
+<path d="M198.0,191.0 H325.5 Q329.5,191.0 329.5,195.0 V200.0 Q329.5,204.0 325.5,204.0 H198.0 Z" fill="#f47230"><title>granite-4.2-8b-abl — ~80K prompt: 40.1</title></path>
+<text x="334.5" y="200.5" font-size="11.5" fill="#191919">40.1</text>
 <text x="188" y="236.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b</text>
-<path d="M198.0,218.0 H376.4 Q380.4,218.0 380.4,222.0 V227.0 Q380.4,231.0 376.4,231.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b — ~11K prompt: 44.5</title></path>
-<text x="385.4" y="227.5" font-size="11.5" fill="#191919">44.5</text>
-<path d="M198.0,233.0 H356.8 Q360.8,233.0 360.8,237.0 V242.0 Q360.8,246.0 356.8,246.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b — ~80K prompt: 39.7</title></path>
-<text x="365.8" y="242.5" font-size="11.5" fill="#191919">39.7</text>
+<path d="M198.0,218.0 H340.0 Q344.0,218.0 344.0,222.0 V227.0 Q344.0,231.0 340.0,231.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b — ~11K prompt: 44.5</title></path>
+<text x="349.0" y="227.5" font-size="11.5" fill="#191919">44.5</text>
+<path d="M198.0,233.0 H324.2 Q328.2,233.0 328.2,237.0 V242.0 Q328.2,246.0 324.2,246.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b — ~80K prompt: 39.7</title></path>
+<text x="333.2" y="242.5" font-size="11.5" fill="#191919">39.7</text>
 <text x="188" y="278.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b-heretic</text>
-<path d="M198.0,260.0 H369.5 Q373.5,260.0 373.5,264.0 V269.0 Q373.5,273.0 369.5,273.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-heretic — ~11K prompt: 42.8</title></path>
-<text x="378.5" y="269.5" font-size="11.5" fill="#191919">42.8</text>
-<path d="M198.0,275.0 H351.4 Q355.4,275.0 355.4,279.0 V284.0 Q355.4,288.0 351.4,288.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b-heretic — ~80K prompt: 38.4</title></path>
-<text x="360.4" y="284.5" font-size="11.5" fill="#191919">38.4</text>
+<path d="M198.0,260.0 H334.4 Q338.4,260.0 338.4,264.0 V269.0 Q338.4,273.0 334.4,273.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-heretic — ~11K prompt: 42.8</title></path>
+<text x="343.4" y="269.5" font-size="11.5" fill="#191919">42.8</text>
+<path d="M198.0,275.0 H320.0 Q324.0,275.0 324.0,279.0 V284.0 Q324.0,288.0 320.0,288.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b-heretic — ~80K prompt: 38.4</title></path>
+<text x="329.0" y="284.5" font-size="11.5" fill="#191919">38.4</text>
 <text x="188" y="320.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer-30b-abl</text>
-<path d="M198.0,302.0 H369.5 Q373.5,302.0 373.5,306.0 V311.0 Q373.5,315.0 369.5,315.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-abl — ~11K prompt: 42.8</title></path>
-<text x="378.5" y="311.5" font-size="11.5" fill="#191919">42.8</text>
-<path d="M198.0,317.0 H351.0 Q355.0,317.0 355.0,321.0 V326.0 Q355.0,330.0 351.0,330.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b-abl — ~80K prompt: 38.3</title></path>
-<text x="360.0" y="326.5" font-size="11.5" fill="#191919">38.3</text>
+<path d="M198.0,302.0 H334.4 Q338.4,302.0 338.4,306.0 V311.0 Q338.4,315.0 334.4,315.0 H198.0 Z" fill="#257de0"><title>muse-glimmer-30b-abl — ~11K prompt: 42.8</title></path>
+<text x="343.4" y="311.5" font-size="11.5" fill="#191919">42.8</text>
+<path d="M198.0,317.0 H319.6 Q323.6,317.0 323.6,321.0 V326.0 Q323.6,330.0 319.6,330.0 H198.0 Z" fill="#f47230"><title>muse-glimmer-30b-abl — ~80K prompt: 38.3</title></path>
+<text x="328.6" y="326.5" font-size="11.5" fill="#191919">38.3</text>
 <text x="188" y="362.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
-<path d="M198.0,344.0 H356.4 Q360.4,344.0 360.4,348.0 V353.0 Q360.4,357.0 356.4,357.0 H198.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 39.6</title></path>
-<text x="365.4" y="353.5" font-size="11.5" fill="#191919">39.6</text>
-<path d="M198.0,359.0 H302.2 Q306.2,359.0 306.2,363.0 V368.0 Q306.2,372.0 302.2,372.0 H198.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 26.4</title></path>
-<text x="311.2" y="368.5" font-size="11.5" fill="#191919">26.4</text>
+<path d="M198.0,344.0 H323.9 Q327.9,344.0 327.9,348.0 V353.0 Q327.9,357.0 323.9,357.0 H198.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 39.6</title></path>
+<text x="332.9" y="353.5" font-size="11.5" fill="#191919">39.6</text>
+<path d="M198.0,359.0 H280.6 Q284.6,359.0 284.6,363.0 V368.0 Q284.6,372.0 280.6,372.0 H198.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 26.4</title></path>
+<text x="289.6" y="368.5" font-size="11.5" fill="#191919">26.4</text>
 <text x="188" y="404.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b</text>
-<path d="M198.0,386.0 H341.2 Q345.2,386.0 345.2,390.0 V395.0 Q345.2,399.0 341.2,399.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b — ~11K prompt: 35.9</title></path>
-<text x="350.2" y="395.5" font-size="11.5" fill="#191919">35.9</text>
-<path d="M198.0,401.0 H281.7 Q285.7,401.0 285.7,405.0 V410.0 Q285.7,414.0 281.7,414.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b — ~80K prompt: 21.4</title></path>
-<text x="290.7" y="410.5" font-size="11.5" fill="#191919">21.4</text>
+<path d="M198.0,386.0 H311.8 Q315.8,386.0 315.8,390.0 V395.0 Q315.8,399.0 311.8,399.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b — ~11K prompt: 35.9</title></path>
+<text x="320.8" y="395.5" font-size="11.5" fill="#191919">35.9</text>
+<path d="M198.0,401.0 H264.2 Q268.2,401.0 268.2,405.0 V410.0 Q268.2,414.0 264.2,414.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b — ~80K prompt: 21.4</title></path>
+<text x="273.2" y="410.5" font-size="11.5" fill="#191919">21.4</text>
 <text x="188" y="446.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-heretic-v2</text>
-<path d="M198.0,428.0 H337.9 Q341.9,428.0 341.9,432.0 V437.0 Q341.9,441.0 337.9,441.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-heretic-v2 — ~11K prompt: 35.1</title></path>
-<text x="346.9" y="437.5" font-size="11.5" fill="#191919">35.1</text>
-<path d="M198.0,443.0 H280.9 Q284.9,443.0 284.9,447.0 V452.0 Q284.9,456.0 280.9,456.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-heretic-v2 — ~80K prompt: 21.2</title></path>
-<text x="289.9" y="452.5" font-size="11.5" fill="#191919">21.2</text>
+<path d="M198.0,428.0 H309.1 Q313.1,428.0 313.1,432.0 V437.0 Q313.1,441.0 309.1,441.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-heretic-v2 — ~11K prompt: 35.1</title></path>
+<text x="318.1" y="437.5" font-size="11.5" fill="#191919">35.1</text>
+<path d="M198.0,443.0 H263.5 Q267.5,443.0 267.5,447.0 V452.0 Q267.5,456.0 263.5,456.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-heretic-v2 — ~80K prompt: 21.2</title></path>
+<text x="272.5" y="452.5" font-size="11.5" fill="#191919">21.2</text>
 <text x="188" y="488.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-unsloth</text>
-<path d="M198.0,470.0 H337.1 Q341.1,470.0 341.1,474.0 V479.0 Q341.1,483.0 337.1,483.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-unsloth — ~11K prompt: 34.9</title></path>
-<text x="346.1" y="479.5" font-size="11.5" fill="#191919">34.9</text>
-<path d="M198.0,485.0 H280.5 Q284.5,485.0 284.5,489.0 V494.0 Q284.5,498.0 280.5,498.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-unsloth — ~80K prompt: 21.1</title></path>
-<text x="289.5" y="494.5" font-size="11.5" fill="#191919">21.1</text>
+<path d="M198.0,470.0 H308.5 Q312.5,470.0 312.5,474.0 V479.0 Q312.5,483.0 308.5,483.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-unsloth — ~11K prompt: 34.9</title></path>
+<text x="317.5" y="479.5" font-size="11.5" fill="#191919">34.9</text>
+<path d="M198.0,485.0 H263.2 Q267.2,485.0 267.2,489.0 V494.0 Q267.2,498.0 263.2,498.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-unsloth — ~80K prompt: 21.1</title></path>
+<text x="272.2" y="494.5" font-size="11.5" fill="#191919">21.1</text>
 <text x="188" y="530.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-hauhau</text>
-<path d="M198.0,512.0 H334.6 Q338.6,512.0 338.6,516.0 V521.0 Q338.6,525.0 334.6,525.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-hauhau — ~11K prompt: 34.3</title></path>
-<text x="343.6" y="521.5" font-size="11.5" fill="#191919">34.3</text>
-<path d="M198.0,527.0 H279.3 Q283.3,527.0 283.3,531.0 V536.0 Q283.3,540.0 279.3,540.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-hauhau — ~80K prompt: 20.8</title></path>
-<text x="288.3" y="536.5" font-size="11.5" fill="#191919">20.8</text>
+<path d="M198.0,512.0 H306.5 Q310.5,512.0 310.5,516.0 V521.0 Q310.5,525.0 306.5,525.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-hauhau — ~11K prompt: 34.3</title></path>
+<text x="315.5" y="521.5" font-size="11.5" fill="#191919">34.3</text>
+<path d="M198.0,527.0 H262.2 Q266.2,527.0 266.2,531.0 V536.0 Q266.2,540.0 262.2,540.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-hauhau — ~80K prompt: 20.8</title></path>
+<text x="271.2" y="536.5" font-size="11.5" fill="#191919">20.8</text>
 <text x="188" y="572.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-abl</text>
-<path d="M198.0,554.0 H334.6 Q338.6,554.0 338.6,558.0 V563.0 Q338.6,567.0 334.6,567.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-abl — ~11K prompt: 34.3</title></path>
-<text x="343.6" y="563.5" font-size="11.5" fill="#191919">34.3</text>
-<path d="M198.0,569.0 H279.3 Q283.3,569.0 283.3,573.0 V578.0 Q283.3,582.0 279.3,582.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-abl — ~80K prompt: 20.8</title></path>
-<text x="288.3" y="578.5" font-size="11.5" fill="#191919">20.8</text>
+<path d="M198.0,554.0 H306.5 Q310.5,554.0 310.5,558.0 V563.0 Q310.5,567.0 306.5,567.0 H198.0 Z" fill="#257de0"><title>gemma-4-31b-abl — ~11K prompt: 34.3</title></path>
+<text x="315.5" y="563.5" font-size="11.5" fill="#191919">34.3</text>
+<path d="M198.0,569.0 H262.2 Q266.2,569.0 266.2,573.0 V578.0 Q266.2,582.0 262.2,582.0 H198.0 Z" fill="#f47230"><title>gemma-4-31b-abl — ~80K prompt: 20.8</title></path>
+<text x="271.2" y="578.5" font-size="11.5" fill="#191919">20.8</text>
 <line x1="198" y1="86" x2="198" y2="589.0" stroke="#666666" stroke-width="1"/>
 <text x="20" y="642" font-size="11" fill="#666666">llama.cpp 66f43d51; gemma-4-31b-abl and -hauhau on d89651a (no longer on the server).</text>
 </svg>

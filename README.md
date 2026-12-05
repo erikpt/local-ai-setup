@@ -23,7 +23,7 @@ clients (OpenCode, Hermes, curl, browser)
   access control, security and lessons learned.
 - **[bench/results/](bench/results/README.md)** — benchmark of 12 open-weight LLMs (Qwen4, Qwen3.8, IBM Granite,
   Meta Muse Glimmer, Google Gemma and uncensored variants) on the RTX 4090, and 4 on a Mac under LM Studio: speed,
-  unit-tested coding, refusals, with charts. Short version: **Qwen4 35B-A3B** is by far the fastest (~100 tok/s, up
+  unit-tested coding, refusals, with charts. Short version: **Qwen4 35B-A3B** is by far the fastest (~138 t/s, up
   to 384K context on the 4090); **Muse Glimmer 30B** and **Gemma 4 31B** have perfect coding scores. Harness in
   [bench/](bench/), methodology and caveats in [bench/METHODOLOGY.md](bench/METHODOLOGY.md).
 - **[ARCHIVE.md](ARCHIVE.md)**: the offline model archive: what's in each tier, how `dl-archive.sh` downloads,
