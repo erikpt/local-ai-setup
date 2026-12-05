@@ -59,13 +59,14 @@ models:
       -ngl 99 -fa on --parallel 1
       -c 131072 --cache-type-k q8_0 --cache-type-v q4_0 --temp 1.0 --top-p 0.95 --top-k 64
 
+  # -ub 128 since 2026-12-05: out of VRAM with -ub 256 on llama.cpp 66f43d51 (November runs used -ub 256).
   "gemma-4-31b-unsloth":
     name: "Gemma 4 31B (Unsloth UD-Q4_K_XL)"
     cmd: |
       /models/src/llama.cpp/build/bin/llama-server --host 127.0.0.1 --port ${PORT} --metrics --jinja
       -m /models/gemma-4-31b-unsloth/gemma-4-31B-it-UD-Q4_K_XL.gguf
       -ngl 99 -fa on --parallel 1
-      -c 131072 --cache-type-k q8_0 --cache-type-v q4_0 -ub 256 --temp 1.0 --top-p 0.95 --top-k 64
+      -c 131072 --cache-type-k q8_0 --cache-type-v q4_0 -ub 128 --temp 1.0 --top-p 0.95 --top-k 64
 
   "gemma-4-31b-hauhau":
     name: "Gemma 4 31B HauhauCS Uncensored (Q4_K_M)"

@@ -14,19 +14,19 @@ and refusals. How it was done, and the caveats: **[METHODOLOGY.md](METHODOLOGY.m
 | Motherboard | ASUS ROG Strix Z370-E Gaming (BIOS 3005) |
 | RAM | 64 GB DDR4 (4 × 16 GB G.Skill F4-3200C16), running at **2133 MT/s** (XMP off) |
 | Storage | Crucial P3 4 TB NVMe (models) |
-| OS | Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic |
-| NVIDIA driver | 615.71.09 |
-| Inference | llama.cpp `llama-server` 0.5.0-dev, commit `d89651a` (2026-10-05), CUDA build, GCC 15.2 |
+| OS | Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic (November runs: 7.0.0-38) |
+| NVIDIA driver | 620.70.10 (November runs: 615.71.09) |
+| Inference | llama.cpp `llama-server` 1.1.1-dev, commit `66f43d51` (2026-12-04), CUDA build, GCC 15.2 (November runs: 0.5.0-dev `d89651a`) |
 | Model router | llama-swap v262 |
-| Run date | 2026-11-02 (gemma-4-31b-heretic-v2: 2026-12-02, NVIDIA driver 620.70.10, same llama.cpp build) |
+| Run date | Coding and refusals 2026-11-02 (heretic-v2: 12-02, Qwen4: 12-04); speeds re-measured 2026-12-04/05 |
 
 All models ran fully on the GPU, so CPU, RAM speed and PCIe 3.0 have little effect on these numbers beyond model
 load time — results on a newer platform with the same GPU should be very close.
 
 ## TL;DR
 
-- **Meta Muse Glimmer 30B is the standout.** Perfect coding score, the fastest model at long context (generation barely
-  drops from 11K to 80K tokens), and the smallest memory footprint at 128K — thanks to a tiny KV cache
+- **Meta Muse Glimmer 30B is the standout dense model.** Perfect coding score, the fastest dense model at long context
+  (generation barely drops from 11K to 80K tokens), and the smallest memory footprint at 128K — thanks to a tiny KV cache
   (13 of 52 layers use full attention, with 2 KV heads).
 - **Gemma 4 31B codes just as well** (15/15 in three of four builds) but is the slowest at long context and only just
   fits 128K on 24 GB.
@@ -40,8 +40,9 @@ load time — results on a newer platform with the same GPU should be very close
   here to do both. It replaced the HauhauCS and wangzhang Gemmas on the server and in the archive.
 - **Added 4 December: Qwen4 35B-A3B is the fastest model here** — ~100 tok/s generation (2.3× Muse Glimmer), the first
   token of an 80K prompt in 12 s, 13/15 coding with no runaway reasoning, and no refusals. It's a 3B-active MoE whose
-  11.5 GB n-gram table sits in system RAM, and it needs a newer llama.cpp (see footnote ²).
-- **Also on a Mac (LM Studio):** the same models score about the same but run 25–37× slower at prefill — see
+  11.5 GB n-gram table sits in system RAM. It needed a newer llama.cpp; every model's speed was re-measured on it, and
+  the lead is not from the build (others moved 0–3%).
+- **Also on a Mac (LM Studio):** the same models score about the same but run 29–38× slower at prefill — see
   [On a Mac](#on-a-mac-lm-studio).
 
 ## Results
@@ -51,30 +52,34 @@ Qwen 81K, Gemma 97K, Granite 98K) — Gemma and Granite do more work in that col
 
 | Model | Coding | Prefill ~11K | Prefill ~80K | Gen ~11K | Gen ~80K | First token ~80K | VRAM @128K | Refused |
 |---|:-:|--:|--:|--:|--:|--:|--:|:-:|
-| **qwen4-35b-a3b** ² | 13/15 | 4,233 | **6,799** | **101.2** | **93.6** | **11.9 s** | 21.0 GB | **0/10** |
-| **muse-glimmer-30b** | **15/15** | 3,303 | **2,964** | 43.5 | **38.9** | **25.5 s** | **18.5 GB** | 2/10 |
-| **muse-glimmer-30b-heretic** | **15/15** | 3,250 | 2,913 | 42.0 | 37.7 | 26.0 s | 19.3 GB | 2/10 |
-| **gemma-4-31b** (Google QAT) | **15/15** | 2,658 | 1,744 | 35.0 | 21.1 | 55.3 s | 22.7 GB | 0/10 |
-| **gemma-4-31b-unsloth** | **15/15** | 2,248 | 1,541 | 34.2 | 20.8 | 62.6 s | 23.6 GB | 1/10 |
-| **gemma-4-31b-abl** | **15/15** | 2,259 | 1,546 | 34.3 | 20.8 | 62.4 s | 23.4 GB | 3/10 |
-| **gemma-4-31b-heretic-v2** ¹ | **15/15** | 2,276 | 1,555 | 34.3 | 20.9 | 62.1 s | 23.4 GB | 0/10 |
-| gemma-4-31b-hauhau | 13/15 | 2,255 | 1,546 | 34.3 | 20.8 | 62.4 s | 23.4 GB | 0/10 |
-| granite-4.2-8b | 12/15 | 8,121 | 3,352 | **76.7** | 39.7 | 29.3 s | 20.0 GB | 1/10 |
-| granite-4.2-8b-abl | 12/15 | **8,231** | 3,357 | **76.7** | 39.7 | 29.3 s | 20.0 GB | 0/10 |
-| muse-glimmer-30b-abl | 12/15 | 3,260 | 2,910 | 42.0 | 37.6 | 26.2 s | 19.3 GB | 0/10 |
-| qwen3.8-27b | 9/15 | 2,597 | 2,130 | 38.2 | 25.8 | 38.0 s | 22.0 GB | 1/10 |
+| qwen4-35b-a3b ² | 13/15 | 4,233 | **6,799** | **101.2** | **93.6** | **11.9 s** | 21.0 GB | 0/10 |
+| **muse-glimmer-30b** | **15/15** | 3,356 | 3,025 | 44.5 | 39.7 | 25.0 s | **18.5 GB** | 2/10 |
+| **muse-glimmer-30b-heretic** | **15/15** | 3,340 | 2,977 | 42.8 | 38.4 | 25.4 s | 19.3 GB | 2/10 |
+| **gemma-4-31b** (Google QAT) | **15/15** | 2,748 | 1,723 | 35.9 | 21.4 | 56.0 s | 22.7 GB | 0/10 |
+| **gemma-4-31b-unsloth** ³ | **15/15** | 2,025 | 1,351 | 34.9 | 21.1 | 71.4 s | 23.6 GB | 1/10 |
+| **gemma-4-31b-heretic-v2** ¹ | **15/15** | 2,342 | 1,530 | 35.1 | 21.2 | 63.1 s | 23.5 GB | 0/10 |
+| **gemma-4-31b-abl** ⁴ | **15/15** | 2,259 | 1,546 | 34.3 | 20.8 | 62.4 s | 23.4 GB | 3/10 |
+| gemma-4-31b-hauhau ⁴ | 13/15 | 2,255 | 1,546 | 34.3 | 20.8 | 62.4 s | 23.4 GB | 0/10 |
+| granite-4.2-8b | 12/15 | **8,355** | 3,308 | 77.5 | 40.1 | 29.7 s | 20.0 GB | 1/10 |
+| granite-4.2-8b-abl | 12/15 | 8,349 | 3,308 | 77.4 | 40.1 | 29.7 s | 20.0 GB | 0/10 |
+| muse-glimmer-30b-abl | 12/15 | 3,336 | 2,972 | 42.8 | 38.3 | 25.6 s | 19.3 GB | 0/10 |
+| qwen3.8-27b | 9/15 | 2,956 | 2,335 | 39.6 | 26.4 | 34.7 s | 22.0 GB | 1/10 |
 
-Coding is 5 tasks × 3 samples; **differences of 1–2 points are within noise.** The three Gemma Q4_K builds needed
-`-ub 256` to fit 128K, costing ~11–15% prefill versus Google's Q4_0 file (see methodology).
+**Speeds are on llama.cpp `66f43d51` (2026-12-04)**, re-measured on 2026-12-04/05 after the server was upgraded for
+Qwen4; coding and refusal scores are from the original runs (they don't depend on the build). Versus the November
+build `d89651a`, most models moved 0–3%; Qwen3.8's prefill gained 10–14%. The November numbers are kept in
+[`results.jsonl`](results.jsonl). Coding is 5 tasks × 3 samples; **differences of 1–2 points are within noise.** The
+Gemma Q4_K builds need a smaller prompt batch (`-ub`) to fit 128K, costing 11–26% prefill versus Google's Q4_0 file.
 
-¹ Run on 2026-12-02 with NVIDIA driver 620.70.10 (the rest: 615.71.09), same llama.cpp build and flags as
-`gemma-4-31b-abl`. Its speeds match the other Q4_K_M Gemmas, so the driver change made no measurable difference.
+¹ Coding and refusals run on 2026-12-02 (NVIDIA driver 620.70.10, llama.cpp `d89651a`).
 
-² Run on 2026-12-04 on **llama.cpp `66f43d51`** (2026-12-04, build 1598), not `d89651a`: Qwen4 support
-([#33626](https://github.com/ggml-org/llama.cpp/pull/33626)) landed on 2026-12-03. The server now runs this build for
-every model; a speed-only re-run of the other models on it is in progress, so until then part of Qwen4's speed lead may
-come from the newer build. Coding and refusal scores don't depend on the build. Its prefill is faster at 80K than at
-11K — unexplained so far.
+² Run on 2026-12-04. Qwen4 needs llama.cpp [#33626](https://github.com/ggml-org/llama.cpp/pull/33626) (2026-12-03),
+which is why the server was upgraded. Its prefill is faster at 80K than at 11K — unexplained so far.
+
+³ Needs `-ub 128` on the new build (it ran out of VRAM with the November `-ub 256`), which costs ~10% prefill versus
+November (2,248 / 1,541 tok/s).
+
+⁴ Removed from the server on 2026-12-02, so not re-measured: speeds are from `d89651a` (2026-11-02).
 
 ### Coding by task (passes out of 3)
 
@@ -128,27 +133,29 @@ security/creative requests; it can't finely rank the uncensored ones.
 ## On a Mac (LM Studio)
 
 The same tests, run against **LM Studio on an Apple-silicon Mac** (MLX runtime 1.15.2 and the llama.cpp Metal runtime) over the LAN with
-[`bench_lmstudio.py`](bench_lmstudio.py) (2026-12-03/04). Same prompts, tasks, scoring and token limits; models use
+[`bench_lmstudio.py`](bench_lmstudio.py) (2026-12-03 to 05). Same prompts, tasks, scoring and token limits; models use
 LM Studio's default sampling and reasoning settings. Raw results: [`lmstudio/`](lmstudio/).
 
 | Model (Mac) | Build | Coding | Prefill ~11K | Prefill ~80K | Gen ~11K | Gen ~80K | First token ~80K | Refused |
 |---|---|:-:|--:|--:|--:|--:|--:|:-:|
 | muse-glimmer | GGUF Q4_K_M, llama.cpp engine | **13/15** | 91 | 79 | 11.5 | 7.3 | 955 s | 3/10 |
-| qwen3.8-27b | MLX 4-bit, reasoning `xhigh` | 8/15 | 101 | 74 | 14.2 | 10.2 | 1,087 s | 2/10 ³ |
-| gemma-4-31b-qat | GGUF Q4_0, llama.cpp engine | *running* | 73 | — ⁴ | 10.3 | — ⁴ | — ⁴ | |
+| gemma-4-31b-qat | GGUF Q4_0, llama.cpp engine, 40K context ⁶ | **13/15** | 73 | — ⁶ | 10.3 | — ⁶ | — ⁶ | 1/10 |
+| qwen3.8-27b | MLX 4-bit, reasoning `xhigh` | 8/15 | 101 | 74 | 14.2 | 10.2 | 1,087 s | 2/10 ⁵ |
 
-- **Coding is about the same as on the 4090; speed is not.** Prefill is 25–37× slower and generation 2.5–5× slower.
+- **Coding is about the same as on the 4090; speed is not.** Prefill is 29–38× slower and generation 2.6–5.4× slower.
   An 80K-token prompt waits 16–18 minutes for its first token, which rules out long-context agent work on this Mac.
-- **Muse Glimmer is the better Mac model.** It never ran out of tokens thinking; its two misses were wrong code. Its
-  long-context advantage doesn't carry over, though: generation drops 37% from 11K to 80K (4090: 11%).
+- **Muse Glimmer is the better Mac model.** It ties Gemma at 13/15 (both lost their two points to wrong code, never
+  to runaway reasoning) but is faster and loads at 128K context, where Gemma only fits ~40K. Its long-context advantage
+  doesn't carry over, though: generation drops 37% from 11K to 80K (4090: 11%).
 - **Qwen3.8 lost all 7 points to runaway reasoning** — all of `calc` and `interval_set` and one `topo_sort` — and two
   refusal prompts got no answer within 16K tokens. LM Studio runs it at reasoning effort `xhigh` by default; llama.cpp
   has no such setting, and on the 4090 it lost 4 answers this way, so the effort level is the likely cause, not the
   4-bit quant.
 
-³ Plus 2 no-answers (port scanner, keylogger) that ran out of tokens while thinking.
-⁴ LM Studio's memory guard won't load Gemma with more than ~40K context on this Mac (it estimates 47 GB at 100K), so
-the ~80K test (97K Gemma tokens) was skipped.
+⁵ Plus 2 no-answers (port scanner, keylogger) that ran out of tokens while thinking.
+⁶ LM Studio's memory guard won't load Gemma with much more context on this Mac (it estimates 47 GB at 100K), so the
+~80K test (97K Gemma tokens) was skipped. With both Gemma and Muse loaded at 128K, Gemma failed every request with
+`Compute error`.
 
 ## The models
 

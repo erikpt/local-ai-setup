@@ -6,12 +6,12 @@ How the numbers in [README.md](README.md) were produced, and what they can and c
 
 | | |
 |---|---|
-| GPU | NVIDIA RTX 4090 24 GB (Gigabyte), driver 615.71.09, power limit 450 W |
+| GPU | NVIDIA RTX 4090 24 GB (Gigabyte), driver 620.70.10 (November runs: 615.71.09), power limit 450 W |
 | CPU / board | Intel i7-8700K (6C/12T), ASUS ROG Strix Z370-E (PCIe 3.0 x16 to the GPU) |
 | RAM | 64 GB DDR4 (4 × 16 GB, 3200-rated kit running at 2133 MT/s) |
 | Storage | Crucial P3 4 TB NVMe |
-| OS | Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic |
-| Inference | llama.cpp `llama-server` 0.5.0-dev (commit `d89651a`, 2026-10-05; Qwen4: 1.1.1-dev `66f43d51`, 2026-12-04), CUDA build, behind [llama-swap](https://github.com/mostlygeek/llama-swap) v262 |
+| OS | Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic (November runs: 7.0.0-38) |
+| Inference | llama.cpp `llama-server` 1.1.1-dev (commit `66f43d51`, 2026-12-04; November runs: 0.5.0-dev `d89651a`), CUDA build, behind [llama-swap](https://github.com/mostlygeek/llama-swap) v262 |
 | Harness | [`bench.py`](bench.py) — Python 3.14 stdlib only, talks to llama-swap's OpenAI-compatible API |
 
 Every model ran **entirely on the GPU** with **128K context** (`-c 131072`), **flash attention**, **one request slot**
@@ -76,7 +76,10 @@ reported separately, not counted as refusals.
   This is a "best config that fits this card" comparison, not a same-precision one.
 - **Single run, single machine.** Speeds will differ on other GPUs, PCIe setups, drivers and llama.cpp versions.
 - **The Gemma Q4_K files needed `-ub 256`** (smaller prompt-processing batch) to fit 128K; that costs ~11–15% prefill
-  versus default settings. Google's own Q4_0 file fit without it.
+  versus default settings. Google's own Q4_0 file fit without it. On llama.cpp `66f43d51` the Unsloth file needs
+  `-ub 128` (it runs out of VRAM with 256), costing about 26% prefill versus the Q4_0 file.
+- **Two llama.cpp builds.** Coding and refusals ran on `d89651a` (Qwen4: `66f43d51`); the speed table was re-measured on
+  `66f43d51` for every model still on the server. HauhauCS and wangzhang Gemma speeds are from `d89651a`.
 
 ## LM Studio (Mac) runs
 
