@@ -4,8 +4,7 @@
 to local storage. It keeps a working copy of today's open models in case they become hard or impossible to download.
 That includes models too large for this server's RTX 4090.
 
-The archive lives on the TrueNAS iSCSI LUN mounted at `/archive`. See
-[Long-term model storage](README.md#long-term-model-storage-iscsi) in the README.
+The archive lives on the `/archive` volume.
 
 The script uses only `curl` and public APIs. Every download is pinned to an exact upstream commit and checked
 against its published SHA-256. An interrupted run resumes where it stopped.
@@ -29,7 +28,7 @@ The archive is split into **tiers**. You download any combination of them.
 | `xl` | Kimi K3.1 Pro. Opt-in only. | 1 | 1,561.4 GB |
 
 - `get` without tier names downloads every tier except `xl`: **5.76 TB**.
-- `get all` adds `xl`: **7.32 TB**, which leaves about 0.2 TB free on the 7.54 TB LUN.
+- `get all` adds `xl`: **7.32 TB**.
 
 Sizes come from the Hugging Face API, checked on 2026-12-02. To see the current numbers, run `./dl-archive.sh plan`.
 
@@ -238,37 +237,6 @@ replaces the pinned `info.json`.
 To serve a model from the archive, point llama-swap or `llama-server -m` at its GGUF under
 `/archive/models/hf/`, or copy the file to `/models` for faster loading.
 
-## Recovering from a storage failure
-
-If the NAS stops responding for longer than the iSCSI `replacement_timeout`, writes fail and XFS shuts down. After
-that, every access to `/archive` returns `Input/output error`. This happened twice on 2026-12-01 and 2026-12-02. The
-second time, the NAS's iSCSI service stopped accepting connections altogether.
-
-1. Confirm the cause in the kernel log:
-
-   ```bash
-   sudo dmesg -T | grep -E 'sda|iscsi|XFS' | tail -20
-   ```
-
-   Look for `session recovery timed out` followed by `Filesystem has been shut down`.
-
-2. Stop the download: `sudo screen -S archive -X quit`.
-3. Fix the NAS. Check its console for a crashed iSCSI service, memory exhaustion or a pool problem. Then confirm
-   the session is back: `sudo iscsiadm -m session -P 1 | grep State` should show `LOGGED_IN`.
-4. Mount the filesystem again. This replays the XFS journal:
-
-   ```bash
-   sudo umount /archive    # if it reports busy: sudo umount -l /archive
-   sudo mount /archive
-   ```
-
-   Only if the mount fails, check the filesystem without changing it: `sudo xfs_repair -n /dev/sda`.
-5. Delete files that were corrupted by the lost writes: `sudo ./dl-archive.sh verify`.
-6. Restart the download with the same `get` command. It resumes where it stopped.
-
-`replacement_timeout` is set to 600 seconds, so the NAS can stall for up to 10 minutes before writes fail.
-For the `iscsiadm` command, see the README.
-
 ## Known limitations
 
 - **Some models need software that isn't in a llama.cpp release yet:**
@@ -281,8 +249,6 @@ For the `iscsiadm` command, see the README.
   llama.cpp can use.
 - **Python packages aren't archived.** The tools tier holds source code. Installing ComfyUI, vLLM or Chatterbox
   still needs PyPI.
-- **Free space is tight.** `get all` leaves about 0.2 TB on the LUN. Before you add anything large, remove
-  something of similar size.
 - **Benchmark queue.** Two decisions wait on `bench/` results:
   - ISTA-DASLab's Qwen3.8-Flash-Next IQ3_S is in the archive on ISTA's measurements. If it scores badly, delete it and its abliterated copy (168 GB).
   - dealignai's Ornith 1.5 122B uncensored is left out until it's tested.

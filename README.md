@@ -27,7 +27,7 @@ clients (OpenCode, Hermes, curl, browser)
   to 384K context on the 4090); **Muse Glimmer 30B** and **Gemma 4 31B** have perfect coding scores. Harness in
   [bench/](bench/), methodology and caveats in [bench/METHODOLOGY.md](bench/METHODOLOGY.md).
 - **[ARCHIVE.md](ARCHIVE.md)**: the offline model archive: what's in each tier, how `dl-archive.sh` downloads,
-  verifies and audits it, and how to recover when the storage fails.
+  verifies and audits it.
 - **[samples/](samples/)** — unedited outputs from the image, video and voice models, with prompts and timings.
 
 ## What's in here
@@ -79,37 +79,10 @@ Per-model `llama-server` settings used for the benchmark (128K context, flash at
 [`llama-swap-media.yaml`](llama-swap-media.yaml) has the llama-swap entries that put ComfyUI and Chatterbox
 behind the same proxy as the LLMs.
 
-### Long-term model storage (iSCSI)
+### Model archive
 
-The archive written by `dl-archive.sh` ([ARCHIVE.md](ARCHIVE.md) explains what's in it and how to use it) lives on a TrueNAS iSCSI LUN, mounted at `/archive`
-(the script's default `DEST` is `/archive/models`). Fast local models stay on `/models`.
-
-- Portal `192.168.0.133:3260`, target `iqn.2005-10.org.freenas.ctl:model`, no CHAP.
-- The zvol is 7 TB: TrueNAS wouldn't allocate more than ~79% of the 10 TB pool to it.
-  The full set (`get all`, which includes `xl`) is ~7.3 TB, so only ~0.2 TB stays free.
-- XFS (label `archive`): 4 KiB filesystem blocks, 4 KiB logical sectors. The LUN reports
-  16 KiB physical sectors (the zvol's volblocksize). That is harmless for large GGUF files.
-
-```bash
-sudo systemctl start iscsid
-sudo iscsiadm -m discovery -t sendtargets -p 192.168.0.133
-sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 --login
-sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 \
-     --op update -n node.startup -v automatic     # log in again at boot
-sudo iscsiadm -m node -T iqn.2005-10.org.freenas.ctl:model -p 192.168.0.133 \
-     --op update -n node.session.timeo.replacement_timeout -v 600   # ride out NAS stalls up to 10 min
-sudo mkfs.xfs -L archive /dev/sda                 # first time only: destroys the LUN's contents
-sudo mkdir -p /archive
-echo "UUID=$(sudo blkid -s UUID -o value /dev/sda) /archive xfs _netdev,nofail,noatime 0 0" | sudo tee -a /etc/fstab
-sudo mount /archive
-```
-
-The default `replacement_timeout` is 120 s. On 2026-12-01 the NAS stalled for ~227 s during a download, the
-writes failed, and XFS shut down (`umount` + `mount` recovered it; `dl-archive.sh verify` then deleted the corrupted files for
-re-download). With 600 s, writes wait for the NAS instead of failing.
-
-Check the device name with `lsblk` before running `mkfs.xfs`; `/dev/sdX` can change between
-logins, which is why `/etc/fstab` uses the UUID. `nofail` keeps the machine booting if the NAS is down.
+`dl-archive.sh` writes the offline model archive to the `/archive` volume (its default `DEST` is `/archive/models`).
+[ARCHIVE.md](ARCHIVE.md) explains what's in it and how to use it. Fast local models stay on `/models`.
 
 ## Quick start
 

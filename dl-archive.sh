@@ -143,7 +143,7 @@ originals  Qwen/Qwen3.8-Flash-Next-FP8             *                            
 originals  nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16  *                                              #  65.8 OpenMDW
 originals  nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16  *                                                         #  16.0 OpenMDW
 originals  nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16  *                                                      #   7.9 OpenMDW
-#originals nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16  *                                                     # 149.7 off: GGUFs kept, space on the 7 TB LUN
+#originals nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16  *                                                     # 149.7 off: GGUFs kept, to save space
 originals  nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4  *                                            #  75.0 OpenMDW (BF16 is 248.9)
 originals  nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B  *                                                 #  67.5 OpenMDW speech-to-text (FP8 build is 34.6)
 originals  p-e-w/gpt-oss-20b-heretic-ara-v4            *                                                     #  13.8 Heretic author's reference ARA model
