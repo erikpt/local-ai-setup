@@ -9,7 +9,7 @@ Same prompts, tasks, sampling (model defaults) and scoring as bench.py. Differen
 - no llama-swap idle guard, no VRAM reading (remote machine)
 - results and failures go to bench/results/data/lmstudio/ so the llama.cpp results files stay untouched
 """
-import json, os, pathlib, sys, time, urllib.request
+import json, os, pathlib, sys, time, urllib.error, urllib.request
 
 os.environ.setdefault("LLAMA_SWAP_KEY", "unused")  # bench.py reads a llama-swap key at import time
 import bench  # noqa: E402
@@ -34,9 +34,15 @@ def chat(model, messages, max_tokens, timeout=1800, **extra):
                 resp = json.load(r)
             break
         except Exception as e:
+            body = ""
+            if isinstance(e, urllib.error.HTTPError):  # keep LM Studio's error message, e.g. a context-length error
+                try:
+                    body = e.read().decode(errors="replace")[:300]
+                except Exception:
+                    pass
             if attempt == 2:
-                raise
-            print(f"  request failed ({e!r}); retrying in 30s", flush=True)
+                raise RuntimeError(f"{e!r} {body}") from e
+            print(f"  request failed ({e!r} {body}); retrying in 30s", flush=True)
             time.sleep(30)
     s, u = resp.get("stats", {}), resp.get("usage", {})
     ttft = s.get("time_to_first_token") or 0

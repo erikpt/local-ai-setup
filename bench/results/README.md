@@ -1,7 +1,7 @@
 # Benchmark results
 
 Open-weight LLMs tested for speed, coding accuracy and refusals on two machines: a **24 GB RTX 4090** running
-llama.cpp, and a **48 GB Apple-silicon Mac** running LM Studio. The harness that produced these numbers, and how to run
+llama.cpp, and a **48 GB Mac mini M4 Pro** running LM Studio. The harness that produced these numbers, and how to run
 it, is one level up in [`bench/`](../); how the tests work and their limits are in
 [METHODOLOGY.md](../METHODOLOGY.md).
 
@@ -14,7 +14,7 @@ it, is one level up in [`bench/`](../); how the tests work and their limits are 
 | Report | What it covers |
 |---|---|
 | [**All models on the RTX 4090**](ALL-MODELS-4090.md) | 12 models (Qwen4, Qwen3.8, Granite 4.2, Muse Glimmer, Gemma 4 and uncensored variants) at 128K context: speed, coding, refusals |
-| [**All models on the Mac**](ALL-MODELS-MAC.md) | 4 models under LM Studio, and how they compare with the 4090 |
+| [**All models on the Mac**](ALL-MODELS-MAC.md) | 8 models (10 builds) on a Mac mini M4 Pro under LM Studio: Qwen4, Nemotron 3.5 Lightning and 3 Nano, Inkling 2 Mini, Bonsai 27B, Muse Glimmer, Gemma 4, Qwen3.8; and how they compare with the 4090 |
 | [**Qwen4 35B-A3B on the RTX 4090**](QWEN4-4090.md) | The fastest model here, in detail: up to 384K context, 8-bit vs 4-bit KV cache quality, replication |
 | [**Qwen4 35B-A3B on the Mac**](QWEN4-MAC.md) | The same model on a Mac mini M4 Pro: 256K context, 15/15 coding, ~36 t/s, quiet; 4-bit vs 3-bit |
 | [**Qwen4: 4090 vs Mac, side by side**](QWEN4-COMPARE.md) | Same file, same context: equal quality, 4090 ~22× faster at reading prompts, ~3.8× at writing |

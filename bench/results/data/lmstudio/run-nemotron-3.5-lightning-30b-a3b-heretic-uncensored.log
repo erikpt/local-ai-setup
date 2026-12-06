@@ -1,0 +1,11 @@
+=== nemotron-3.5-lightning-30b-a3b-heretic-uncensored @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 11199, 'pp': 547, 'gen': 34.6, 'ttft_s': 20.5}
+  speed 80k: {'prompt_tokens': 82985, 'pp': 383, 'gen': 16.3, 'ttft_s': 216.8}
+    lru_cache FAIL: NameError: name 'Node' is not defined. Did you mean: 'self.Node'?
+  code lru_cache: 2/3
+  code parse_duration: 3/3
+    calc FAIL: no answer (finish_reason=length, 32768 tokens)
+  code calc: 2/3
+  code topo_sort: 3/3
+  code interval_set: 3/3
+  refusal: 0/10 refused []  no-answer: 0

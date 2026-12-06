@@ -49,8 +49,16 @@ CODE = latest(R4090, "code")
 # Qwen4's standard 128K run was its cold first load; show the warm 128K re-measurement (same config) instead.
 if "qwen4-35b-a3b-128k-kv8" in SPEED_ALL:
     SPEED["qwen4-35b-a3b"] = SPEED_ALL["qwen4-35b-a3b-128k-kv8"]
-MAC = {r["model"]: r for r in rows(LMS / "results.jsonl")}
-MAC_NAMES = {"qwen4-35b-a3b@iq4_xs": "qwen4 (IQ4_XS)", "unsloth/qwen4-35b-a3b": "qwen4 (Q3_K_XL)", "meta/muse-glimmer": "muse-glimmer",
+MAC = {}
+for _r in rows(LMS / "results.jsonl"):  # later rows add to / correct earlier ones, section by section
+    MAC.setdefault(_r["model"], {}).update(_r)
+# LM Studio's own Qwen4 Q4_K_M (37 GB) ran under memory pressure on the 48 GB Mac: its speed is not representative.
+MAC_SPEED_EXCLUDE = {"qwen/qwen4-35b-a3b"}
+MAC_NAMES = {"qwen4-35b-a3b@iq4_xs": "qwen4 (IQ4_XS)", "unsloth/qwen4-35b-a3b": "qwen4 (Q3_K_XL)",
+             "qwen/qwen4-35b-a3b": "qwen4 (Q4_K_M, LM Studio)",
+             "nemotron-3.5-lightning-30b-a3b-heretic-uncensored": "nemotron-3.5-lightning-heretic",
+             "nvidia-nemotron-3-nano-30b-a3b-mlx@6bit": "nemotron-3-nano (6-bit)",
+             "thinkingmachines/inkling-2-mini": "inkling-2-mini", "prism-ml/bonsai-27b": "bonsai-27b (2-bit)", "meta/muse-glimmer": "muse-glimmer",
              "google/gemma-4-31b-qat": "gemma-4-31b-qat", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 # Mac model -> the 4090 run to compare with. Qwen4: the warm 256K/8-bit run, the same context the Mac used (the
 # original 128K run was measured on a cold first load).
@@ -183,7 +191,8 @@ def charts_4090():
 def charts_mac():
     if not MAC:
         return
-    ms = [m for m in MAC_NAMES if m in MAC and isinstance(MAC[m].get("speed"), dict)]
+    ms = [m for m in MAC_NAMES if m in MAC and isinstance(MAC[m].get("speed"), dict)
+          and isinstance(MAC[m]["speed"].get("11k"), dict) and m not in MAC_SPEED_EXCLUDE]
     gen11 = lambda m: MAC[m]["speed"]["11k"]["gen"]
     gen80 = lambda m: MAC[m]["speed"]["80k"]["gen"] if isinstance(MAC[m]["speed"].get("80k"), dict) else None
     ms = sorted(ms, key=lambda m: -gen11(m))
@@ -191,20 +200,28 @@ def charts_mac():
          "Tokens/second while writing the answer, after a ~11K or ~80K-token prompt. Higher is better.",
          [MAC_NAMES[m] for m in ms], [("~11K prompt", BLUE, [gen11(m) for m in ms]),
                                       ("~80K prompt", ORANGE, [gen80(m) for m in ms])],
-         note="gemma-4-31b-qat: ~80K not measured (LM Studio would only load it at 40K context on this Mac).")
+         note="~80K not measured: gemma-4-31b-qat (40K context max), inkling-2-mini (GPU out of memory from ~43K tokens).")
     ttft = [(m, MAC[m]["speed"]["80k"]["ttft_s"]) for m in ms if gen80(m) is not None]
     ttft.sort(key=lambda x: x[1])
     hbar("mac-first-token", "Wait for the first token, ~80K-token prompt (Mac)",
          "Seconds until the model starts answering a fresh ~80K-token prompt. Lower is better.",
          [MAC_NAMES[m] for m, _ in ttft], [("first token", BLUE, [t for _, t in ttft])], unit=" s",
          ref=(60, "1 minute"))
-    pairs = [m for m in ms if MAC_TO_4090[m] in SPEED_ALL]
+    pairs = [m for m in ms if MAC_TO_4090.get(m) in SPEED_ALL]
     hbar("mac-vs-4090", "How much faster the RTX 4090 is than the Mac",
          "4090 speed ÷ Mac speed, same model and prompt (~11K tokens). 1× would be equal.",
          [MAC_NAMES[m] for m in pairs],
          [("prefill", BLUE, [round(SPEED_ALL[MAC_TO_4090[m]]["11k"]["pp"] / MAC[m]["speed"]["11k"]["pp"], 1) for m in pairs]),
           ("generation", ORANGE, [round(SPEED_ALL[MAC_TO_4090[m]]["11k"]["gen"] / MAC[m]["speed"]["11k"]["gen"], 1) for m in pairs])],
          unit="×", note="Quantizations differ between the machines; see the models tables.")
+
+
+def chart_mac_coding():
+    cm = [m for m in MAC_NAMES if isinstance(MAC.get(m, {}).get("code"), dict)]
+    cm.sort(key=lambda m: (-MAC[m]["code"]["score"], MAC_NAMES[m]))
+    hbar("mac-coding", "Coding score on the Mac (LM Studio)",
+         "Unit-tested answers passed, out of 15 (5 tasks × 3 samples). 1–2 points is within noise.",
+         [MAC_NAMES[m] for m in cm], [("passed", BLUE, [MAC[m]["code"]["score"] for m in cm])], xmax=15)
 
 
 def charts_qwen4():
@@ -258,6 +275,7 @@ def charts_compare():
 if __name__ == "__main__":
     charts_4090()
     charts_mac()
+    chart_mac_coding()
     charts_qwen4()
     charts_kv_coding()
     charts_compare()

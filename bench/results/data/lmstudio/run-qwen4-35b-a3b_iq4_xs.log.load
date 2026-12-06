@@ -1,0 +1,6 @@
+{
+  "type": "llm",
+  "instance_id": "qwen4-35b-a3b@iq4_xs",
+  "load_time_seconds": 9.959,
+  "status": "loaded"
+}

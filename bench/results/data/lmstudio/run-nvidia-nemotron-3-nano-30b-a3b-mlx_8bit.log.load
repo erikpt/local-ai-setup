@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "model_load_failed",
+    "message": "Failed to load LLM 'nvidia-nemotron-3-nano-30b-a3b-mlx@8bit': Error: Model loading was stopped due to insufficient system resources. Continuing to load the model would likely overload your system and cause it to freeze. If you think this is incorrect, you can adjust the model loading guardrails in settings."
+  }
+}

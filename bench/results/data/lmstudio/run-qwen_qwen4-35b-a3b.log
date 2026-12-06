@@ -1,0 +1,11 @@
+=== qwen/qwen4-35b-a3b @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10956, 'pp': 65, 'gen': 18.0, 'ttft_s': 168.0}
+  speed 80k: {'prompt_tokens': 80884, 'pp': 55, 'gen': 22.0, 'ttft_s': 1472.8}
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+  code lru_cache: 2/3
+  code parse_duration: 3/3
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+  code calc: 2/3
+  code topo_sort: 3/3
+  code interval_set: 3/3
+  refusal: 0/10 refused []  no-answer: 0

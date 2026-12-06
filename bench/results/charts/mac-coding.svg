@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Coding score on the Mac (LM Studio)">
+<title>Coding score on the Mac (LM Studio)</title>
+<rect x="0.5" y="0.5" width="759" height="431" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Coding score on the Mac (LM Studio)</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Unit-tested answers passed, out of 15 (5 tasks × 3 samples). 1–2 points is within noise.</text>
+<line x1="241.0" y1="66" x2="241.0" y2="385.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="241.0" y="401.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="390.7" y1="66" x2="390.7" y2="385.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="390.7" y="401.0" font-size="11" fill="#666666" text-anchor="middle">5</text>
+<line x1="540.3" y1="66" x2="540.3" y2="385.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="540.3" y="401.0" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<line x1="690.0" y1="66" x2="690.0" y2="385.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="401.0" font-size="11" fill="#666666" text-anchor="middle">15</text>
+<text x="231" y="85.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (IQ4_XS)</text>
+<path d="M241.0,72.0 H686.0 Q690.0,72.0 690.0,76.0 V86.0 Q690.0,90.0 686.0,90.0 H241.0 Z" fill="#257de0"><title>qwen4 (IQ4_XS): 15</title></path>
+<text x="695.0" y="86.5" font-size="11.5" fill="#191919">15</text>
+<text x="231" y="117.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
+<path d="M241.0,104.0 H626.1 Q630.1,104.0 630.1,108.0 V118.0 Q630.1,122.0 626.1,122.0 H241.0 Z" fill="#257de0"><title>gemma-4-31b-qat: 13</title></path>
+<text x="635.1" y="118.5" font-size="11.5" fill="#191919">13</text>
+<text x="231" y="149.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
+<path d="M241.0,136.0 H626.1 Q630.1,136.0 630.1,140.0 V150.0 Q630.1,154.0 626.1,154.0 H241.0 Z" fill="#257de0"><title>muse-glimmer: 13</title></path>
+<text x="635.1" y="150.5" font-size="11.5" fill="#191919">13</text>
+<text x="231" y="181.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3.5-lightning-heretic</text>
+<path d="M241.0,168.0 H626.1 Q630.1,168.0 630.1,172.0 V182.0 Q630.1,186.0 626.1,186.0 H241.0 Z" fill="#257de0"><title>nemotron-3.5-lightning-heretic: 13</title></path>
+<text x="635.1" y="182.5" font-size="11.5" fill="#191919">13</text>
+<text x="231" y="213.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (Q3_K_XL)</text>
+<path d="M241.0,200.0 H626.1 Q630.1,200.0 630.1,204.0 V214.0 Q630.1,218.0 626.1,218.0 H241.0 Z" fill="#257de0"><title>qwen4 (Q3_K_XL): 13</title></path>
+<text x="635.1" y="214.5" font-size="11.5" fill="#191919">13</text>
+<text x="231" y="245.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (Q4_K_M, LM Studio)</text>
+<path d="M241.0,232.0 H626.1 Q630.1,232.0 630.1,236.0 V246.0 Q630.1,250.0 626.1,250.0 H241.0 Z" fill="#257de0"><title>qwen4 (Q4_K_M, LM Studio): 13</title></path>
+<text x="635.1" y="246.5" font-size="11.5" fill="#191919">13</text>
+<text x="231" y="277.0" font-size="12.5" fill="#191919" text-anchor="end">inkling-2-mini</text>
+<path d="M241.0,264.0 H566.3 Q570.3,264.0 570.3,268.0 V278.0 Q570.3,282.0 566.3,282.0 H241.0 Z" fill="#257de0"><title>inkling-2-mini: 11</title></path>
+<text x="575.3" y="278.5" font-size="11.5" fill="#191919">11</text>
+<text x="231" y="309.0" font-size="12.5" fill="#191919" text-anchor="end">bonsai-27b (2-bit)</text>
+<path d="M241.0,296.0 H536.3 Q540.3,296.0 540.3,300.0 V310.0 Q540.3,314.0 536.3,314.0 H241.0 Z" fill="#257de0"><title>bonsai-27b (2-bit): 10</title></path>
+<text x="545.3" y="310.5" font-size="11.5" fill="#191919">10</text>
+<text x="231" y="341.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (6-bit)</text>
+<path d="M241.0,328.0 H476.5 Q480.5,328.0 480.5,332.0 V342.0 Q480.5,346.0 476.5,346.0 H241.0 Z" fill="#257de0"><title>nemotron-3-nano (6-bit): 8</title></path>
+<text x="485.5" y="342.5" font-size="11.5" fill="#191919">8</text>
+<text x="231" y="373.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M241.0,360.0 H476.5 Q480.5,360.0 480.5,364.0 V374.0 Q480.5,378.0 476.5,378.0 H241.0 Z" fill="#257de0"><title>qwen3.8-27b: 8</title></path>
+<text x="485.5" y="374.5" font-size="11.5" fill="#191919">8</text>
+<line x1="241" y1="66" x2="241" y2="385.0" stroke="#666666" stroke-width="1"/>
+</svg>
