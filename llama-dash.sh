@@ -1,11 +1,13 @@
 #!/bin/bash
-# llama-dash-multi.sh — GPU + CPU + tokens/s + throttle flags
-# Usage: ./llama-dash-multi.sh 5801 5802
+# llama-dash.sh — current model + GPU + CPU + tokens/s + throttle flags
+# Usage: ./llama-dash.sh            (follow whatever llama-swap has loaded)
+#        ./llama-dash.sh 5816 5817  (watch these llama-server ports)
+# The loaded model is read from llama-swap's /running (key from $LLAMA_SWAP_KEY
+# or /etc/llama-swap/config.yaml) and from each llama-server's /props.
 
-PORTS=("$@")
-if [ ${#PORTS[@]} -eq 0 ]; then
-  PORTS=(5801)
-fi
+ARG_PORTS=("$@")
+SWAP_URL=${LLAMA_SWAP_URL:-http://127.0.0.1:8081}
+SWAP_KEY=${LLAMA_SWAP_KEY:-$(sudo -n grep -oE 'sk-[a-f0-9]+' /etc/llama-swap/config.yaml 2>/dev/null | head -1)}
 
 declare -A psec_sum gsec_sum samples
 declare -A prev_idle prev_total
@@ -46,6 +48,34 @@ while true; do
   clear
   echo "=== llama.cpp dashboard  $(date '+%H:%M:%S') ==="
   echo
+
+  # Current model(s) according to llama-swap: port -> "model (state)  name"
+  declare -A swap_info=()
+  swap_ports=()
+  swap_ok=0
+  if [ -n "$SWAP_KEY" ] && run_json=$(curl -sf -m 2 -H "Authorization: Bearer $SWAP_KEY" "$SWAP_URL/running" 2>/dev/null); then
+    swap_ok=1
+    while IFS=$'\t' read -r port info; do
+      [ -n "$port" ] || continue
+      swap_ports+=("$port")
+      swap_info[$port]=$info
+    done < <(echo "$run_json" | jq -r '.running[]? |
+      [(.proxy | capture(":(?<p>[0-9]+)").p), "\(.model) (\(.state))  \(.name // "")"] | @tsv' 2>/dev/null)
+  fi
+  if [ ${#ARG_PORTS[@]} -gt 0 ]; then
+    PORTS=("${ARG_PORTS[@]}")
+  elif [ ${#swap_ports[@]} -gt 0 ]; then
+    PORTS=("${swap_ports[@]}")
+  else
+    PORTS=()
+  fi
+  if [ "$swap_ok" -eq 1 ] && [ ${#swap_ports[@]} -eq 0 ]; then
+    echo "Model:     (llama-swap: nothing loaded)"
+    echo
+  elif [ "$swap_ok" -eq 0 ] && [ ${#ARG_PORTS[@]} -eq 0 ]; then
+    echo "Model:     (llama-swap unreachable or no key; pass ports to watch llama-server directly)"
+    echo
+  fi
 
   # Load averages
   read -r load1 load5 load15 _ < /proc/loadavg
@@ -133,6 +163,11 @@ while true; do
   for PORT in "${PORTS[@]}"; do
     URL="http://127.0.0.1:${PORT}/metrics"
     echo "--- Port $PORT ---"
+    [ -n "${swap_info[$PORT]}" ] && echo "  Model:    ${swap_info[$PORT]}"
+    if props=$(curl -sf -m 2 "http://127.0.0.1:${PORT}/props" 2>/dev/null); then
+      echo "$props" | jq -r '"  File:     \((.model_path // "?") | split("/") | last)   ctx \(.default_generation_settings.n_ctx // "?")"' 2>/dev/null
+    fi
+    psec=0; gsec=0
     if curl -sf "$URL" >/tmp/llama-metrics.$$ 2>/dev/null; then
       eval $(grep -E 'llamacpp:prompt_tokens_seconds|llamacpp:tokens_predicted_seconds' /tmp/llama-metrics.$$ | \
              sed 's/^#.*//' | sed 's/.*{[^}]*} //' | \
