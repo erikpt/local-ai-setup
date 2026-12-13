@@ -138,7 +138,9 @@ though its answers were a little longer (3,660 tokens against 3,360).
 2. **Download** the build in LM Studio's Discover tab. The GGUF's two parts download together.
 3. **Memory settings:** Settings → *Model loading guardrails* → **Off** (LM Studio refused the 35 GB OQ4e build
    otherwise; the setting came back on after an LM Studio restart), and `sudo sysctl iogpu.wired_limit_mb=43008` to
-   let the GPU use 42 GB. That's needed for oMLX's ~80K test; it resets at reboot.
+   let the GPU use 42 GB. That's needed for oMLX's ~80K test. It resets at reboot unless a LaunchDaemon re-applies it:
+   a plist in `/Library/LaunchDaemons/` (owned by root:wheel, mode 644) that runs `/usr/sbin/sysctl
+   iogpu.wired_limit_mb=43008` with `RunAtLoad`, loaded once with `sudo launchctl bootstrap system <plist>`.
 4. **Keep the Mac awake** during long runs: System Settings → Energy → *Prevent automatic sleeping when the display
    is off*, or `caffeinate -is`.
 5. **Load and benchmark** from the benchmark machine:
