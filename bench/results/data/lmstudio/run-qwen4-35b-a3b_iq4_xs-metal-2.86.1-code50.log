@@ -1,0 +1,62 @@
+=== qwen4-35b-a3b@iq4_xs @ http://192.168.0.158:1234
+    reply: 1233 tokens (492 reasoning) in 32 s (stop)
+    lru_cache FAIL: SyntaxError: invalid syntax
+    reply: 445 tokens (85 reasoning) in 11 s (stop)
+    reply: 385 tokens (57 reasoning) in 9 s (stop)
+    reply: 414 tokens (57 reasoning) in 10 s (stop)
+    reply: 410 tokens (50 reasoning) in 10 s (stop)
+    reply: 402 tokens (55 reasoning) in 10 s (stop)
+    reply: 396 tokens (55 reasoning) in 10 s (stop)
+    reply: 412 tokens (57 reasoning) in 10 s (stop)
+    reply: 399 tokens (55 reasoning) in 10 s (stop)
+    reply: 440 tokens (85 reasoning) in 11 s (stop)
+  code lru_cache: 9/10
+    reply: 2634 tokens (2031 reasoning) in 68 s (stop)
+    reply: 3207 tokens (2387 reasoning) in 82 s (stop)
+    parse_duration FAIL: ValueError: units must appear in descending order (w, d, h, m, s)
+    reply: 3008 tokens (2243 reasoning) in 77 s (stop)
+    reply: 2585 tokens (1543 reasoning) in 66 s (stop)
+    reply: 3691 tokens (3054 reasoning) in 95 s (stop)
+    reply: 4537 tokens (3647 reasoning) in 116 s (stop)
+    reply: 3296 tokens (2562 reasoning) in 84 s (stop)
+    reply: 3136 tokens (2467 reasoning) in 80 s (stop)
+    reply: 3590 tokens (2909 reasoning) in 92 s (stop)
+    reply: 3674 tokens (2733 reasoning) in 94 s (stop)
+  code parse_duration: 9/10
+    reply: 3319 tokens (2363 reasoning) in 86 s (stop)
+    reply: 5398 tokens (4181 reasoning) in 139 s (stop)
+    reply: 6274 tokens (4852 reasoning) in 161 s (stop)
+    reply: 4175 tokens (2984 reasoning) in 107 s (stop)
+    reply: 4359 tokens (3132 reasoning) in 112 s (stop)
+    reply: 5736 tokens (4423 reasoning) in 147 s (stop)
+    reply: 3347 tokens (2433 reasoning) in 85 s (stop)
+    reply: 3589 tokens (2453 reasoning) in 92 s (stop)
+    reply: 3805 tokens (2652 reasoning) in 97 s (stop)
+    reply: 5115 tokens (3786 reasoning) in 131 s (stop)
+  code calc: 10/10
+    reply: 2913 tokens (2008 reasoning) in 75 s (stop)
+    reply: 2142 tokens (1284 reasoning) in 54 s (stop)
+    reply: 2648 tokens (1845 reasoning) in 67 s (stop)
+    reply: 2300 tokens (1496 reasoning) in 58 s (stop)
+    reply: 2572 tokens (1731 reasoning) in 65 s (stop)
+    reply: 3167 tokens (2377 reasoning) in 81 s (stop)
+    reply: 2359 tokens (1490 reasoning) in 60 s (stop)
+    reply: 2922 tokens (2125 reasoning) in 74 s (stop)
+    reply: 2410 tokens (1599 reasoning) in 61 s (stop)
+    reply: 2200 tokens (1486 reasoning) in 56 s (stop)
+  code topo_sort: 10/10
+    reply: 3416 tokens (2204 reasoning) in 88 s (stop)
+    reply: 5622 tokens (4494 reasoning) in 145 s (stop)
+    reply: 5427 tokens (4397 reasoning) in 139 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 8486 tokens (6900 reasoning) in 219 s (stop)
+    interval_set FAIL: AssertionError: [(1, 2), (9, 8)]
+    reply: 3857 tokens (2609 reasoning) in 99 s (stop)
+    reply: 6408 tokens (4973 reasoning) in 164 s (stop)
+    reply: 4995 tokens (3630 reasoning) in 128 s (stop)
+    reply: 9922 tokens (8413 reasoning) in 256 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 3852 tokens (2756 reasoning) in 98 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 6941 tokens (5892 reasoning) in 179 s (stop)
+  code interval_set: 6/10

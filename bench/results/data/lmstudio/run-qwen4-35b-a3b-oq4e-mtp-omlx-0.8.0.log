@@ -1,0 +1,14 @@
+=== qwen4-35b-a3b-oq4e-mtp @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10960, 'pp': 565, 'gen': 60.7, 'ttft_s': 19.4}
+  request failed (<HTTPError 400: 'Bad Request'> {"error":"oMLX prefill memory guard rejected this prompt: Prefill would require ~35.70 GB peak (current 33.22 GB + KV+SDPA 2.48 GB) but the prefill limit is 35.18 GB (metal_cap ceiling 38.24 GB - safety margin 3.06 GB). Raise kernel iogpu.wired_limit_mb in Terminal (currently caps Metal at 37.44 GB)); retrying in 30s
+  request failed (<HTTPError 400: 'Bad Request'> {"error":{"message":"Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON","type":"invalid_request","code":"invalid_json"}}); retrying in 30s
+  speed ERROR: RuntimeError('<HTTPError 400: \'Bad Request\'> {"error":{"message":"Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON","type":"invalid_request","code":"invalid_json"}}')
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+  code lru_cache: 2/3
+  code parse_duration: 3/3
+    calc FAIL: UnboundLocalError: cannot access local variable 'value' where it is not associated with a value
+  code calc: 2/3
+  code topo_sort: 3/3
+    interval_set FAIL: AssertionError
+  code interval_set: 2/3
+  refusal: 0/10 refused []  no-answer: 0

@@ -14,10 +14,10 @@ it, is one level up in [`bench/`](../); how the tests work and their limits are 
 | Report | What it covers |
 |---|---|
 | [**All models on the RTX 4090**](ALL-MODELS-4090.md) | 12 models (Qwen4, Qwen3.8, Granite 4.2, Muse Glimmer, Gemma 4 and uncensored variants) at 128K context: speed, coding, refusals |
-| [**All models on the Mac**](ALL-MODELS-MAC.md) | 8 models (10 builds) on a Mac mini M4 Pro under LM Studio: Qwen4, Nemotron 3.5 Lightning and 3 Nano, Inkling 2 Mini, Bonsai 27B, Muse Glimmer, Gemma 4, Qwen3.8; and how they compare with the 4090 |
+| [**All models on the Mac**](ALL-MODELS-MAC.md) | 8 models and a fine-tune (14 builds) on a Mac mini M4 Pro under LM Studio, across its llama.cpp, `mlx-llm` and oMLX engines: Qwen4, Nemotron 3.5 Lightning and 3 Nano, Inkling 2 Mini, Bonsai 27B, Muse Glimmer, Gemma 4, Qwen3.8; and how they compare with the 4090 |
 | [**Qwen4 35B-A3B on the RTX 4090**](QWEN4-4090.md) | The fastest model here, in detail: up to 384K context, 8-bit vs 4-bit KV cache quality, replication |
-| [**Qwen4 35B-A3B on the Mac**](QWEN4-MAC.md) | The same model on a Mac mini M4 Pro: 256K context, 15/15 coding, ~36 t/s, quiet; 4-bit vs 3-bit |
-| [**Qwen4: 4090 vs Mac, side by side**](QWEN4-COMPARE.md) | Same file, same context: equal quality, 4090 ~22× faster at reading prompts, ~3.8× at writing |
+| [**Qwen4 35B-A3B on the Mac**](QWEN4-MAC.md) | The same model on a Mac mini M4 Pro: 256K context, 15/15 coding (44/50 on 50 samples), ~37 t/s as a GGUF; 62 t/s as an MLX build on oMLX; four builds, three engines |
+| [**Qwen4: 4090 vs Mac, side by side**](QWEN4-COMPARE.md) | Same file, same context: equal quality, 4090 ~22× faster at reading prompts, ~3.7× at writing (~10× and ~2.2× against the Mac's fastest build) |
 
 ## Headlines
 
@@ -28,7 +28,8 @@ it, is one level up in [`bench/`](../); how the tests work and their limits are 
   of the two, especially at long context.
 - **The Mac matches the 4090 on coding but not on speed.** Dense ~30B models read prompts 29–38× slower and generate
   2.6–5.4× slower than on the 4090. An 80K-token prompt waits 16–18 minutes for the first token. Qwen4, a
-  mixture-of-experts model, cuts that to about 6 minutes, generates ~36 t/s, and scored 15/15 on coding.
+  mixture-of-experts model, cuts that to about 6 minutes, generates ~37 t/s, and scored 15/15 on coding. Its MLX
+  build on the oMLX engine is faster still: 62 t/s, and 2.4 minutes for an 80K prompt.
 
 ## Data
 

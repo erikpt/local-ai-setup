@@ -1,0 +1,3 @@
+=== qwen4-35b-a3b-oq4e-mtp @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10959, 'pp': 679, 'gen': 62.1, 'ttft_s': 16.1}
+  speed 80k: {'prompt_tokens': 80932, 'pp': 565, 'gen': 53.2, 'ttft_s': 143.2}

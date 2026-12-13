@@ -49,20 +49,42 @@ CODE = latest(R4090, "code")
 # Qwen4's standard 128K run was its cold first load; show the warm 128K re-measurement (same config) instead.
 if "qwen4-35b-a3b-128k-kv8" in SPEED_ALL:
     SPEED["qwen4-35b-a3b"] = SPEED_ALL["qwen4-35b-a3b-128k-kv8"]
-MAC = {}
+def mac_key(r):
+    """One entry per model and MLX engine: oMLX runs get their own key ("model|omlx"); mlx-llm and llama.cpp runs
+    (and rows from before the runtime was recorded, which are all mlx-llm or llama.cpp) keep the model key."""
+    return r["model"] + ("|omlx" if any(x.startswith("omlx") for x in r.get("runtime", [])) else "")
+
+
+MAC, MAC_CODE50 = {}, {}
 for _r in rows(LMS / "results.jsonl"):  # later rows add to / correct earlier ones, section by section
-    MAC.setdefault(_r["model"], {}).update(_r)
+    if isinstance(_r.get("code"), dict) and _r["code"].get("of", 15) != 15:
+        MAC_CODE50[mac_key(_r)] = _r  # the 50-sample runs (BENCH_SAMPLES=10) are a separate comparison
+        continue
+    _m = MAC.setdefault(mac_key(_r), {})
+    for _k, _v in _r.items():
+        if isinstance(_v, dict) and "error" in _v and _k in _m:
+            continue  # a failed retry must not hide an earlier good result
+        _m[_k] = _v
 # LM Studio's own Qwen4 Q4_K_M (37 GB) ran under memory pressure on the 48 GB Mac: its speed is not representative.
 MAC_SPEED_EXCLUDE = {"qwen/qwen4-35b-a3b"}
 MAC_NAMES = {"qwen4-35b-a3b@iq4_xs": "qwen4 (IQ4_XS)", "unsloth/qwen4-35b-a3b": "qwen4 (Q3_K_XL)",
              "qwen/qwen4-35b-a3b": "qwen4 (Q4_K_M, LM Studio)",
              "nemotron-3.5-lightning-30b-a3b-heretic-uncensored": "nemotron-3.5-lightning-heretic",
-             "nvidia-nemotron-3-nano-30b-a3b-mlx@6bit": "nemotron-3-nano (6-bit)",
+             "nvidia-nemotron-3-nano-30b-a3b-mlx@6bit": "nemotron-3-nano (6-bit, mlx-llm)",
+             "nvidia-nemotron-3-nano-30b-a3b-mlx@6bit|omlx": "nemotron-3-nano (6-bit, oMLX)",
+             "nvidia-nemotron-3-nano-30b-a3b-mlx@8bit": "nemotron-3-nano (8-bit, mlx-llm)",
+             "nvidia-nemotron-3-nano-30b-a3b-mlx@8bit|omlx": "nemotron-3-nano (8-bit, oMLX)",
+             "nvidia-nemotron-3.5-lightning-30b-a3b": "nemotron-3.5-lightning (MXFP8, mlx-llm)",
+             "nvidia-nemotron-3.5-lightning-30b-a3b|omlx": "nemotron-3.5-lightning (MXFP8, oMLX)",
+             "qwen4-35b-a3b-oq4e-mtp|omlx": "qwen4 (OQ4e-MTP, oMLX)",
+             "qwen4-35b-a3b-oq4e-mtp": "qwen4 (OQ4e-MTP, mlx-llm, no reasoning)",
+             "qwen4-35b-a3b-cybersec-agent-v1-mlx|omlx": "qwen4-cybersec-agent (oMLX)",
              "thinkingmachines/inkling-2-mini": "inkling-2-mini", "prism-ml/bonsai-27b": "bonsai-27b (2-bit)", "meta/muse-glimmer": "muse-glimmer",
              "google/gemma-4-31b-qat": "gemma-4-31b-qat", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 # Mac model -> the 4090 run to compare with. Qwen4: the warm 256K/8-bit run, the same context the Mac used (the
 # original 128K run was measured on a cold first load).
-MAC_TO_4090 = {"qwen4-35b-a3b@iq4_xs": "qwen4-35b-a3b-256k-kv8", "unsloth/qwen4-35b-a3b": "qwen4-35b-a3b-256k-kv8", "meta/muse-glimmer": "muse-glimmer-30b",
+MAC_TO_4090 = {"qwen4-35b-a3b@iq4_xs": "qwen4-35b-a3b-256k-kv8", "unsloth/qwen4-35b-a3b": "qwen4-35b-a3b-256k-kv8",
+               "qwen4-35b-a3b-oq4e-mtp|omlx": "qwen4-35b-a3b-256k-kv8", "meta/muse-glimmer": "muse-glimmer-30b",
                "google/gemma-4-31b-qat": "gemma-4-31b", "qwen/qwen3.8-27b": "qwen3.8-27b"}
 
 
@@ -272,6 +294,47 @@ def charts_compare():
                 ("Mac mini M4 Pro", ORANGE, [m["11k"]["ttft_s"], m["80k"]["ttft_s"]])], unit=" s")
 
 
+def chart_qwen4_code50():
+    """Qwen4 50-sample coding on both machines: the 4090's KV-cache configs and the Mac's builds."""
+    cfg = {"qwen4-35b-a3b-128k-kv8": "4090: IQ4_XS, 128K, 8-bit KV", "qwen4-35b-a3b-256k-kv8": "4090: IQ4_XS, 256K, 8-bit KV",
+           "qwen4-35b-a3b-384k-kv4": "4090: IQ4_XS, 384K, 4-bit KV"}
+    got = {}
+    for r in R4090_ALL:
+        c = r.get("code")
+        if r["model"] in cfg and isinstance(c, dict) and c.get("of") == 50:
+            got[cfg[r["model"]]] = c["score"]
+    mac = {"qwen4-35b-a3b@iq4_xs": "Mac: IQ4_XS, llama.cpp Metal", "qwen4-35b-a3b-oq4e-mtp|omlx": "Mac: OQ4e-MTP, oMLX"}
+    for k, label in mac.items():
+        c = MAC_CODE50.get(k, {}).get("code")
+        if isinstance(c, dict) and c.get("of") == 50:
+            got[label] = c["score"]
+    if not any(l.startswith("Mac") for l in got):
+        return
+    hbar("qwen4-50-sample-coding", "Qwen4 35B-A3B: coding over 50 samples, RTX 4090 and Mac",
+         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.",
+         list(got), [("passed", BLUE, list(got.values()))], xmax=50)
+
+
+def charts_qwen4_mac_builds():
+    """Qwen4 on the Mac: generation speed and first-token wait for each build and engine."""
+    builds = {"qwen4-35b-a3b@iq4_xs": "UD-IQ4_XS GGUF (llama.cpp Metal)",
+              "qwen4-35b-a3b-oq4e-mtp|omlx": "OQ4e-MTP MLX (oMLX)",
+              "qwen4-35b-a3b-oq4e-mtp": "OQ4e-MTP MLX (mlx-llm, no reasoning)",
+              "qwen4-35b-a3b-cybersec-agent-v1-mlx|omlx": "cybersec-agent MLX (oMLX)"}
+    sp = {k: MAC[k]["speed"] for k in builds if isinstance(MAC.get(k, {}).get("speed"), dict)
+          and all(isinstance(MAC[k]["speed"].get(c), dict) for c in ("11k", "80k"))}
+    if len(sp) < 2:
+        return
+    ks = list(sp)
+    hbar("qwen4-mac-builds-generation", "Qwen4 35B-A3B on the Mac: generation speed by build and engine",
+         "Tokens/second while answering. Higher is better.", [builds[k] for k in ks],
+         [("~11K prompt", BLUE, [sp[k]["11k"]["gen"] for k in ks]), ("~80K prompt", ORANGE, [sp[k]["80k"]["gen"] for k in ks])],
+         unit=" t/s")
+    hbar("qwen4-mac-builds-first-token", "Qwen4 35B-A3B on the Mac: wait for the first token by build and engine",
+         "Seconds to read a ~80K-token prompt. Lower is better.", [builds[k] for k in ks],
+         [("~80K prompt", BLUE, [sp[k]["80k"]["ttft_s"] for k in ks])], unit=" s")
+
+
 if __name__ == "__main__":
     charts_4090()
     charts_mac()
@@ -279,3 +342,5 @@ if __name__ == "__main__":
     charts_qwen4()
     charts_kv_coding()
     charts_compare()
+    charts_qwen4_mac_builds()
+    chart_qwen4_code50()

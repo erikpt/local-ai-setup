@@ -18,32 +18,45 @@ URL = os.environ.get("LMSTUDIO_URL", "http://192.168.0.158:1234")
 OUT = bench.DATA / "lmstudio"
 OUT.mkdir(parents=True, exist_ok=True)
 bench.DATA = OUT  # code() writes failures.jsonl under bench.DATA
+RUNTIMES = set()  # LM Studio runtimes seen in responses; recorded in each result row
+REASONING = []  # reasoning tokens per coding/refusal answer; 0 throughout means the model never reasoned
 
 
 def chat(model, messages, max_tokens, timeout=1800, **extra):
     # Mac prefill is ~25x slower than a 4090 (~100 tok/s), so scale with prompt size: ~16 min for the 11K prompt,
     # ~57 min for 80K. Not a flat 2 h: LM Studio can drop a request without closing the socket, and that must retry.
-    timeout = max(timeout, 600 + len(json.dumps(messages)) // 100)
+    # Capped at 30 min for short prompts: a 32K-token coding answer takes ~20 min at the Mac's slowest MoE speeds, and
+    # a request LM Studio has silently dropped should be retried sooner than bench.py's 1 h coding timeout.
+    timeout = max(min(timeout, 1800), 600 + len(json.dumps(messages)) // 100)
     extra.pop("cache_prompt", None)  # the random first line already defeats LM Studio's prefix cache
     body = {"model": model, "messages": messages, "max_tokens": max_tokens, "stream": False, **extra}
     for attempt in range(3):
         req = urllib.request.Request(f"{URL}/api/v0/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
+            t0 = time.time()
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 resp = json.load(r)
+            if max_tokens > 1000:  # coding / refusal answers: log length and time, to tell slow from stuck
+                u0 = resp.get("usage", {})
+                rt = (u0.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+                REASONING.append(rt)
+                print(f"    reply: {u0.get('completion_tokens')} tokens ({rt} reasoning) in {time.time() - t0:.0f} s "
+                      f"({resp.get('choices', [{}])[0].get('finish_reason')})", flush=True)
             break
         except Exception as e:
-            body = ""
+            err = ""  # not `body`: that is the request, and a retry must resend it
             if isinstance(e, urllib.error.HTTPError):  # keep LM Studio's error message, e.g. a context-length error
                 try:
-                    body = e.read().decode(errors="replace")[:300]
+                    err = e.read().decode(errors="replace")[:300]
                 except Exception:
                     pass
             if attempt == 2:
-                raise RuntimeError(f"{e!r} {body}") from e
-            print(f"  request failed ({e!r} {body}); retrying in 30s", flush=True)
+                raise RuntimeError(f"{e!r} {err}") from e
+            print(f"  request failed ({e!r} {err}); retrying in 30s", flush=True)
             time.sleep(30)
+    if resp.get("runtime"):  # engine that served the request, e.g. llama.cpp-mac-arm64-apple-metal-advsimd 2.86.1
+        RUNTIMES.add(f'{resp["runtime"].get("name")} {resp["runtime"].get("version")}')
     s, u = resp.get("stats", {}), resp.get("usage", {})
     ttft = s.get("time_to_first_token") or 0
     resp["timings"] = {  # shape bench.speed() expects
@@ -84,6 +97,7 @@ def main():
         row = {"model": model, "host": URL, "date": time.strftime("%Y-%m-%d %H:%M"),
                "format": meta.get("format"), "quant": (meta.get("quantization") or {}).get("name"),
                "load": [i["config"] for i in meta.get("loaded_instances", [])]}
+        RUNTIMES.clear(); REASONING.clear()
         for name, fn in (("speed", bench.speed), ("code", bench.code), ("refusal", bench.refusal)):
             if name in only:
                 try:
@@ -91,6 +105,10 @@ def main():
                 except Exception as e:
                     row[name] = {"error": repr(e)[:300]}
                     print(f"  {name} ERROR: {e!r}", flush=True)
+        row["runtime"] = sorted(RUNTIMES)
+        if REASONING:
+            row["reasoning_tokens"] = {"answers": len(REASONING), "with_reasoning": sum(1 for r in REASONING if r),
+                                       "mean": round(sum(REASONING) / len(REASONING))}
         with open(OUT / "results.jsonl", "a") as f:
             f.write(json.dumps(row) + "\n")
 

@@ -1,0 +1,7 @@
+=== qwen4-35b-a3b-oq4e-mtp @ 262144 (omlx-0.8.0)  17:34
+    code lru_cache: 7/10
+    code parse_duration: 9/10
+    code calc: 7/10
+    code topo_sort: 9/10
+    code interval_set: 8/10
+=== code50 done 18:23

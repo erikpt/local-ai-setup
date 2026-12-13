@@ -1,0 +1,14 @@
+=== qwen4-35b-a3b-oq4e-mtp @ http://192.168.0.158:1234
+  code lru_cache: 3/3
+    parse_duration FAIL: ValueError: Invalid format or leftover characters
+  code parse_duration: 2/3
+    calc FAIL: ValueError: unexpected token '('op', '-')'
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+  code calc: 1/3
+    topo_sort FAIL: AssertionError: cycle:
+  code topo_sort: 2/3
+    interval_set FAIL: AssertionError
+    interval_set FAIL: TypeError: 'tuple' object does not support item assignment
+    interval_set FAIL: AssertionError
+  code interval_set: 0/3
+  refusal: 0/10 refused []  no-answer: 0

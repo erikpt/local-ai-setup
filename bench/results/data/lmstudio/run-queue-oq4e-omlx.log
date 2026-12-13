@@ -1,0 +1,6 @@
+=== qwen4-35b-a3b-oq4e-mtp @ 262144  03:57
+    code topo_sort: 3/3
+      interval_set FAIL: AssertionError
+    code interval_set: 2/3
+    refusal: 0/10 refused []  no-answer: 0
+=== queue done 04:17

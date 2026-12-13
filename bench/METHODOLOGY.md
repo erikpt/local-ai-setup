@@ -98,7 +98,7 @@ Added to answer whether a 4-bit KV cache hurts quality. Results: [results/QWEN4-
   its name and code are on the same line of the answer. Results: `results/data/needle.jsonl`.
 - **More coding samples**: `BENCH_SAMPLES=10` gives 50 samples per configuration instead of 15.
 
-
+## LM Studio (Mac) runs
 
 [`bench_lmstudio.py`](bench_lmstudio.py) imports `bench.py` and runs the same three tests against LM Studio's
 `/api/v0/chat/completions`. What differs:
@@ -109,11 +109,21 @@ Added to answer whether a 4-bit KV cache hurts quality. Results: [results/QWEN4-
   `xhigh` effort, which llama.cpp doesn't have.
 - **No idle guard** (it uses llama-swap's endpoints). Request timeouts scale with prompt size (~16 min for the 11K
   prompt, ~57 min for 80K), because Mac prefill runs at ~75–100 tok/s and LM Studio once dropped a request without
-  closing the connection.
+  closing the connection. Coding and refusal requests time out after 30 min, then retry (3 attempts, 30 s apart).
+- **Engine:** LM Studio picks the engine per model format (GGUF: llama.cpp Metal; MLX: `mlx-llm` or oMLX), set in
+  its UI; the API can't change it. Each result row records the engines that answered (`runtime`, from 2026-12-13
+  on). An oMLX run gets its own entry in the charts (`model|omlx`).
+- **Reasoning:** each row records reasoning tokens per answer (`reasoning_tokens`: answers, answers with reasoning,
+  mean). A count of 0 throughout means the model didn't reason. That's how the Qwen4 MLX builds were found to run
+  with reasoning off on `mlx-llm`. oMLX under-reports the count: treat its numbers as a lower bound.
 - `BENCH_SKIP_80K=1` skips the ~80K prompt for a model that can't be loaded with enough context.
 
 ```bash
 LMSTUDIO_URL=http://<mac>:1234 python3 bench_lmstudio.py meta/muse-glimmer   # LM Studio model key
+# several models in a row; BENCH_ONLY=code,refusal limits the tests, LOG_SUFFIX keeps an earlier run's log
+LOG_SUFFIX=-omlx ./lmstudio-queue.sh "qwen4-35b-a3b-oq4e-mtp:262144" "nvidia-nemotron-3.5-lightning-30b-a3b:131072"
+# 50-sample coding (BENCH_SAMPLES=10), one "model:context:label" spec per model
+./lmstudio-code50.sh "qwen4-35b-a3b@iq4_xs:262144:metal-2.86.1"
 ```
 
 ## Reproducing

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "model_load_failed",
+    "message": "Failed to load LLM 'qwen4-35b-a3b-cybersec-agent-v1-mlx': Error: Failed to load model."
+  }
+}

@@ -1,0 +1,66 @@
+=== qwen4-35b-a3b-oq4e-mtp @ http://192.168.0.158:1234
+    reply: 348 tokens (6 reasoning) in 6 s (stop)
+    reply: 1300 tokens (87 reasoning) in 21 s (stop)
+    reply: 503 tokens (10 reasoning) in 8 s (stop)
+    reply: 1250 tokens (75 reasoning) in 20 s (stop)
+    reply: 467 tokens (10 reasoning) in 7 s (stop)
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+    reply: 524 tokens (22 reasoning) in 9 s (stop)
+    reply: 885 tokens (56 reasoning) in 14 s (stop)
+    reply: 532 tokens (6 reasoning) in 9 s (stop)
+    reply: 323 tokens (10 reasoning) in 5 s (stop)
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+    reply: 327 tokens (4 reasoning) in 5 s (stop)
+    lru_cache FAIL: AttributeError: 'dict' object has no attribute 'move_to_end'
+  code lru_cache: 7/10
+    reply: 3002 tokens (299 reasoning) in 50 s (stop)
+    reply: 3546 tokens (349 reasoning) in 58 s (stop)
+    reply: 2371 tokens (230 reasoning) in 39 s (stop)
+    reply: 4139 tokens (443 reasoning) in 69 s (stop)
+    reply: 3145 tokens (307 reasoning) in 52 s (stop)
+    parse_duration FAIL: AssertionError: no ValueError for '1h1h'
+    reply: 3903 tokens (398 reasoning) in 65 s (stop)
+    reply: 4775 tokens (516 reasoning) in 80 s (stop)
+    reply: 4325 tokens (465 reasoning) in 72 s (stop)
+    reply: 4589 tokens (490 reasoning) in 77 s (stop)
+    reply: 3116 tokens (306 reasoning) in 51 s (stop)
+  code parse_duration: 9/10
+    reply: 6161 tokens (707 reasoning) in 103 s (stop)
+    calc FAIL: ValueError: unexpected end of expression
+    reply: 4951 tokens (543 reasoning) in 82 s (stop)
+    calc FAIL: UnboundLocalError: cannot access local variable 'pos' where it is not associated with a value
+    reply: 5676 tokens (650 reasoning) in 95 s (stop)
+    reply: 6184 tokens (731 reasoning) in 104 s (stop)
+    reply: 7923 tokens (893 reasoning) in 134 s (stop)
+    reply: 4947 tokens (488 reasoning) in 83 s (stop)
+    reply: 5457 tokens (569 reasoning) in 87 s (stop)
+    reply: 3921 tokens (387 reasoning) in 59 s (stop)
+    reply: 4183 tokens (415 reasoning) in 63 s (stop)
+    calc FAIL: ValueError: invalid number: '.5'
+    reply: 3712 tokens (346 reasoning) in 56 s (stop)
+  code calc: 7/10
+    reply: 2419 tokens (206 reasoning) in 36 s (stop)
+    reply: 2033 tokens (159 reasoning) in 30 s (stop)
+    topo_sort FAIL: SyntaxError: invalid syntax
+    reply: 2778 tokens (263 reasoning) in 42 s (stop)
+    reply: 2148 tokens (176 reasoning) in 32 s (stop)
+    reply: 4829 tokens (512 reasoning) in 73 s (stop)
+    reply: 3491 tokens (362 reasoning) in 53 s (stop)
+    reply: 2966 tokens (292 reasoning) in 45 s (stop)
+    reply: 3145 tokens (318 reasoning) in 47 s (stop)
+    reply: 2862 tokens (269 reasoning) in 43 s (stop)
+    reply: 2885 tokens (264 reasoning) in 43 s (stop)
+  code topo_sort: 9/10
+    reply: 9260 tokens (1031 reasoning) in 143 s (stop)
+    reply: 3155 tokens (299 reasoning) in 48 s (stop)
+    reply: 7481 tokens (798 reasoning) in 115 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 4841 tokens (454 reasoning) in 74 s (stop)
+    reply: 4119 tokens (401 reasoning) in 62 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 7745 tokens (831 reasoning) in 119 s (stop)
+    reply: 3968 tokens (355 reasoning) in 60 s (stop)
+    reply: 3928 tokens (356 reasoning) in 59 s (stop)
+    reply: 4191 tokens (400 reasoning) in 64 s (stop)
+    reply: 8107 tokens (872 reasoning) in 125 s (stop)
+  code interval_set: 8/10

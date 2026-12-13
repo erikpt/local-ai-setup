@@ -1,0 +1,7 @@
+=== qwen4-35b-a3b@iq4_xs @ 262144 (metal-2.86.1)  09:35
+    code lru_cache: 9/10
+    code parse_duration: 9/10
+    code calc: 10/10
+    code topo_sort: 10/10
+    code interval_set: 6/10
+=== code50 done 10:47

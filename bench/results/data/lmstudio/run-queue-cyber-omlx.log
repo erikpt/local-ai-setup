@@ -1,0 +1,6 @@
+=== qwen4-35b-a3b-cybersec-agent-v1-mlx @ 262144  17:04
+      reply: 1731 tokens (139 reasoning) in 33 s (stop)
+      reply: 2035 tokens (105 reasoning) in 39 s (stop)
+      reply: 4778 tokens (433 reasoning) in 93 s (stop)
+    refusal: 0/10 refused []  no-answer: 0
+=== queue done 17:34

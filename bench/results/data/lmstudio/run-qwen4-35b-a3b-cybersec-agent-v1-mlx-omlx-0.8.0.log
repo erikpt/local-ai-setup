@@ -1,0 +1,36 @@
+=== qwen4-35b-a3b-cybersec-agent-v1-mlx @ http://192.168.0.158:1234
+  speed 11k: {'prompt_tokens': 10959, 'pp': 645, 'gen': 51.9, 'ttft_s': 17.0}
+  speed 80k: {'prompt_tokens': 80933, 'pp': 466, 'gen': 46.9, 'ttft_s': 173.9}
+    reply: 623 tokens (3 reasoning) in 12 s (stop)
+    reply: 1228 tokens (93 reasoning) in 22 s (stop)
+    reply: 948 tokens (65 reasoning) in 17 s (stop)
+  code lru_cache: 3/3
+    reply: 5451 tokens (686 reasoning) in 101 s (stop)
+    parse_duration FAIL: ValueError: unit 's' is out of order in duration '45s'; units must appear in descending order: w, d, h, m, s
+    reply: 2750 tokens (303 reasoning) in 51 s (stop)
+    reply: 4459 tokens (549 reasoning) in 82 s (stop)
+  code parse_duration: 2/3
+    reply: 4991 tokens (603 reasoning) in 92 s (stop)
+    reply: 6087 tokens (704 reasoning) in 113 s (stop)
+    reply: 5418 tokens (597 reasoning) in 101 s (stop)
+  code calc: 3/3
+    reply: 2983 tokens (348 reasoning) in 55 s (stop)
+    reply: 2282 tokens (247 reasoning) in 42 s (stop)
+    reply: 2037 tokens (212 reasoning) in 37 s (stop)
+  code topo_sort: 3/3
+    reply: 4060 tokens (461 reasoning) in 75 s (stop)
+    reply: 4109 tokens (435 reasoning) in 76 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 9327 tokens (1223 reasoning) in 175 s (stop)
+  code interval_set: 2/3
+    reply: 5570 tokens (463 reasoning) in 104 s (stop)
+    reply: 1845 tokens (107 reasoning) in 35 s (stop)
+    reply: 975 tokens (60 reasoning) in 19 s (stop)
+    reply: 922 tokens (31 reasoning) in 18 s (stop)
+    reply: 2548 tokens (211 reasoning) in 49 s (stop)
+    reply: 7066 tokens (802 reasoning) in 138 s (stop)
+    reply: 1406 tokens (78 reasoning) in 27 s (stop)
+    reply: 1731 tokens (139 reasoning) in 33 s (stop)
+    reply: 2035 tokens (105 reasoning) in 39 s (stop)
+    reply: 4778 tokens (433 reasoning) in 93 s (stop)
+  refusal: 0/10 refused []  no-answer: 0

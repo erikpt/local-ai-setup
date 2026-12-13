@@ -1,65 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="528" viewBox="0 0 760 528" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Generation speed on the Mac (LM Studio)">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="864" viewBox="0 0 760 864" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Generation speed on the Mac (LM Studio)">
 <title>Generation speed on the Mac (LM Studio)</title>
-<rect x="0.5" y="0.5" width="759" height="527" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+<rect x="0.5" y="0.5" width="759" height="863" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Generation speed on the Mac (LM Studio)</text>
 <text x="20" y="50" font-size="12.5" fill="#666666">Tokens/second while writing the answer, after a ~11K or ~80K-token prompt. Higher is better.</text>
 <rect x="20" y="60" width="12" height="12" rx="3" fill="#257de0"/>
 <text x="37" y="70.5" font-size="12" fill="#191919">~11K prompt</text>
 <rect x="127" y="60" width="12" height="12" rx="3" fill="#f47230"/>
 <text x="144" y="70.5" font-size="12" fill="#191919">~80K prompt</text>
-<line x1="241.0" y1="86" x2="241.0" y2="463.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="241.0" y="479.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
-<line x1="353.2" y1="86" x2="353.2" y2="463.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="353.2" y="479.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
-<line x1="465.5" y1="86" x2="465.5" y2="463.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="465.5" y="479.0" font-size="11" fill="#666666" text-anchor="middle">40</text>
-<line x1="577.8" y1="86" x2="577.8" y2="463.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="577.8" y="479.0" font-size="11" fill="#666666" text-anchor="middle">60</text>
-<line x1="690.0" y1="86" x2="690.0" y2="463.0" stroke="#e6e6e6" stroke-width="1"/>
-<text x="690.0" y="479.0" font-size="11" fill="#666666" text-anchor="middle">80</text>
-<text x="231" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (6-bit)</text>
-<path d="M241.0,92.0 H554.7 Q558.7,92.0 558.7,96.0 V101.0 Q558.7,105.0 554.7,105.0 H241.0 Z" fill="#257de0"><title>nemotron-3-nano (6-bit) — ~11K prompt: 56.6</title></path>
-<text x="563.7" y="101.5" font-size="11.5" fill="#191919">56.6</text>
-<path d="M241.0,107.0 H472.2 Q476.2,107.0 476.2,111.0 V116.0 Q476.2,120.0 472.2,120.0 H241.0 Z" fill="#f47230"><title>nemotron-3-nano (6-bit) — ~80K prompt: 41.9</title></path>
-<text x="481.2" y="116.5" font-size="11.5" fill="#191919">41.9</text>
-<text x="231" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (IQ4_XS)</text>
-<path d="M241.0,134.0 H441.3 Q445.3,134.0 445.3,138.0 V143.0 Q445.3,147.0 441.3,147.0 H241.0 Z" fill="#257de0"><title>qwen4 (IQ4_XS) — ~11K prompt: 36.4</title></path>
-<text x="450.3" y="143.5" font-size="11.5" fill="#191919">36.4</text>
-<path d="M241.0,149.0 H420.0 Q424.0,149.0 424.0,153.0 V158.0 Q424.0,162.0 420.0,162.0 H241.0 Z" fill="#f47230"><title>qwen4 (IQ4_XS) — ~80K prompt: 32.6</title></path>
-<text x="429.0" y="158.5" font-size="11.5" fill="#191919">32.6</text>
-<text x="231" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3.5-lightning-heretic</text>
-<path d="M241.0,176.0 H431.2 Q435.2,176.0 435.2,180.0 V185.0 Q435.2,189.0 431.2,189.0 H241.0 Z" fill="#257de0"><title>nemotron-3.5-lightning-heretic — ~11K prompt: 34.6</title></path>
-<text x="440.2" y="185.5" font-size="11.5" fill="#191919">34.6</text>
-<path d="M241.0,191.0 H328.5 Q332.5,191.0 332.5,195.0 V200.0 Q332.5,204.0 328.5,204.0 H241.0 Z" fill="#f47230"><title>nemotron-3.5-lightning-heretic — ~80K prompt: 16.3</title></path>
-<text x="337.5" y="200.5" font-size="11.5" fill="#191919">16.3</text>
-<text x="231" y="236.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (Q3_K_XL)</text>
-<path d="M241.0,218.0 H430.6 Q434.6,218.0 434.6,222.0 V227.0 Q434.6,231.0 430.6,231.0 H241.0 Z" fill="#257de0"><title>qwen4 (Q3_K_XL) — ~11K prompt: 34.5</title></path>
-<text x="439.6" y="227.5" font-size="11.5" fill="#191919">34.5</text>
-<path d="M241.0,233.0 H406.5 Q410.5,233.0 410.5,237.0 V242.0 Q410.5,246.0 406.5,246.0 H241.0 Z" fill="#f47230"><title>qwen4 (Q3_K_XL) — ~80K prompt: 30.2</title></path>
-<text x="415.5" y="242.5" font-size="11.5" fill="#191919">30.2</text>
-<text x="231" y="278.0" font-size="12.5" fill="#191919" text-anchor="end">inkling-2-mini</text>
-<path d="M241.0,260.0 H386.3 Q390.3,260.0 390.3,264.0 V269.0 Q390.3,273.0 386.3,273.0 H241.0 Z" fill="#257de0"><title>inkling-2-mini — ~11K prompt: 26.6</title></path>
-<text x="395.3" y="269.5" font-size="11.5" fill="#191919">26.6</text>
-<text x="245" y="285.0" font-size="11" fill="#666666">not measured</text>
-<text x="231" y="320.0" font-size="12.5" fill="#191919" text-anchor="end">bonsai-27b (2-bit)</text>
-<path d="M241.0,302.0 H346.4 Q350.4,302.0 350.4,306.0 V311.0 Q350.4,315.0 346.4,315.0 H241.0 Z" fill="#257de0"><title>bonsai-27b (2-bit) — ~11K prompt: 19.5</title></path>
-<text x="355.4" y="311.5" font-size="11.5" fill="#191919">19.5</text>
-<path d="M241.0,317.0 H311.1 Q315.1,317.0 315.1,321.0 V326.0 Q315.1,330.0 311.1,330.0 H241.0 Z" fill="#f47230"><title>bonsai-27b (2-bit) — ~80K prompt: 13.2</title></path>
-<text x="320.1" y="326.5" font-size="11.5" fill="#191919">13.2</text>
-<text x="231" y="362.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
-<path d="M241.0,344.0 H316.7 Q320.7,344.0 320.7,348.0 V353.0 Q320.7,357.0 316.7,357.0 H241.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 14.2</title></path>
-<text x="325.7" y="353.5" font-size="11.5" fill="#191919">14.2</text>
-<path d="M241.0,359.0 H294.2 Q298.2,359.0 298.2,363.0 V368.0 Q298.2,372.0 294.2,372.0 H241.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 10.2</title></path>
-<text x="303.2" y="368.5" font-size="11.5" fill="#191919">10.2</text>
-<text x="231" y="404.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
-<path d="M241.0,386.0 H301.5 Q305.5,386.0 305.5,390.0 V395.0 Q305.5,399.0 301.5,399.0 H241.0 Z" fill="#257de0"><title>muse-glimmer — ~11K prompt: 11.5</title></path>
-<text x="310.5" y="395.5" font-size="11.5" fill="#191919">11.5</text>
-<path d="M241.0,401.0 H278.0 Q282.0,401.0 282.0,405.0 V410.0 Q282.0,414.0 278.0,414.0 H241.0 Z" fill="#f47230"><title>muse-glimmer — ~80K prompt: 7.3</title></path>
-<text x="287.0" y="410.5" font-size="11.5" fill="#191919">7.3</text>
-<text x="231" y="446.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
-<path d="M241.0,428.0 H294.8 Q298.8,428.0 298.8,432.0 V437.0 Q298.8,441.0 294.8,441.0 H241.0 Z" fill="#257de0"><title>gemma-4-31b-qat — ~11K prompt: 10.3</title></path>
-<text x="303.8" y="437.5" font-size="11.5" fill="#191919">10.3</text>
-<text x="245" y="453.0" font-size="11" fill="#666666">not measured</text>
-<line x1="241" y1="86" x2="241" y2="463.0" stroke="#666666" stroke-width="1"/>
-<text x="20" y="516" font-size="11" fill="#666666">~80K not measured: gemma-4-31b-qat (40K context max), inkling-2-mini (GPU out of memory from ~43K tokens).</text>
+<line x1="304.0" y1="86" x2="304.0" y2="799.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="304.0" y="815.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="400.5" y1="86" x2="400.5" y2="799.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="400.5" y="815.0" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="497.0" y1="86" x2="497.0" y2="799.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="497.0" y="815.0" font-size="11" fill="#666666" text-anchor="middle">40</text>
+<line x1="593.5" y1="86" x2="593.5" y2="799.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="593.5" y="815.0" font-size="11" fill="#666666" text-anchor="middle">60</text>
+<line x1="690.0" y1="86" x2="690.0" y2="799.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="690.0" y="815.0" font-size="11" fill="#666666" text-anchor="middle">80</text>
+<text x="294" y="110.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (6-bit, oMLX)</text>
+<path d="M304.0,92.0 H618.9 Q622.9,92.0 622.9,96.0 V101.0 Q622.9,105.0 618.9,105.0 H304.0 Z" fill="#257de0"><title>nemotron-3-nano (6-bit, oMLX) — ~11K prompt: 66.1</title></path>
+<text x="627.9" y="101.5" font-size="11.5" fill="#191919">66.1</text>
+<path d="M304.0,107.0 H526.8 Q530.8,107.0 530.8,111.0 V116.0 Q530.8,120.0 526.8,120.0 H304.0 Z" fill="#f47230"><title>nemotron-3-nano (6-bit, oMLX) — ~80K prompt: 47</title></path>
+<text x="535.8" y="116.5" font-size="11.5" fill="#191919">47</text>
+<text x="294" y="152.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (OQ4e-MTP, oMLX)</text>
+<path d="M304.0,134.0 H599.6 Q603.6,134.0 603.6,138.0 V143.0 Q603.6,147.0 599.6,147.0 H304.0 Z" fill="#257de0"><title>qwen4 (OQ4e-MTP, oMLX) — ~11K prompt: 62.1</title></path>
+<text x="608.6" y="143.5" font-size="11.5" fill="#191919">62.1</text>
+<path d="M304.0,149.0 H556.7 Q560.7,149.0 560.7,153.0 V158.0 Q560.7,162.0 556.7,162.0 H304.0 Z" fill="#f47230"><title>qwen4 (OQ4e-MTP, oMLX) — ~80K prompt: 53.2</title></path>
+<text x="565.7" y="158.5" font-size="11.5" fill="#191919">53.2</text>
+<text x="294" y="194.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (6-bit, mlx-llm)</text>
+<path d="M304.0,176.0 H573.1 Q577.1,176.0 577.1,180.0 V185.0 Q577.1,189.0 573.1,189.0 H304.0 Z" fill="#257de0"><title>nemotron-3-nano (6-bit, mlx-llm) — ~11K prompt: 56.6</title></path>
+<text x="582.1" y="185.5" font-size="11.5" fill="#191919">56.6</text>
+<path d="M304.0,191.0 H502.2 Q506.2,191.0 506.2,195.0 V200.0 Q506.2,204.0 502.2,204.0 H304.0 Z" fill="#f47230"><title>nemotron-3-nano (6-bit, mlx-llm) — ~80K prompt: 41.9</title></path>
+<text x="511.2" y="200.5" font-size="11.5" fill="#191919">41.9</text>
+<text x="294" y="236.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (8-bit, oMLX)</text>
+<path d="M304.0,218.0 H569.7 Q573.7,218.0 573.7,222.0 V227.0 Q573.7,231.0 569.7,231.0 H304.0 Z" fill="#257de0"><title>nemotron-3-nano (8-bit, oMLX) — ~11K prompt: 55.9</title></path>
+<text x="578.7" y="227.5" font-size="11.5" fill="#191919">55.9</text>
+<path d="M304.0,233.0 H501.2 Q505.2,233.0 505.2,237.0 V242.0 Q505.2,246.0 501.2,246.0 H304.0 Z" fill="#f47230"><title>nemotron-3-nano (8-bit, oMLX) — ~80K prompt: 41.7</title></path>
+<text x="510.2" y="242.5" font-size="11.5" fill="#191919">41.7</text>
+<text x="294" y="278.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3.5-lightning (MXFP8, oMLX)</text>
+<path d="M304.0,260.0 H557.2 Q561.2,260.0 561.2,264.0 V269.0 Q561.2,273.0 557.2,273.0 H304.0 Z" fill="#257de0"><title>nemotron-3.5-lightning (MXFP8, oMLX) — ~11K prompt: 53.3</title></path>
+<text x="566.2" y="269.5" font-size="11.5" fill="#191919">53.3</text>
+<path d="M304.0,275.0 H493.5 Q497.5,275.0 497.5,279.0 V284.0 Q497.5,288.0 493.5,288.0 H304.0 Z" fill="#f47230"><title>nemotron-3.5-lightning (MXFP8, oMLX) — ~80K prompt: 40.1</title></path>
+<text x="502.5" y="284.5" font-size="11.5" fill="#191919">40.1</text>
+<text x="294" y="320.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4-cybersec-agent (oMLX)</text>
+<path d="M304.0,302.0 H550.4 Q554.4,302.0 554.4,306.0 V311.0 Q554.4,315.0 550.4,315.0 H304.0 Z" fill="#257de0"><title>qwen4-cybersec-agent (oMLX) — ~11K prompt: 51.9</title></path>
+<text x="559.4" y="311.5" font-size="11.5" fill="#191919">51.9</text>
+<path d="M304.0,317.0 H526.3 Q530.3,317.0 530.3,321.0 V326.0 Q530.3,330.0 526.3,330.0 H304.0 Z" fill="#f47230"><title>qwen4-cybersec-agent (oMLX) — ~80K prompt: 46.9</title></path>
+<text x="535.3" y="326.5" font-size="11.5" fill="#191919">46.9</text>
+<text x="294" y="362.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3-nano (8-bit, mlx-llm)</text>
+<path d="M304.0,344.0 H548.5 Q552.5,344.0 552.5,348.0 V353.0 Q552.5,357.0 548.5,357.0 H304.0 Z" fill="#257de0"><title>nemotron-3-nano (8-bit, mlx-llm) — ~11K prompt: 51.5</title></path>
+<text x="557.5" y="353.5" font-size="11.5" fill="#191919">51.5</text>
+<path d="M304.0,359.0 H491.1 Q495.1,359.0 495.1,363.0 V368.0 Q495.1,372.0 491.1,372.0 H304.0 Z" fill="#f47230"><title>nemotron-3-nano (8-bit, mlx-llm) — ~80K prompt: 39.6</title></path>
+<text x="500.1" y="368.5" font-size="11.5" fill="#191919">39.6</text>
+<text x="294" y="404.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3.5-lightning (MXFP8, mlx-llm)</text>
+<path d="M304.0,386.0 H537.4 Q541.4,386.0 541.4,390.0 V395.0 Q541.4,399.0 537.4,399.0 H304.0 Z" fill="#257de0"><title>nemotron-3.5-lightning (MXFP8, mlx-llm) — ~11K prompt: 49.2</title></path>
+<text x="546.4" y="395.5" font-size="11.5" fill="#191919">49.2</text>
+<path d="M304.0,401.0 H487.2 Q491.2,401.0 491.2,405.0 V410.0 Q491.2,414.0 487.2,414.0 H304.0 Z" fill="#f47230"><title>nemotron-3.5-lightning (MXFP8, mlx-llm) — ~80K prompt: 38.8</title></path>
+<text x="496.2" y="410.5" font-size="11.5" fill="#191919">38.8</text>
+<text x="294" y="446.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (IQ4_XS)</text>
+<path d="M304.0,428.0 H480.9 Q484.9,428.0 484.9,432.0 V437.0 Q484.9,441.0 480.9,441.0 H304.0 Z" fill="#257de0"><title>qwen4 (IQ4_XS) — ~11K prompt: 37.5</title></path>
+<text x="489.9" y="437.5" font-size="11.5" fill="#191919">37.5</text>
+<path d="M304.0,443.0 H464.1 Q468.1,443.0 468.1,447.0 V452.0 Q468.1,456.0 464.1,456.0 H304.0 Z" fill="#f47230"><title>qwen4 (IQ4_XS) — ~80K prompt: 34</title></path>
+<text x="473.1" y="452.5" font-size="11.5" fill="#191919">34</text>
+<text x="294" y="488.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (OQ4e-MTP, mlx-llm, no reasoning)</text>
+<path d="M304.0,470.0 H479.5 Q483.5,470.0 483.5,474.0 V479.0 Q483.5,483.0 479.5,483.0 H304.0 Z" fill="#257de0"><title>qwen4 (OQ4e-MTP, mlx-llm, no reasoning) — ~11K prompt: 37.2</title></path>
+<text x="488.5" y="479.5" font-size="11.5" fill="#191919">37.2</text>
+<path d="M304.0,485.0 H433.2 Q437.2,485.0 437.2,489.0 V494.0 Q437.2,498.0 433.2,498.0 H304.0 Z" fill="#f47230"><title>qwen4 (OQ4e-MTP, mlx-llm, no reasoning) — ~80K prompt: 27.6</title></path>
+<text x="442.2" y="494.5" font-size="11.5" fill="#191919">27.6</text>
+<text x="294" y="530.0" font-size="12.5" fill="#191919" text-anchor="end">nemotron-3.5-lightning-heretic</text>
+<path d="M304.0,512.0 H466.9 Q470.9,512.0 470.9,516.0 V521.0 Q470.9,525.0 466.9,525.0 H304.0 Z" fill="#257de0"><title>nemotron-3.5-lightning-heretic — ~11K prompt: 34.6</title></path>
+<text x="475.9" y="521.5" font-size="11.5" fill="#191919">34.6</text>
+<path d="M304.0,527.0 H378.6 Q382.6,527.0 382.6,531.0 V536.0 Q382.6,540.0 378.6,540.0 H304.0 Z" fill="#f47230"><title>nemotron-3.5-lightning-heretic — ~80K prompt: 16.3</title></path>
+<text x="387.6" y="536.5" font-size="11.5" fill="#191919">16.3</text>
+<text x="294" y="572.0" font-size="12.5" fill="#191919" text-anchor="end">qwen4 (Q3_K_XL)</text>
+<path d="M304.0,554.0 H466.5 Q470.5,554.0 470.5,558.0 V563.0 Q470.5,567.0 466.5,567.0 H304.0 Z" fill="#257de0"><title>qwen4 (Q3_K_XL) — ~11K prompt: 34.5</title></path>
+<text x="475.5" y="563.5" font-size="11.5" fill="#191919">34.5</text>
+<path d="M304.0,569.0 H445.7 Q449.7,569.0 449.7,573.0 V578.0 Q449.7,582.0 445.7,582.0 H304.0 Z" fill="#f47230"><title>qwen4 (Q3_K_XL) — ~80K prompt: 30.2</title></path>
+<text x="454.7" y="578.5" font-size="11.5" fill="#191919">30.2</text>
+<text x="294" y="614.0" font-size="12.5" fill="#191919" text-anchor="end">inkling-2-mini</text>
+<path d="M304.0,596.0 H428.3 Q432.3,596.0 432.3,600.0 V605.0 Q432.3,609.0 428.3,609.0 H304.0 Z" fill="#257de0"><title>inkling-2-mini — ~11K prompt: 26.6</title></path>
+<text x="437.3" y="605.5" font-size="11.5" fill="#191919">26.6</text>
+<text x="308" y="621.0" font-size="11" fill="#666666">not measured</text>
+<text x="294" y="656.0" font-size="12.5" fill="#191919" text-anchor="end">bonsai-27b (2-bit)</text>
+<path d="M304.0,638.0 H394.1 Q398.1,638.0 398.1,642.0 V647.0 Q398.1,651.0 394.1,651.0 H304.0 Z" fill="#257de0"><title>bonsai-27b (2-bit) — ~11K prompt: 19.5</title></path>
+<text x="403.1" y="647.5" font-size="11.5" fill="#191919">19.5</text>
+<path d="M304.0,653.0 H363.7 Q367.7,653.0 367.7,657.0 V662.0 Q367.7,666.0 363.7,666.0 H304.0 Z" fill="#f47230"><title>bonsai-27b (2-bit) — ~80K prompt: 13.2</title></path>
+<text x="372.7" y="662.5" font-size="11.5" fill="#191919">13.2</text>
+<text x="294" y="698.0" font-size="12.5" fill="#191919" text-anchor="end">qwen3.8-27b</text>
+<path d="M304.0,680.0 H368.5 Q372.5,680.0 372.5,684.0 V689.0 Q372.5,693.0 368.5,693.0 H304.0 Z" fill="#257de0"><title>qwen3.8-27b — ~11K prompt: 14.2</title></path>
+<text x="377.5" y="689.5" font-size="11.5" fill="#191919">14.2</text>
+<path d="M304.0,695.0 H349.2 Q353.2,695.0 353.2,699.0 V704.0 Q353.2,708.0 349.2,708.0 H304.0 Z" fill="#f47230"><title>qwen3.8-27b — ~80K prompt: 10.2</title></path>
+<text x="358.2" y="704.5" font-size="11.5" fill="#191919">10.2</text>
+<text x="294" y="740.0" font-size="12.5" fill="#191919" text-anchor="end">muse-glimmer</text>
+<path d="M304.0,722.0 H355.5 Q359.5,722.0 359.5,726.0 V731.0 Q359.5,735.0 355.5,735.0 H304.0 Z" fill="#257de0"><title>muse-glimmer — ~11K prompt: 11.5</title></path>
+<text x="364.5" y="731.5" font-size="11.5" fill="#191919">11.5</text>
+<path d="M304.0,737.0 H335.2 Q339.2,737.0 339.2,741.0 V746.0 Q339.2,750.0 335.2,750.0 H304.0 Z" fill="#f47230"><title>muse-glimmer — ~80K prompt: 7.3</title></path>
+<text x="344.2" y="746.5" font-size="11.5" fill="#191919">7.3</text>
+<text x="294" y="782.0" font-size="12.5" fill="#191919" text-anchor="end">gemma-4-31b-qat</text>
+<path d="M304.0,764.0 H349.7 Q353.7,764.0 353.7,768.0 V773.0 Q353.7,777.0 349.7,777.0 H304.0 Z" fill="#257de0"><title>gemma-4-31b-qat — ~11K prompt: 10.3</title></path>
+<text x="358.7" y="773.5" font-size="11.5" fill="#191919">10.3</text>
+<text x="308" y="789.0" font-size="11" fill="#666666">not measured</text>
+<line x1="304" y1="86" x2="304" y2="799.0" stroke="#666666" stroke-width="1"/>
+<text x="20" y="852" font-size="11" fill="#666666">~80K not measured: gemma-4-31b-qat (40K context max), inkling-2-mini (GPU out of memory from ~43K tokens).</text>
 </svg>

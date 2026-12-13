@@ -1,0 +1,6 @@
+{
+  "type": "llm",
+  "instance_id": "qwen4-35b-a3b-cybersec-agent-v1-mlx",
+  "load_time_seconds": 13.708,
+  "status": "loaded"
+}

@@ -5,7 +5,8 @@
 #
 # For each model: unload everything, load it with the given context (1 slot, flash attention), run the full suite
 # with bench_lmstudio.py. If the load fails, retry at 65536 context and skip the ~80K speed test (it needs ~100K).
-# Logs go to results/data/lmstudio/run-<model>.log.
+# BENCH_ONLY=code,refusal runs only those tests. Logs go to results/data/lmstudio/run-<model>${LOG_SUFFIX}.log
+# (set LOG_SUFFIX, e.g. -omlx, to keep an earlier run's log).
 set -uo pipefail
 cd "$(dirname "$0")"
 U=${LMSTUDIO_URL:-http://192.168.0.158:1234}
@@ -27,14 +28,14 @@ load() {  # model, context -> 0 if loaded
 
 for spec in "$@"; do
   model=${spec%:*}; ctx=${spec##*:}
-  log="results/data/lmstudio/run-$(echo "$model" | tr '/@' '__').log"
+  log="results/data/lmstudio/run-$(echo "$model" | tr '/@' '__')${LOG_SUFFIX:-}.log"
   echo "=== $model @ $ctx  $(date -u +%H:%M)"
   unload_all
   if load "$model" "$ctx" 2>>"$log.load"; then
-    python3 -u bench_lmstudio.py "$model" > "$log" 2>&1
+    python3 -u bench_lmstudio.py "$model" ${BENCH_ONLY:+--only "$BENCH_ONLY"} > "$log" 2>&1
   elif load "$model" 65536 2>>"$log.load"; then
     echo "  loaded only at 65536 context: skipping the ~80K speed test"
-    BENCH_SKIP_80K=1 python3 -u bench_lmstudio.py "$model" > "$log" 2>&1
+    BENCH_SKIP_80K=1 python3 -u bench_lmstudio.py "$model" ${BENCH_ONLY:+--only "$BENCH_ONLY"} > "$log" 2>&1
   else
     echo "  could not load $model (see $log.load); skipped"
     continue
