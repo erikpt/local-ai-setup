@@ -1,0 +1,31 @@
+# run.py --sweep: RTFx on the first 64 ls_other clips (warm), 2026-12-17
+[whisper] other GPU processes at start: none
+[whisper] cold load 3.0 s (imports 1.1 s), weights 1544 MiB, precision fp16, backend transformers
+[whisper] sweep batch   1: RTFx    67.1  peak alloc 1589 MiB
+[whisper] sweep batch   8: RTFx   136.4  peak alloc 1908 MiB
+[whisper] sweep batch  16: RTFx   162.3  peak alloc 2271 MiB
+[whisper] sweep batch  32: RTFx   181.0  peak alloc 2998 MiB
+[whisper] sweep batch  64: RTFx   189.5  peak alloc 4451 MiB
+[qwen] other GPU processes at start: none
+[qwen] cold load 4.5 s (imports 1.0 s), weights 3888 MiB, precision bf16, backend transformers (Qwen3ASRForConditionalGeneration, sdpa, eager generate; not vLLM)
+[qwen] sweep batch   1: RTFx    11.6  peak alloc 4033 MiB
+[qwen] sweep batch   8: RTFx    37.3  peak alloc 5022 MiB
+[qwen] sweep batch  16: RTFx    61.3  peak alloc 6151 MiB
+[qwen] sweep batch  32: RTFx    94.8  peak alloc 8409 MiB
+[qwen] sweep batch  64: RTFx   137.5  peak alloc 12925 MiB
+[fluid] other GPU processes at start: none
+[fluid] cold load 17.9 s (imports 3.5 s), weights 2442 MiB, precision fp32 weights, TF32 matmul (NeMo default), backend NeMo 3.0.0, transcribe(), greedy TDT (card default; leaderboard uses beam 4)
+[fluid] sweep batch   1: RTFx   130.8  peak alloc 2635 MiB
+[fluid] sweep batch   8: RTFx   766.7  peak alloc 3474 MiB
+[fluid] sweep batch  16: RTFx   840.0  peak alloc 4435 MiB
+[fluid] sweep batch  32: RTFx   811.6  peak alloc 6392 MiB
+[fluid] sweep batch  64: RTFx   631.6  peak alloc 10287 MiB
+[nemotron] other GPU processes at start: none
+[nemotron] cold load 37.8 s (imports 3.5 s), weights 2476 MiB, precision fp32 weights, TF32 matmul (NeMo cache-aware streaming default), backend NeMo 3.0.0 cache-aware streaming (conformer_stream_step), att_context_size=[56, 3], chunk 320 ms; model default [56, 3]
+[nemotron] sweep batch   1: RTFx    10.3  peak alloc 2568 MiB
+[nemotron] sweep batch   8: RTFx    38.1  peak alloc 2699 MiB
+[nemotron] sweep batch  16: RTFx    63.4  peak alloc 2847 MiB
+[nemotron] sweep batch  32: RTFx   111.6  peak alloc 3188 MiB
+[nemotron] sweep batch  64: RTFx   159.7  peak alloc 3839 MiB
+
+[exited with code 0]

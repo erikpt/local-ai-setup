@@ -1,0 +1,37 @@
+# first Fluid run, 2026-12-17: crashed when run.py called torch.cuda.empty_cache() between phases (NeMo CUDA-graph TDT decoder). Fixed by not emptying the cache for NeMo models.
+=== fluid 2026-12-17 04:37:27
+[fluid] other GPU processes at start: none
+OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+No exporters were provided. This means that no telemetry data will be collected.
+[NeMo W 2026-12-17 04:37:41 modelPT:175] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+[NeMo W 2026-12-17 04:37:41 modelPT:182] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+[fluid] cold load 18.5 s (imports 3.5 s), weights 2442 MiB, precision fp32 weights, TF32 matmul (NeMo default), backend NeMo 3.0.0, transcribe(), greedy TDT (card default; leaderboard uses beam 4)
+[fluid] 5 s clip latency: {'latency5s_median_ms': 43.1, 'latency5s_min_ms': 41.0, 'latency5s_max_ms': 50.8}
+Traceback (most recent call last):
+  File "/home/danicat/local-ai-setup/bench/asr/run.py", line 412, in <module>
+  File "/home/danicat/local-ai-setup/bench/asr/run.py", line 398, in main
+  File "/home/danicat/local-ai-setup/bench/asr/run.py", line 262, in run_set
+  File "/home/danicat/local-ai-setup/bench/asr/run.py", line 244, in timed
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+  File "/home/danicat/local-ai-setup/bench/asr/run.py", line 150, in transcribe
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/models/rnnt_models.py", line 317, in transcribe
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/mixins/transcription.py", line 298, in transcribe
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/mixins/transcription.py", line 398, in transcribe_generator
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/models/rnnt_models.py", line 956, in _transcribe_output_processing
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/submodules/rnnt_decoding.py", line 743, in rnnt_decoder_predictions_tensor
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py", line 201, in __call__
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/core/classes/common.py", line 1381, in wrapped_call
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py", line 2930, in forward
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py", line 2993, in _greedy_decode_blank_as_pad_loop_labels
+  File "/models/asr-bench/venv-nemo/lib/python3.12/site-packages/nemo/collections/asr/parts/utils/rnnt_utils.py", line 315, in batched_hyps_to_hypotheses
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuMemcpyDtoHAsync_v2
+
+

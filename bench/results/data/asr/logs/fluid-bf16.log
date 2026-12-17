@@ -1,0 +1,53 @@
+=== fluid-bf16 2026-12-17 05:05:03
+[fluid-bf16] other GPU processes at start: none
+OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+No exporters were provided. This means that no telemetry data will be collected.
+[NeMo W 2026-12-17 05:05:20 modelPT:175] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    use_lhotse: true
+    skip_missing_manifest_entries: true
+    input_cfg: null
+    tarred_audio_filepaths: null
+    manifest_filepath: null
+    sample_rate: 16000
+    shuffle: true
+    num_workers: 2
+    pin_memory: true
+    max_duration: 10.0
+    min_duration: 1.0
+    text_field: answer
+    batch_duration: null
+    max_tps: null
+    use_bucketing: true
+    bucket_duration_bins: null
+    bucket_batch_size: null
+    num_buckets: 30
+    bucket_buffer_size: 20000
+    shuffle_buffer_size: 10000
+    
+[NeMo W 2026-12-17 05:05:20 modelPT:182] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    use_lhotse: true
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    max_duration: 40.0
+    min_duration: 0.1
+    num_workers: 2
+    pin_memory: true
+    text_field: answer
+    
+[fluid-bf16] cold load 21.6 s (imports 3.5 s), weights 2442 MiB, precision bf16 autocast (fp32 weights), backend NeMo 3.0.0, transcribe(), greedy TDT (card default; leaderboard uses beam 4)
+[fluid-bf16] 5 s clip latency: {'latency5s_median_ms': 47.8, 'latency5s_min_ms': 47.3, 'latency5s_max_ms': 49.6}
+[fluid-bf16] ls_clean: {'set': 'ls_clean', 'lang': 'en', 'n': 200, 'audio_s': 1492.46, 'bs1_wall_s': 10.201, 'bs1_rtfx': 146.3, 'bs1_peak_alloc_mib': 2607, 'bs1_smi_peak_mib': 3430, 'batch': 16, 'batch_wall_s': 0.869, 'batch_rtfx': 1718.1, 'batch_peak_alloc_mib': 3983, 'batch_smi_peak_mib': 5026}
+[fluid-bf16] ls_other: {'set': 'ls_other', 'lang': 'en', 'n': 200, 'audio_s': 1201.54, 'bs1_wall_s': 9.908, 'bs1_rtfx': 121.3, 'bs1_peak_alloc_mib': 2579, 'bs1_smi_peak_mib': 5028, 'batch': 16, 'batch_wall_s': 0.777, 'batch_rtfx': 1546.0, 'batch_peak_alloc_mib': 3542, 'batch_smi_peak_mib': 5028}
+[fluid-bf16] ami: {'set': 'ami', 'lang': 'en', 'n': 200, 'audio_s': 542.45, 'bs1_wall_s': 9.287, 'bs1_rtfx': 58.4, 'bs1_peak_alloc_mib': 2554, 'bs1_smi_peak_mib': 5028, 'batch': 16, 'batch_wall_s': 0.74, 'batch_rtfx': 733.3, 'batch_peak_alloc_mib': 3141, 'batch_smi_peak_mib': 5028}
+[fluid-bf16] earnings22: {'set': 'earnings22', 'lang': 'en', 'n': 200, 'audio_s': 1368.82, 'bs1_wall_s': 9.956, 'bs1_rtfx': 137.5, 'bs1_peak_alloc_mib': 2603, 'bs1_smi_peak_mib': 5030, 'batch': 16, 'batch_wall_s': 0.873, 'batch_rtfx': 1567.7, 'batch_peak_alloc_mib': 3928, 'batch_smi_peak_mib': 5030}
+[fluid-bf16] voxpopuli: {'set': 'voxpopuli', 'lang': 'en', 'n': 200, 'audio_s': 1863.2, 'bs1_wall_s': 10.255, 'bs1_rtfx': 181.7, 'bs1_peak_alloc_mib': 2600, 'bs1_smi_peak_mib': 5030, 'batch': 16, 'batch_wall_s': 0.918, 'batch_rtfx': 2030.5, 'batch_peak_alloc_mib': 3867, 'batch_smi_peak_mib': 5030}
+[fluid-bf16] urgent2024: {'set': 'urgent2024', 'lang': 'en', 'n': 200, 'audio_s': 1374.91, 'bs1_wall_s': 9.942, 'bs1_rtfx': 138.3, 'bs1_peak_alloc_mib': 2562, 'bs1_smi_peak_mib': 5032, 'batch': 16, 'batch_wall_s': 0.78, 'batch_rtfx': 1762.0, 'batch_peak_alloc_mib': 3279, 'batch_smi_peak_mib': 5032}
+[fluid-bf16] fleurs_de: {'set': 'fleurs_de', 'lang': 'de', 'n': 100, 'audio_s': 1261.32, 'bs1_wall_s': 5.304, 'bs1_rtfx': 237.8, 'bs1_peak_alloc_mib': 2608, 'bs1_smi_peak_mib': 5034, 'batch': 16, 'batch_wall_s': 0.609, 'batch_rtfx': 2072.4, 'batch_peak_alloc_mib': 4004, 'batch_smi_peak_mib': 6470}
+[fluid-bf16] fleurs_fr: {'set': 'fleurs_fr', 'lang': 'fr', 'n': 100, 'audio_s': 1085.94, 'bs1_wall_s': 5.325, 'bs1_rtfx': 203.9, 'bs1_peak_alloc_mib': 2586, 'bs1_smi_peak_mib': 6470, 'batch': 16, 'batch_wall_s': 0.537, 'batch_rtfx': 2024.0, 'batch_peak_alloc_mib': 3649, 'batch_smi_peak_mib': 6470}
+[fluid-bf16] fleurs_es: {'set': 'fleurs_es', 'lang': 'es', 'n': 100, 'audio_s': 1219.2, 'bs1_wall_s': 5.192, 'bs1_rtfx': 234.8, 'bs1_peak_alloc_mib': 2587, 'bs1_smi_peak_mib': 6470, 'batch': 16, 'batch_wall_s': 0.538, 'batch_rtfx': 2266.1, 'batch_peak_alloc_mib': 3667, 'batch_smi_peak_mib': 6470}
+[fluid-bf16] longform_earnings22: {'set': 'longform_earnings22', 'lang': 'en', 'n': 1, 'audio_s': 1193.012, 'longform_wall_s': 2.13, 'longform_rtfx': 561.3, 'longform_method': "transcribe() whole file after change_attention_model('rel_pos_local_attn', [256, 256]) and change_subsampling_conv_chunking_factor(1) (Parakeet v3 card's long-audio recipe)", 'longform_peak_alloc_mib': 6344, 'longform_smi_peak_mib': 10204}
+[fluid-bf16] done

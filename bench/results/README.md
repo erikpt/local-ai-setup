@@ -18,6 +18,7 @@ it, is one level up in [`bench/`](../); how the tests work and their limits are 
 | [**Qwen4 35B-A3B on the RTX 4090**](QWEN4-4090.md) | The fastest model here, in detail: up to 384K context, 8-bit vs 4-bit KV cache quality, replication |
 | [**Qwen4 35B-A3B on the Mac**](QWEN4-MAC.md) | The same model on a Mac mini M4 Pro: 256K context, 15/15 coding (44/50 on 50 samples), ~37 t/s as a GGUF; 62 t/s as an MLX build on oMLX; four builds, three engines |
 | [**Qwen4: 4090 vs Mac, side by side**](QWEN4-COMPARE.md) | Same file, same context: equal quality, 4090 ~22× faster at reading prompts, ~3.7× at writing (~10× and ~2.2× against the Mac's fastest build) |
+| [**Speech-to-text on the 4090**](SPEECH-TO-TEXT.md) | fluid-speech-pro, Qwen3-ASR 1.7B, Nemotron 3.5 streaming and Whisper turbo: accuracy on 9 test sets, speed, latency, VRAM, behaviour on silence |
 
 ## Headlines
 

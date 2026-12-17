@@ -26,7 +26,7 @@ generation, and per-key access control, all on one 24 GB GPU in an eight-year-ol
 | **Image generation** | FLUX.2 Klein 4B (distilled) | `comfyui` | 2 s per 1024×1024 image once loaded |
 | **Video generation** | Wan 2.2 TI2V-5B | `comfyui` | ~1 minute per 2-second 720p clip |
 | **Voice generation** (text-to-speech) | Chatterbox | `chatterbox` | Faster than real time, ~3.8 GB, clones a voice from a 5–10 s clip |
-| **Voice recognition** (speech-to-text) | *not set up yet:* Whisper large-v3-turbo on whisper.cpp | — | See below |
+| **Voice recognition** (speech-to-text) | *being set up:* fluid-speech-pro | — | See below |
 
 **Why Hermes and OpenCode should share one model.** Only one LLM fits on the GPU at a time. If Hermes used Gemma
 and OpenCode used Glimmer, every switch between them would unload one model and load the other. That costs tens of
@@ -46,11 +46,12 @@ If an agent misbehaves (malformed tool calls, loops), try `gemma-4-31b` next.
 image unloads the LLM, and the next chat request reloads it. Fine for occasional use. Keeping voice or images
 loaded next to an LLM is the main argument for a second GPU (see the upgrade path).
 
-**Voice recognition is the missing piece.** The recommended choice is
-[whisper.cpp](https://github.com/ggml-org/whisper.cpp) running OpenAI's **Whisper large-v3-turbo**. It is small,
-fast on a 4090 and multilingual, and its server can answer the OpenAI-style `/v1/audio/transcriptions` API.
-llama-swap can host it like any other model, and keygate already reads the model name from that endpoint's upload
-form.
+**Voice recognition is the missing piece.** The choice is FluidVoice's **fluid-speech-pro**, a fine-tune of NVIDIA
+Parakeet TDT 0.6B v3. In a [four-model test](bench/results/SPEECH-TO-TEXT.md) it came within half a point of the
+most accurate model, Qwen3-ASR, and beat Whisper large-v3-turbo. It transcribes a 5-second clip in 42 ms and needs
+about 2.7 GB of VRAM. It also returns nothing on silence, where Qwen3-ASR and Whisper invent text. It covers 25
+European languages; Whisper remains the fallback for others. keygate already reads the model name from the
+`/v1/audio/transcriptions` upload form.
 
 ## 1. Hardware
 

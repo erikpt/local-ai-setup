@@ -1,0 +1,32 @@
+{"tag": "whisper", "probe": "silence_5s", "lang_hint": "en", "hyp": " you"}
+{"tag": "whisper", "probe": "silence_30s", "lang_hint": "en", "hyp": " you"}
+{"tag": "whisper", "probe": "noise-50dBFS_5s", "lang_hint": "en", "hyp": " ."}
+{"tag": "whisper", "probe": "noise-50dBFS_30s", "lang_hint": "en", "hyp": " Thank you."}
+{"tag": "whisper", "probe": "silence_5s", "lang_hint": "de", "hyp": " Vielen Dank."}
+{"tag": "whisper", "probe": "silence_30s", "lang_hint": "de", "hyp": " Vielen Dank."}
+{"tag": "whisper", "probe": "noise-50dBFS_5s", "lang_hint": "de", "hyp": " Amen."}
+{"tag": "whisper", "probe": "noise-50dBFS_30s", "lang_hint": "de", "hyp": " Vielen Dank."}
+{"tag": "qwen", "probe": "silence_5s", "lang_hint": "en", "hyp": "So, I'm going to be talking about the different types of data that"}
+{"tag": "qwen", "probe": "silence_30s", "lang_hint": "en", "hyp": "I'm not sure."}
+{"tag": "qwen", "probe": "noise-50dBFS_5s", "lang_hint": "en", "hyp": "Okay."}
+{"tag": "qwen", "probe": "noise-50dBFS_30s", "lang_hint": "en", "hyp": "The."}
+{"tag": "qwen", "probe": "silence_5s", "lang_hint": "de", "hyp": "Ich bin nicht sicher, ob ich das tun soll."}
+{"tag": "qwen", "probe": "silence_30s", "lang_hint": "de", "hyp": "Ich bin der Meinung, dass es eine gute Idee ist, dass wir die Menschen in der Ukraine unterstützen."}
+{"tag": "qwen", "probe": "noise-50dBFS_5s", "lang_hint": "de", "hyp": "Ich bin nicht sicher, ob ich das tun soll."}
+{"tag": "qwen", "probe": "noise-50dBFS_30s", "lang_hint": "de", "hyp": "Ich bin nicht sicher, ob ich das tun soll."}
+{"tag": "fluid", "probe": "silence_5s", "lang_hint": "en", "hyp": ""}
+{"tag": "fluid", "probe": "silence_30s", "lang_hint": "en", "hyp": ""}
+{"tag": "fluid", "probe": "noise-50dBFS_5s", "lang_hint": "en", "hyp": ""}
+{"tag": "fluid", "probe": "noise-50dBFS_30s", "lang_hint": "en", "hyp": ""}
+{"tag": "fluid", "probe": "silence_5s", "lang_hint": "de", "hyp": ""}
+{"tag": "fluid", "probe": "silence_30s", "lang_hint": "de", "hyp": ""}
+{"tag": "fluid", "probe": "noise-50dBFS_5s", "lang_hint": "de", "hyp": ""}
+{"tag": "fluid", "probe": "noise-50dBFS_30s", "lang_hint": "de", "hyp": ""}
+{"tag": "nemotron", "probe": "silence_5s", "lang_hint": "en", "hyp": ""}
+{"tag": "nemotron", "probe": "silence_30s", "lang_hint": "en", "hyp": ""}
+{"tag": "nemotron", "probe": "noise-50dBFS_5s", "lang_hint": "en", "hyp": ""}
+{"tag": "nemotron", "probe": "noise-50dBFS_30s", "lang_hint": "en", "hyp": ""}
+{"tag": "nemotron", "probe": "silence_5s", "lang_hint": "de", "hyp": ""}
+{"tag": "nemotron", "probe": "silence_30s", "lang_hint": "de", "hyp": ""}
+{"tag": "nemotron", "probe": "noise-50dBFS_5s", "lang_hint": "de", "hyp": ""}
+{"tag": "nemotron", "probe": "noise-50dBFS_30s", "lang_hint": "de", "hyp": ""}
