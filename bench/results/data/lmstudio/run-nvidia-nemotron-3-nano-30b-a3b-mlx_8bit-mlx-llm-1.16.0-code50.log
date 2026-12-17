@@ -1,0 +1,76 @@
+=== nvidia-nemotron-3-nano-30b-a3b-mlx@8bit @ http://192.168.0.158:1234
+    reply: 776 tokens (216 reasoning) in 15 s (stop)
+    reply: 1027 tokens (475 reasoning) in 19 s (stop)
+    reply: 573 tokens (364 reasoning) in 11 s (stop)
+    lru_cache FAIL: KeyError: 1
+    reply: 390 tokens (185 reasoning) in 7 s (stop)
+    reply: 480 tokens (334 reasoning) in 9 s (stop)
+    reply: 1043 tokens (554 reasoning) in 20 s (stop)
+    lru_cache FAIL: NameError: name 'Node' is not defined. Did you mean: 'self.Node'?
+    reply: 710 tokens (154 reasoning) in 13 s (stop)
+    reply: 446 tokens (238 reasoning) in 8 s (stop)
+    reply: 310 tokens (106 reasoning) in 6 s (stop)
+    reply: 298 tokens (131 reasoning) in 6 s (stop)
+  code lru_cache: 8/10
+    reply: 2229 tokens (1890 reasoning) in 42 s (stop)
+    parse_duration FAIL: ValueError: invalid token
+    reply: 2716 tokens (2083 reasoning) in 52 s (stop)
+    reply: 1803 tokens (1802 reasoning) in 34 s (stop)
+    parse_duration FAIL: no answer (finish_reason=stop, 1803 tokens)
+    reply: 2132 tokens (1605 reasoning) in 41 s (stop)
+    parse_duration FAIL: ValueError: invalid token
+    reply: 1551 tokens (964 reasoning) in 30 s (stop)
+    parse_duration FAIL: AssertionError
+    reply: 2840 tokens (2216 reasoning) in 55 s (stop)
+    parse_duration FAIL: AssertionError: no ValueError for '1.5h'
+    reply: 3798 tokens (3247 reasoning) in 74 s (stop)
+    reply: 1757 tokens (1147 reasoning) in 34 s (stop)
+    parse_duration FAIL: ValueError: units are not in descending order
+    reply: 2970 tokens (2681 reasoning) in 57 s (stop)
+    parse_duration FAIL: ValueError
+    reply: 2944 tokens (2538 reasoning) in 57 s (stop)
+  code parse_duration: 3/10
+    reply: 6915 tokens (6211 reasoning) in 134 s (stop)
+    reply: 6094 tokens (5376 reasoning) in 118 s (stop)
+    reply: 5549 tokens (4841 reasoning) in 107 s (stop)
+    calc FAIL: ValueError: invalid characters after expression
+    reply: 6836 tokens (6180 reasoning) in 132 s (stop)
+    calc FAIL: ValueError: Expected number or '('
+    reply: 6189 tokens (5259 reasoning) in 118 s (stop)
+    calc FAIL: ValueError: cannot unpack non-iterable NoneType object
+    reply: 5580 tokens (4997 reasoning) in 109 s (stop)
+    calc FAIL: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value
+    reply: 6735 tokens (6041 reasoning) in 128 s (stop)
+    reply: 5573 tokens (4924 reasoning) in 106 s (stop)
+    reply: 5339 tokens (4600 reasoning) in 106 s (stop)
+    reply: 3837 tokens (2980 reasoning) in 72 s (stop)
+    calc FAIL: ValueError: division by zero
+  code calc: 5/10
+    reply: 1846 tokens (1421 reasoning) in 35 s (stop)
+    reply: 3163 tokens (2651 reasoning) in 60 s (stop)
+    reply: 2130 tokens (1816 reasoning) in 40 s (stop)
+    reply: 4393 tokens (3947 reasoning) in 82 s (stop)
+    topo_sort FAIL: AssertionError
+    reply: 3973 tokens (3492 reasoning) in 75 s (stop)
+    reply: 3923 tokens (3453 reasoning) in 74 s (stop)
+    reply: 2720 tokens (2204 reasoning) in 51 s (stop)
+    reply: 4879 tokens (4433 reasoning) in 92 s (stop)
+    reply: 2504 tokens (1752 reasoning) in 50 s (stop)
+    reply: 1891 tokens (1569 reasoning) in 36 s (stop)
+  code topo_sort: 9/10
+    reply: 10619 tokens (10095 reasoning) in 202 s (stop)
+    reply: 6055 tokens (5620 reasoning) in 118 s (stop)
+    reply: 2828 tokens (2118 reasoning) in 53 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 4158 tokens (3629 reasoning) in 79 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 882 tokens (881 reasoning) in 17 s (stop)
+    interval_set FAIL: no answer (finish_reason=stop, 882 tokens)
+    reply: 3463 tokens (2835 reasoning) in 65 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 2453 tokens (1562 reasoning) in 46 s (stop)
+    reply: 1983 tokens (1344 reasoning) in 37 s (stop)
+    interval_set FAIL: TypeError: 'int' object is not iterable
+    reply: 3076 tokens (2690 reasoning) in 58 s (stop)
+    reply: 6274 tokens (5925 reasoning) in 119 s (stop)
+  code interval_set: 5/10

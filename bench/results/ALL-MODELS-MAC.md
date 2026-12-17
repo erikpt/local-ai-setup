@@ -30,12 +30,13 @@ the same speed, coding and refusal tests as the [4090 results](ALL-MODELS-4090.m
   prompts 10–18% faster (at ~80K, prompt reading is within ±7%); Qwen4 OQ4e-MTP gains far more (above). Nemotron 3
   Nano 6-bit on oMLX is the fastest generator here at ~11K (66 t/s). Coding scores moved both ways between the
   engines (Nano 6-bit 8 → 10, Lightning 13 → 11, Nano 8-bit 11 → 6). Nano 8-bit's drop is larger than this test's
-  usual noise, but with the 6-bit build moving the other way it isn't evidence that oMLX codes worse. A 50-sample
-  re-run of Nano 8-bit on oMLX scored **38/50** (lru_cache 10, parse_duration 7, calc 4, topo_sort 10,
-  interval_set 7), i.e. 76%, in line with its 11/15 (73%) on `mlx-llm`: the 6/15 was bad luck. A second
-  50-sample run on oMLX (by then 0.9.0) scored 33/50 (10, 4, 4, 9, 6): even over 50 samples, the same model and
-  settings can differ by 5. The matching 50-sample run on `mlx-llm` hasn't been done yet: LM Studio served the
-  attempt on oMLX, though a smaller test load had gone to `mlx-llm`.
+  usual noise, but with the 6-bit build moving the other way it isn't evidence that oMLX codes worse. Over 50
+  samples (lru_cache, parse_duration, calc, topo_sort, interval_set), Nano 8-bit scored **38/50** (10, 7, 4, 10, 7)
+  on oMLX 0.8.0, **33/50** (10, 4, 4, 9, 6) on oMLX 0.9.0 and **30/50** (8, 3, 5, 9, 5) on `mlx-llm`. Two runs of
+  oMLX (0.8.0, then 0.9.0) at the same settings differed by 5, so the engines can't be told apart, but nothing suggests oMLX codes
+  worse: both its runs scored higher. The 15-sample 11/15 on `mlx-llm` and 6/15 on oMLX were luck in opposite
+  directions; Nano 8-bit's real rate is roughly 60–75%. Of the 20 `mlx-llm` misses, 18 were wrong code and 2 were
+  empty answers after reasoning.
 - **Mixture-of-experts models are 2–5× faster here than dense ones.** Qwen4 and both Nemotrons generate 34–66 t/s;
   the dense ~27–31B models (Qwen3.8, Muse Glimmer, Gemma 4, Bonsai) manage 10–20 t/s and take 16–18 minutes to read an
   80K-token prompt.
