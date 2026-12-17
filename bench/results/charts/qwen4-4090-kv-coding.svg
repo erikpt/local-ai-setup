@@ -2,7 +2,7 @@
 <title>Qwen4 35B-A3B: coding by KV cache (RTX 4090)</title>
 <rect x="0.5" y="0.5" width="759" height="207" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Qwen4 35B-A3B: coding by KV cache (RTX 4090)</text>
-<text x="20" y="50" font-size="12.5" fill="#666666">Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Unit-tested answers passed, out of 50 (5 tasks × 10 samples). Repeat runs differ by up to 5.</text>
 <line x1="184.0" y1="66" x2="184.0" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="184.0" y="177.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
 <line x1="285.2" y1="66" x2="285.2" y2="161.0" stroke="#e6e6e6" stroke-width="1"/>

@@ -112,7 +112,9 @@ Added to answer whether a 4-bit KV cache hurts quality. Results: [results/QWEN4-
   closing the connection. Coding and refusal requests time out after 30 min, then retry (3 attempts, 30 s apart).
 - **Engine:** LM Studio picks the engine per model format (GGUF: llama.cpp Metal; MLX: `mlx-llm` or oMLX), set in
   its UI; the API can't change it. Each result row records the engines that answered (`runtime`, from 2026-12-13
-  on). An oMLX run gets its own entry in the charts (`model|omlx`).
+  on). An oMLX run gets its own entry in the charts (`model|omlx`). Check the engine at the settings the run will
+  use: once, a small 8K test load was served by `mlx-llm` while the real 128K load went to oMLX.
+  `EXPECT_ENGINE=mlx-llm ./lmstudio-code50.sh …` checks the loaded instance and skips it if the engine is wrong.
 - **Reasoning:** each row records reasoning tokens per answer (`reasoning_tokens`: answers, answers with reasoning,
   mean). A count of 0 throughout means the model didn't reason. That's how the Qwen4 MLX builds were found to run
   with reasoning off on `mlx-llm`. oMLX under-reports the count: treat its numbers as a lower bound.
@@ -122,7 +124,7 @@ Added to answer whether a 4-bit KV cache hurts quality. Results: [results/QWEN4-
 LMSTUDIO_URL=http://<mac>:1234 python3 bench_lmstudio.py meta/muse-glimmer   # LM Studio model key
 # several models in a row; BENCH_ONLY=code,refusal limits the tests, LOG_SUFFIX keeps an earlier run's log
 LOG_SUFFIX=-omlx ./lmstudio-queue.sh "qwen4-35b-a3b-oq4e-mtp:262144" "nvidia-nemotron-3.5-lightning-30b-a3b:131072"
-# 50-sample coding (BENCH_SAMPLES=10), one "model:context:label" spec per model
+# 50-sample coding (BENCH_SAMPLES=10), one "model:context:label" spec per model; EXPECT_ENGINE guards the engine
 ./lmstudio-code50.sh "qwen4-35b-a3b@iq4_xs:262144:metal-2.86.1"
 ```
 

@@ -2,7 +2,7 @@
 <title>Qwen4 35B-A3B: coding over 50 samples, RTX 4090 and Mac</title>
 <rect x="0.5" y="0.5" width="759" height="271" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Qwen4 35B-A3B: coding over 50 samples, RTX 4090 and Mac</text>
-<text x="20" y="50" font-size="12.5" fill="#666666">Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.</text>
+<text x="20" y="50" font-size="12.5" fill="#666666">Unit-tested answers passed, out of 50 (5 tasks × 10 samples). Repeat runs differ by up to 5.</text>
 <line x1="226.0" y1="66" x2="226.0" y2="225.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="226.0" y="241.0" font-size="11" fill="#666666" text-anchor="middle">0</text>
 <line x1="318.8" y1="66" x2="318.8" y2="225.0" stroke="#e6e6e6" stroke-width="1"/>

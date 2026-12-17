@@ -274,7 +274,7 @@ def charts_kv_coding():
     if len(got) < len(cfg):
         return
     hbar("qwen4-4090-kv-coding", "Qwen4 35B-A3B: coding by KV cache (RTX 4090)",
-         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.",
+         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). Repeat runs differ by up to 5.",
          list(cfg.values()), [("passed", BLUE, [got[m] for m in cfg])], xmax=50)
 
 
@@ -311,7 +311,7 @@ def chart_qwen4_code50():
     if not any(l.startswith("Mac") for l in got):
         return
     hbar("qwen4-50-sample-coding", "Qwen4 35B-A3B: coding over 50 samples, RTX 4090 and Mac",
-         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). ±3 is within noise.",
+         "Unit-tested answers passed, out of 50 (5 tasks × 10 samples). Repeat runs differ by up to 5.",
          list(got), [("passed", BLUE, list(got.values()))], xmax=50)
 
 

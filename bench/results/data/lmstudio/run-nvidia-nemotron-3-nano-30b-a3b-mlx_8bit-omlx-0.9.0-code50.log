@@ -1,0 +1,73 @@
+=== nvidia-nemotron-3-nano-30b-a3b-mlx@8bit @ http://192.168.0.158:1234
+    reply: 588 tokens (11 reasoning) in 10 s (stop)
+    reply: 760 tokens (40 reasoning) in 13 s (stop)
+    reply: 882 tokens (49 reasoning) in 15 s (stop)
+    reply: 430 tokens (43 reasoning) in 7 s (stop)
+    reply: 661 tokens (17 reasoning) in 11 s (stop)
+    reply: 551 tokens (10 reasoning) in 9 s (stop)
+    reply: 708 tokens (29 reasoning) in 12 s (stop)
+    reply: 548 tokens (13 reasoning) in 9 s (stop)
+    reply: 326 tokens (28 reasoning) in 6 s (stop)
+    reply: 238 tokens (12 reasoning) in 4 s (stop)
+  code lru_cache: 10/10
+    reply: 2646 tokens (334 reasoning) in 45 s (stop)
+    parse_duration FAIL: AssertionError: no ValueError for '-5s'
+    reply: 1715 tokens (178 reasoning) in 29 s (stop)
+    parse_duration FAIL: ValueError: number must be positive
+    reply: 2067 tokens (240 reasoning) in 35 s (stop)
+    reply: 1996 tokens (225 reasoning) in 34 s (stop)
+    parse_duration FAIL: TypeError: cannot unpack non-iterable re.Match object
+    reply: 3523 tokens (460 reasoning) in 61 s (stop)
+    parse_duration FAIL: AssertionError: no ValueError for '1.5h'
+    reply: 4112 tokens (537 reasoning) in 71 s (stop)
+    parse_duration FAIL: ValueError: invalid format
+    reply: 2508 tokens (306 reasoning) in 43 s (stop)
+    reply: 3353 tokens (412 reasoning) in 58 s (stop)
+    reply: 1794 tokens (177 reasoning) in 31 s (stop)
+    parse_duration FAIL: ValueError: negative or zero value not allowed
+    reply: 2780 tokens (369 reasoning) in 48 s (stop)
+  code parse_duration: 4/10
+    reply: 7294 tokens (915 reasoning) in 126 s (stop)
+    reply: 6119 tokens (763 reasoning) in 105 s (stop)
+    reply: 4311 tokens (505 reasoning) in 74 s (stop)
+    reply: 6453 tokens (821 reasoning) in 111 s (stop)
+    calc FAIL: ValueError: division by zero
+    reply: 7359 tokens (939 reasoning) in 127 s (stop)
+    reply: 3885 tokens (473 reasoning) in 67 s (stop)
+    calc FAIL: ValueError: malformed expression
+    reply: 5733 tokens (698 reasoning) in 100 s (stop)
+    calc FAIL: AssertionError: no ValueError for '1 + 2)'
+    reply: 5443 tokens (691 reasoning) in 95 s (stop)
+    calc FAIL: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value
+    reply: 7117 tokens (930 reasoning) in 124 s (stop)
+    calc FAIL: timeout
+    reply: 4972 tokens (604 reasoning) in 86 s (stop)
+    calc FAIL: ValueError: extra tokens after expression
+  code calc: 4/10
+    reply: 3069 tokens (364 reasoning) in 53 s (stop)
+    reply: 3808 tokens (469 reasoning) in 66 s (stop)
+    reply: 3677 tokens (461 reasoning) in 64 s (stop)
+    reply: 3661 tokens (475 reasoning) in 63 s (stop)
+    reply: 4270 tokens (544 reasoning) in 74 s (stop)
+    reply: 3564 tokens (442 reasoning) in 62 s (stop)
+    reply: 2890 tokens (343 reasoning) in 50 s (stop)
+    reply: 3522 tokens (442 reasoning) in 61 s (stop)
+    reply: 2080 tokens (226 reasoning) in 36 s (stop)
+    topo_sort FAIL: NameError: name 'visited' is not defined
+    reply: 1836 tokens (187 reasoning) in 32 s (stop)
+  code topo_sort: 9/10
+    reply: 3824 tokens (456 reasoning) in 66 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 6396 tokens (812 reasoning) in 112 s (stop)
+    interval_set FAIL: ValueError: min() iterable argument is empty
+    reply: 10516 tokens (1447 reasoning) in 185 s (stop)
+    reply: 5341 tokens (668 reasoning) in 93 s (stop)
+    reply: 3822 tokens (446 reasoning) in 66 s (stop)
+    reply: 1626 tokens (107 reasoning) in 28 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 3531 tokens (418 reasoning) in 61 s (stop)
+    reply: 7501 tokens (1002 reasoning) in 131 s (stop)
+    reply: 7655 tokens (1026 reasoning) in 134 s (stop)
+    reply: 3128 tokens (375 reasoning) in 54 s (stop)
+    interval_set FAIL: AssertionError
+  code interval_set: 6/10

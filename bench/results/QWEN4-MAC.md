@@ -75,8 +75,9 @@ task), the test used for the 4090's KV-cache comparison.
 | UD-IQ4_XS, 4090, 384K, 4-bit KV | 10 | 9 | 7 | 10 | 7 | 43/50 |
 
 The GGUF scored 44/50 and OQ4e-MTP 40/50. The 4090's three runs of the GGUF, which differ only in KV cache, span
-39–43, so a 4-point gap is at the edge of noise: OQ4e may be slightly weaker at coding, but these runs can't show it
-for certain. Neither ran out of tokens on any answer. OQ4e answered in 58 s on average against the GGUF's 86 s,
+39–43, and two oMLX runs of Nemotron 3 Nano 8-bit with the same settings (oMLX 0.8.0, then 0.9.0) scored 38 and
+33. So a 4-point gap is within run-to-run noise: OQ4e may be slightly weaker at coding, but these runs can't show
+it. Neither ran out of tokens on any answer. OQ4e answered in 58 s on average against the GGUF's 86 s,
 though its answers were a little longer (3,660 tokens against 3,360).
 
 ## Analysis

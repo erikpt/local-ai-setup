@@ -7,7 +7,7 @@ machines: a 24 GB RTX 4090 running llama.cpp, and a 48 GB Mac mini M4 Pro runnin
 **In short:** the answers are equally good; the 4090 is **~22× faster at reading prompts** and **~3.7× faster at
 writing answers**. An 80K-token prompt waits 11 seconds for its first token on the 4090 and nearly 6 minutes on the
 Mac. A faster MLX build of the same model on the Mac's oMLX engine narrows the gap to ~10× and ~2.2×
-([below](#the-mac-with-its-fastest-build)), possibly at a small cost in coding (40/50 against 44/50, at the edge of
+([below](#the-mac-with-its-fastest-build)), possibly at a small cost in coding (40/50 against 44/50, within run-to-run
 noise).
 
 ![Qwen4 generation speed, RTX 4090 vs Mac](charts/qwen4-compare-generation.svg)
