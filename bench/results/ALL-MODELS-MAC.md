@@ -31,7 +31,9 @@ the same speed, coding and refusal tests as the [4090 results](ALL-MODELS-4090.m
   Nano 6-bit on oMLX is the fastest generator here at ~11K (66 t/s). Coding scores moved both ways between the
   engines (Nano 6-bit 8 → 10, Lightning 13 → 11, Nano 8-bit 11 → 6). Nano 8-bit's drop is larger than this test's
   usual noise, but with the 6-bit build moving the other way it isn't evidence that oMLX codes worse. A 50-sample
-  run would settle it.
+  re-run of Nano 8-bit on oMLX scored **38/50** (lru_cache 10, parse_duration 7, calc 4, topo_sort 10,
+  interval_set 7), i.e. 76%, in line with its 11/15 (73%) on `mlx-llm`: the 6/15 was bad luck. The matching
+  50-sample run on `mlx-llm` hasn't been done yet.
 - **Mixture-of-experts models are 2–5× faster here than dense ones.** Qwen4 and both Nemotrons generate 34–66 t/s;
   the dense ~27–31B models (Qwen3.8, Muse Glimmer, Gemma 4, Bonsai) manage 10–20 t/s and take 16–18 minutes to read an
   80K-token prompt.

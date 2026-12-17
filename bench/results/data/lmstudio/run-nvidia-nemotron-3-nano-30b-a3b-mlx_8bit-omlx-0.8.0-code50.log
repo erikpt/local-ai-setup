@@ -1,0 +1,68 @@
+=== nvidia-nemotron-3-nano-30b-a3b-mlx@8bit @ http://192.168.0.158:1234
+    reply: 472 tokens (49 reasoning) in 8 s (stop)
+    reply: 415 tokens (36 reasoning) in 7 s (stop)
+    reply: 444 tokens (38 reasoning) in 8 s (stop)
+    reply: 310 tokens (22 reasoning) in 5 s (stop)
+    reply: 552 tokens (12 reasoning) in 9 s (stop)
+    reply: 630 tokens (16 reasoning) in 11 s (stop)
+    reply: 1024 tokens (87 reasoning) in 17 s (stop)
+    reply: 497 tokens (51 reasoning) in 8 s (stop)
+    reply: 421 tokens (42 reasoning) in 7 s (stop)
+    reply: 414 tokens (37 reasoning) in 7 s (stop)
+  code lru_cache: 10/10
+    reply: 3465 tokens (449 reasoning) in 59 s (stop)
+    reply: 2372 tokens (269 reasoning) in 41 s (stop)
+    reply: 3359 tokens (438 reasoning) in 58 s (stop)
+    parse_duration FAIL: ValueError: invalid layout
+    reply: 3199 tokens (393 reasoning) in 55 s (stop)
+    reply: 2618 tokens (306 reasoning) in 45 s (stop)
+    parse_duration FAIL: ValueError: unexpected characters
+    reply: 2661 tokens (327 reasoning) in 46 s (stop)
+    reply: 4114 tokens (541 reasoning) in 71 s (stop)
+    reply: 2238 tokens (271 reasoning) in 38 s (stop)
+    reply: 2844 tokens (363 reasoning) in 49 s (stop)
+    parse_duration FAIL: ValueError
+    reply: 1883 tokens (209 reasoning) in 32 s (stop)
+  code parse_duration: 7/10
+    reply: 9947 tokens (1259 reasoning) in 174 s (stop)
+    reply: 5216 tokens (650 reasoning) in 90 s (stop)
+    reply: 5518 tokens (675 reasoning) in 96 s (stop)
+    calc FAIL: TypeError: 'float' object is not subscriptable
+    reply: 8786 tokens (1161 reasoning) in 154 s (stop)
+    calc FAIL: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value
+    reply: 8396 tokens (1098 reasoning) in 147 s (stop)
+    reply: 5329 tokens (610 reasoning) in 93 s (stop)
+    calc FAIL: TypeError: 'NoneType' object is not subscriptable
+    reply: 13510 tokens (1834 reasoning) in 240 s (stop)
+    calc FAIL: IndexError: string index out of range
+    reply: 4045 tokens (466 reasoning) in 70 s (stop)
+    reply: 4869 tokens (567 reasoning) in 85 s (stop)
+    calc FAIL: TypeError: cannot unpack non-iterable float object
+    reply: 6687 tokens (862 reasoning) in 116 s (stop)
+    calc FAIL: ValueError: Extra input after valid expression
+  code calc: 4/10
+    reply: 3397 tokens (412 reasoning) in 59 s (stop)
+    reply: 3849 tokens (506 reasoning) in 67 s (stop)
+    reply: 2842 tokens (328 reasoning) in 49 s (stop)
+    reply: 3455 tokens (416 reasoning) in 59 s (stop)
+    reply: 3049 tokens (390 reasoning) in 53 s (stop)
+    reply: 5297 tokens (669 reasoning) in 92 s (stop)
+    reply: 4608 tokens (614 reasoning) in 80 s (stop)
+    reply: 2209 tokens (248 reasoning) in 38 s (stop)
+    reply: 2997 tokens (358 reasoning) in 52 s (stop)
+    reply: 2538 tokens (269 reasoning) in 44 s (stop)
+  code topo_sort: 10/10
+    reply: 2891 tokens (346 reasoning) in 50 s (stop)
+    reply: 1913 tokens (162 reasoning) in 33 s (stop)
+    reply: 1525 tokens (148 reasoning) in 26 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 3861 tokens (458 reasoning) in 66 s (stop)
+    interval_set FAIL: AssertionError
+    reply: 6381 tokens (850 reasoning) in 110 s (stop)
+    reply: 5052 tokens (655 reasoning) in 87 s (stop)
+    interval_set FAIL: ValueError: min() iterable argument is empty
+    reply: 2191 tokens (248 reasoning) in 37 s (stop)
+    reply: 2101 tokens (232 reasoning) in 36 s (stop)
+    reply: 3807 tokens (472 reasoning) in 65 s (stop)
+    reply: 2126 tokens (215 reasoning) in 37 s (stop)
+  code interval_set: 7/10
