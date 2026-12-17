@@ -7,6 +7,22 @@ which one to serve behind llama-swap and keygate on the OpenAI `/v1/audio/transc
 is within half a point of the most accurate model (Qwen3-ASR), transcribes a 5-second clip in 42 ms (about 10×
 faster), uses about 2.7 GB of VRAM, and returns nothing on silence instead of inventing text.
 
+## How it's served
+
+[`stt/server.py`](../../stt/server.py) wraps fluid-speech-pro in the OpenAI `/v1/audio/transcriptions` API behind
+llama-swap and keygate (model name `fluid-speech-pro`). It runs on the **CPU**, because on the GPU it would have to
+share VRAM with the LLM and llama-swap would keep unloading one or the other. Measured through keygate, warm:
+
+| | CPU, 6 threads (served) | CPU, 12 threads | GPU, bf16 |
+|---|---:|---:|---:|
+| 5 s clip, over HTTP | **0.50 s** | 0.55 s | 0.09 s |
+| 20-minute call | **91 s** | 98 s | 2.6 s |
+| VRAM | 0 | 0 | 3.1 GB idle, 3.7 GB peak |
+
+A cold start takes ~20 s (mostly importing NeMo), so the llama-swap entry has `ttl: 0` and a persistent group: once
+started it stays loaded, and LLM swaps never stop it. The server strips the "⁇" the model writes for characters it
+can't spell, and cuts audio over 6 minutes into ~5-minute pieces at quiet points, with local attention above 60 s.
+
 ## The models
 
 | Model | What it is | Size | Licence | Languages |

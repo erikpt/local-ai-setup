@@ -1,4 +1,4 @@
-# llama-swap entries for image/video (ComfyUI) and voice (Chatterbox).
+# llama-swap entries for image/video (ComfyUI), voice (Chatterbox) and speech-to-text (fluid-speech-pro).
 # Append under `models:` in /etc/llama-swap/config.yaml (indentation matches).
 # llama-swap starts/stops these like LLMs, so they never fight an LLM for VRAM.
 #
@@ -29,3 +29,32 @@
       /models/chatterbox/venv/bin/python /models/chatterbox/server.py
       --host 127.0.0.1 --port ${PORT} --voices /models/chatterbox/voices
     ttl: 1800
+
+  # OpenAI-compatible speech-to-text: POST /v1/audio/transcriptions (multipart file=...), model "fluid-speech-pro".
+  # Runs on the CPU (6 threads, no VRAM): a 5 s clip in ~0.5 s, a 20-minute recording in ~90 s. It is in the
+  # persistent "speech" group below, so LLM swaps never unload it and it never unloads an LLM.
+  "fluid-speech-pro":
+    name: "fluid-speech-pro STT (CC BY 4.0)"
+    description: "Speech-to-text, 25 European languages"
+    checkEndpoint: "/health"
+    env:
+      - "HOME=/models/fluid-speech"
+      - "HF_HOME=/models/fluid-speech/hf-cache"
+      - "HF_HUB_OFFLINE=1"
+      - "CUDA_VISIBLE_DEVICES="
+    cmd: |
+      /models/fluid-speech/venv/bin/python /models/fluid-speech/server.py
+      --host 127.0.0.1 --port ${PORT} --device cpu --threads 6
+    ttl: 0  # stay loaded once started (~2 GB RAM, idle CPU) so voice never waits ~20 s for a cold start
+
+# `groups` is a top-level key: put it at the end of the config, not under `models:`.
+# Models not listed in a group share the default group: one at a time, and every request to one of them stops the
+# models of other groups unless that group is persistent. "speech" is persistent (it uses no VRAM, see above) and
+# non-exclusive, so speech-to-text and the LLM stay loaded side by side.
+groups:
+  "speech":
+    swap: true
+    exclusive: false
+    persistent: true
+    members:
+      - "fluid-speech-pro"

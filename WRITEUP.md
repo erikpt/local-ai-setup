@@ -26,7 +26,7 @@ generation, and per-key access control, all on one 24 GB GPU in an eight-year-ol
 | **Image generation** | FLUX.2 Klein 4B (distilled) | `comfyui` | 2 s per 1024×1024 image once loaded |
 | **Video generation** | Wan 2.2 TI2V-5B | `comfyui` | ~1 minute per 2-second 720p clip |
 | **Voice generation** (text-to-speech) | Chatterbox | `chatterbox` | Faster than real time, ~3.8 GB, clones a voice from a 5–10 s clip |
-| **Voice recognition** (speech-to-text) | *being set up:* fluid-speech-pro | — | See below |
+| **Voice recognition** (speech-to-text) | fluid-speech-pro | `fluid-speech-pro` | 5 s clip in ~0.5 s on the CPU; stays loaded next to the LLM |
 
 **Why Hermes and OpenCode should share one model.** Only one LLM fits on the GPU at a time. If Hermes used Gemma
 and OpenCode used Glimmer, every switch between them would unload one model and load the other. That costs tens of
@@ -46,12 +46,13 @@ If an agent misbehaves (malformed tool calls, loops), try `gemma-4-31b` next.
 image unloads the LLM, and the next chat request reloads it. Fine for occasional use. Keeping voice or images
 loaded next to an LLM is the main argument for a second GPU (see the upgrade path).
 
-**Voice recognition is the missing piece.** The choice is FluidVoice's **fluid-speech-pro**, a fine-tune of NVIDIA
-Parakeet TDT 0.6B v3. In a [four-model test](bench/results/SPEECH-TO-TEXT.md) it came within half a point of the
-most accurate model, Qwen3-ASR, and beat Whisper large-v3-turbo. It transcribes a 5-second clip in 42 ms and needs
-about 2.7 GB of VRAM. It also returns nothing on silence, where Qwen3-ASR and Whisper invent text. It covers 25
-European languages; Whisper remains the fallback for others. keygate already reads the model name from the
-`/v1/audio/transcriptions` upload form.
+**Voice recognition runs on the CPU, next to the LLM.** The model is FluidVoice's **fluid-speech-pro**, a
+fine-tune of NVIDIA Parakeet TDT 0.6B v3. In a [four-model test](bench/results/SPEECH-TO-TEXT.md) it came within
+half a point of the most accurate model, Qwen3-ASR, and beat Whisper large-v3-turbo. It also returns nothing on
+silence, where Qwen3-ASR and Whisper invent text. It is small enough to run on 6 CPU threads: a 5-second clip in
+~0.5 s, a 20-minute recording in ~90 s (the GPU would be ~7× faster, but would have to share VRAM with the LLM).
+So it sits in a persistent llama-swap group: LLM swaps never unload it, and it never unloads an LLM. It covers 25
+European languages; Whisper remains the fallback for others.
 
 ## 1. Hardware
 
@@ -84,7 +85,8 @@ keygate          :8080      key → allowed models check, SQLite request log    
 llama-swap       127.0.0.1:8081   starts the requested model, stops the previous one
         ├──► llama-server (llama.cpp, CUDA)   LLMs at 128K context
         ├──► ComfyUI :8188                    FLUX.2 Klein images, Wan 2.2 video
-        └──► Chatterbox                       text-to-speech and voice cloning
+        ├──► Chatterbox                       text-to-speech and voice cloning
+        └──► fluid-speech-pro (CPU)           speech-to-text, stays loaded next to the LLM
 ```
 
 | Piece | Version | Role |
@@ -93,6 +95,7 @@ llama-swap       127.0.0.1:8081   starts the requested model, stops the previous
 | [llama-swap](https://github.com/mostlygeek/llama-swap) | v262 | model router; loads on demand, one model on the GPU at a time |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | v0.43.0, own venv, PyTorch for CUDA 13 | image and video |
 | [Chatterbox](https://github.com/resemble-ai/chatterbox) | own venv, small FastAPI wrapper | `/v1/audio/speech` |
+| [fluid-speech-pro](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro) | NeMo 3.0.0, Python 3.12 venv, small FastAPI wrapper | `/v1/audio/transcriptions` |
 | keygate | this repo | per-key model permissions and usage log |
 
 **Why swap instead of running everything at once?** At 128K context, a 30B-class LLM uses 18–24 GB. That is the
@@ -169,18 +172,21 @@ calling or multi-file work. Quantization differs by model. This was one run on o
 
 ## 4. Image, video and voice
 
-All three sit behind llama-swap like the LLMs, so asking for `comfyui` or `chatterbox` unloads whatever LLM is
-loaded. Samples with prompts and timings: [samples/](samples/).
+All of these sit behind llama-swap like the LLMs. Asking for `comfyui` or `chatterbox` unloads whatever LLM is
+loaded; `fluid-speech-pro` runs on the CPU and doesn't. Samples with prompts and timings: [samples/](samples/).
 
 | | Model (license) | Output | Speed on the 4090 |
 |---|---|---|---|
 | Image | FLUX.2 Klein 4B, distilled (Apache 2.0) | 1024×1024, 4 steps | **2.0 s** warm, 23.7 s cold (start ComfyUI + load) |
 | Video | Wan 2.2 TI2V-5B (Apache 2.0) | 1280×704, 24 fps, 49 frames (~2 s) | **~58 s** including the swap from FLUX |
 | Voice | Chatterbox (MIT) | 24 kHz speech, voice cloning from a 5–10 s clip | 4.3 s of speech in **2.4 s**, ~3.8 GB VRAM |
+| Speech-to-text | fluid-speech-pro (CC BY 4.0) | Punctuated text, 25 European languages | 5 s clip in **0.5 s** on the CPU, 20-minute recording in ~90 s, no VRAM |
 
 - Images and video: `python3 comfy/comfy_run.py image "…"` or `… video "…" --seconds 3`. ComfyUI's own web UI
   works too.
 - Speech: `POST /v1/audio/speech`, the same request format as OpenAI's.
+- Transcription: `POST /v1/audio/transcriptions` (multipart `file=…`, `model=fluid-speech-pro`), as OpenAI's;
+  `response_format` json, text or verbose_json.
 
 Model files are the official Comfy-Org repackages ([dl-comfy-models.sh](dl-comfy-models.sh)).
 
@@ -280,5 +286,6 @@ These are notes from planning a second GPU (an RTX 3080 Ti 12 GB). Prices are as
 | [keygate/](keygate/) | Per-key model permissions proxy, installer, systemd unit |
 | [comfy/](comfy/), [install-comfyui.sh](install-comfyui.sh), [dl-comfy-models.sh](dl-comfy-models.sh) | Image and video stack |
 | [tts/](tts/) | Chatterbox install and API server |
-| [llama-swap-media.yaml](llama-swap-media.yaml) | llama-swap entries for ComfyUI and Chatterbox |
+| [stt/](stt/) | fluid-speech-pro install and API server |
+| [llama-swap-media.yaml](llama-swap-media.yaml) | llama-swap entries for ComfyUI, Chatterbox and fluid-speech-pro |
 | [dl-eval-batch.sh](dl-eval-batch.sh) | Downloads the benchmarked GGUFs |

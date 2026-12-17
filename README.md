@@ -12,7 +12,8 @@ clients (OpenCode, Hermes, curl, browser)
         ▼
    llama-swap 127.0.0.1:8081 ──starts/stops on demand──►  llama-server (llama.cpp)   LLMs, 128K context
                                                     ├──►  ComfyUI :8188              FLUX.2 Klein images, Wan 2.2 video
-                                                    └──►  Chatterbox                 text-to-speech, voice cloning
+                                                    ├──►  Chatterbox                 text-to-speech, voice cloning
+                                                    └──►  fluid-speech-pro (CPU)     speech-to-text, stays loaded
 ```
 
 **Hardware:** RTX 4090 24 GB · i7-8700K · 64 GB DDR4 · ASUS Z370-E (PCIe 3.0) · Ubuntu.
@@ -69,15 +70,17 @@ Per-model `llama-server` settings used for the benchmark (128K context, flash at
 | [`dl-comfy-models.sh`](dl-comfy-models.sh) | FLUX.2 Klein 4B (image) + Wan 2.2 TI2V-5B (video), official Comfy-Org files, Apache 2.0 |
 | [`comfy/comfy_run.py`](comfy/comfy_run.py) | `comfy_run.py image "prompt"` / `comfy_run.py video "prompt" --seconds 3` via ComfyUI's API |
 
-### Voice (Chatterbox)
+### Voice (Chatterbox, fluid-speech-pro)
 
 | File | Purpose |
 |---|---|
 | [`tts/install-chatterbox.sh`](tts/install-chatterbox.sh) | Chatterbox TTS (MIT) into `/models/chatterbox` |
 | [`tts/server.py`](tts/server.py) | Small OpenAI-compatible `/v1/audio/speech` server; voice cloning from `voices/<name>.wav` |
+| [`stt/install-fluid-speech.sh`](stt/install-fluid-speech.sh) | fluid-speech-pro speech-to-text (CC BY 4.0) into `/models/fluid-speech` |
+| [`stt/server.py`](stt/server.py) | Small OpenAI-compatible `/v1/audio/transcriptions` server; any format ffmpeg reads |
 
-[`llama-swap-media.yaml`](llama-swap-media.yaml) has the llama-swap entries that put ComfyUI and Chatterbox
-behind the same proxy as the LLMs.
+[`llama-swap-media.yaml`](llama-swap-media.yaml) has the llama-swap entries that put ComfyUI, Chatterbox and
+fluid-speech-pro behind the same proxy as the LLMs.
 
 ### Model archive
 
@@ -94,6 +97,9 @@ curl localhost:8080/v1/chat/completions -H "Authorization: Bearer $KEY" -H 'Cont
 # Speech
 curl localhost:8080/v1/audio/speech -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
   -d '{"model":"chatterbox","input":"Hello from the home server."}' -o hello.wav
+
+# Transcription
+curl localhost:8080/v1/audio/transcriptions -H "Authorization: Bearer $KEY" -F model=fluid-speech-pro -F file=@hello.wav
 
 # Image / video (writes to /models/comfyui/output/)
 python3 comfy/comfy_run.py image "a lighthouse in a storm, oil painting"
